@@ -44,7 +44,7 @@ jobs:
       - name: Liens internes (lychee, bloquant)
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --offline --no-progress --root-dir ${{ github.workspace }}/site/dist 'site/dist/**/*.html'
+          args: --offline --no-progress --root-dir ${{ github.workspace }}/site/dist --exclude '/api/' 'site/dist/**/*.html'
           fail: true
           workingDirectory: .
       - name: Liens externes (lychee, informatif)

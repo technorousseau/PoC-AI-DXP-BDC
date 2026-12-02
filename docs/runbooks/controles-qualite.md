@@ -9,7 +9,7 @@ Workflow `.github/workflows/qualite.yml`, sur chaque PR et chaque fusion dans `m
 | Langues officielles, noindex, GTM, consentement, texte de remplissage | `tests/content.mjs` | aucun problème |
 | Accessibilité WCAG 2.1 AA | axe-core (`tests/a11y.mjs`) | aucune violation grave ou critique |
 | Core Web Vitals (laboratoire) | Lighthouse CI (`lighthouserc.json`) | perf ≥ 90, a11y ≥ 95, LCP ≤ 2,5 s, CLS ≤ 0,1, TBT ≤ 200 ms |
-| Liens internes | lychee (hors ligne) | aucun lien brisé |
+| Liens internes | lychee (hors ligne, sauf `/api/` servi par la Lambda) | aucun lien brisé |
 | Liens externes | lychee | informatif seulement |
 | Infrastructure | `terraform fmt` + `validate` | réussi |
 

@@ -22,7 +22,7 @@ const carte = z.object({
 const statistique = z.object({
   valeur: z.string(),
   libelle: z.string(),
-  source: z.string().url(),
+  source: z.url(),
   date: z.coerce.date(),
 });
 
@@ -55,7 +55,7 @@ const pages = defineCollection({
     statut: z.enum(['brouillon', 'approuve', 'publie']).default('publie'),
     publication: z.coerce.date().optional(),
     expiration: z.coerce.date().optional(),
-    sourceOriginale: z.string().url().optional(),
+    sourceOriginale: z.url().optional(),
     modules: z.array(module).default([{ type: 'contenu' }]),
   }),
 });

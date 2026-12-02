@@ -1,0 +1,25 @@
+{
+  "name": "pocbdc-site",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && pagefind --site dist",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test:a11y": "node tests/a11y.mjs",
+    "test:content": "node tests/content.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.4.14",
+    "pagefind": "^1.6.0",
+    "vanilla-cookieconsent": "^3.3.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "playwright": "^1.65.2",
+    "typescript": "^6.0.3"
+  }
+}

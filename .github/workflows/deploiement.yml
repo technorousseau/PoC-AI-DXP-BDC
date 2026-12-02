@@ -1,0 +1,55 @@
+# Publication du site sur AWS (S3 + CloudFront) après fusion dans main.
+# Inactif tant que l'infrastructure n'existe pas : il faut définir les variables
+# du dépôt AWS_ROLE_ARN, SITE_BUCKET, CLOUDFRONT_DISTRIBUTION_ID (sorties Terraform).
+#
+# BOUTON D'ARRÊT : mettre la variable du dépôt PUBLICATION_ACTIVE à « false »
+# bloque toute mise en ligne, quelle que soit la PR fusionnée.
+name: Déploiement
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write   # OIDC vers AWS : aucune clé AWS stockée dans GitHub
+
+concurrency:
+  group: deploiement-production
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    if: vars.AWS_ROLE_ARN != '' && vars.PUBLICATION_ACTIVE != 'false'
+    runs-on: ubuntu-latest
+    environment: production
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npm run test:content
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ca-central-1
+      - name: Envoi vers S3 (ressources immuables en cache long, HTML en cache court)
+        run: |
+          aws s3 sync dist "s3://${{ vars.SITE_BUCKET }}" --delete \
+            --exclude "*.html" --cache-control "public,max-age=31536000,immutable"
+          aws s3 sync dist "s3://${{ vars.SITE_BUCKET }}" --delete \
+            --exclude "*" --include "*.html" --cache-control "public,max-age=60,must-revalidate"
+      - name: Invalidation CloudFront
+        run: aws cloudfront create-invalidation --distribution-id "${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}" --paths "/*"
+      - name: Journal de publication
+        run: |
+          echo "### Publication" >> "$GITHUB_STEP_SUMMARY"
+          echo "Commit ${GITHUB_SHA::7} publié par ${GITHUB_ACTOR} le $(date -u +%FT%TZ)" >> "$GITHUB_STEP_SUMMARY"

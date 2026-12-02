@@ -1,0 +1,17 @@
+---
+interface Props { titre: string; accroche: string; intro?: string }
+const { titre, accroche, intro } = Astro.props;
+---
+<section class="heros">
+  <div class="conteneur">
+    <h1>{titre}</h1>
+    <p class="heros__accroche">{accroche}</p>
+    {intro && <p class="heros__intro">{intro}</p>}
+  </div>
+</section>
+<style>
+  .heros { background: linear-gradient(135deg, var(--couleur-marque) 0%, var(--couleur-accent) 100%); color: #fff; padding-block: var(--esp-16); }
+  .heros h1 { color: #fff; margin-bottom: var(--esp-2); }
+  .heros__accroche { font-size: var(--taille-l); font-weight: 600; }
+  .heros__intro { font-size: var(--taille-m); opacity: 0.95; }
+</style>

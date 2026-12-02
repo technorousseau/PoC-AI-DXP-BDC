@@ -1,0 +1,50 @@
+@import './jetons.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--police-base);
+  font-size: var(--taille-m);
+  line-height: var(--interligne);
+  color: var(--couleur-texte);
+  background: var(--couleur-fond);
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--couleur-accent); }
+a:hover { color: var(--couleur-accent-fonce); }
+:focus-visible { outline: 3px solid var(--couleur-focus); outline-offset: 2px; }
+h1, h2, h3, h4 { line-height: 1.2; color: var(--couleur-marque); margin: 0 0 var(--esp-4); text-wrap: balance; }
+h1 { font-size: var(--taille-xxl); }
+h2 { font-size: var(--taille-xl); }
+h3 { font-size: var(--taille-l); }
+p { margin: 0 0 var(--esp-4); max-width: 70ch; }
+
+.conteneur { max-width: var(--largeur-max); margin-inline: auto; padding-inline: var(--esp-4); }
+.section { padding-block: var(--esp-12); }
+.section--alt { background: var(--couleur-fond-alt); }
+.visuellement-cache {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+.sauter-contenu { position: absolute; left: -999px; top: 0; background: var(--couleur-fond); padding: var(--esp-2) var(--esp-4); z-index: 10; }
+.sauter-contenu:focus { left: var(--esp-4); }
+.bouton {
+  display: inline-block; background: var(--couleur-accent); color: #fff; border: 0;
+  border-radius: var(--rayon); padding: var(--esp-3) var(--esp-6); font: inherit; font-weight: 600;
+  text-decoration: none; cursor: pointer;
+}
+.bouton:hover { background: var(--couleur-accent-fonce); color: #fff; }
+.prose { max-width: 70ch; }
+
+/* Bandeau de consentement aux couleurs du site (variables CookieConsent v3) */
+#cc-main {
+  --cc-font-family: var(--police-base);
+  --cc-btn-primary-bg: var(--couleur-accent);
+  --cc-btn-primary-border-color: var(--couleur-accent);
+  --cc-btn-primary-hover-bg: var(--couleur-accent-fonce);
+  --cc-btn-primary-hover-border-color: var(--couleur-accent-fonce);
+  --cc-toggle-on-bg: var(--couleur-accent);
+  --cc-primary-color: var(--couleur-texte);
+  --cc-secondary-color: var(--couleur-texte-doux);
+}

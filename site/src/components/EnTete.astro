@@ -1,0 +1,36 @@
+---
+import { t, type Langue } from '../i18n/ui';
+interface Props { langue: Langue; urlAutreLangue: string }
+const { langue, urlAutreLangue } = Astro.props;
+const ui = t(langue);
+const actif = Astro.url.pathname;
+---
+<header class="entete">
+  <div class="conteneur entete__haut">
+    <a class="entete__logo" href={langue === 'fr' ? '/fr/a-propos/' : '/en/about/'} aria-label={`${ui.nomSite}, ${ui.accueil}`}>
+      <svg width="72" height="28" viewBox="0 0 72 28" aria-hidden="true"><text x="0" y="23" font-size="26" font-weight="800" fill="currentColor" font-family="system-ui, sans-serif">BDC</text></svg>
+    </a>
+    <div class="entete__outils">
+      <a href={langue === 'fr' ? '/fr/recherche/' : '/en/search/'}>{ui.recherche}</a>
+      <a href={urlAutreLangue} lang={langue === 'fr' ? 'en' : 'fr'} hreflang={langue === 'fr' ? 'en' : 'fr'}>{ui.autreLangue}</a>
+    </div>
+  </div>
+  <nav class="entete__nav" aria-label={ui.menu}>
+    <ul class="conteneur">
+      {ui.nav.map((l) => (
+        <li><a href={l.url} aria-current={l.url.startsWith('/') && actif.startsWith(l.url) ? 'page' : undefined}>{l.libelle}</a></li>
+      ))}
+    </ul>
+  </nav>
+</header>
+<style>
+  .entete { background: var(--couleur-marque); color: #fff; }
+  .entete a { color: #fff; text-decoration: none; }
+  .entete a:hover { text-decoration: underline; }
+  .entete__haut { display: flex; justify-content: space-between; align-items: center; padding-block: var(--esp-3); gap: var(--esp-4); }
+  .entete__logo { display: inline-flex; color: #fff; }
+  .entete__outils { display: flex; gap: var(--esp-6); font-size: var(--taille-s); }
+  .entete__nav { background: var(--couleur-marque-fonce); }
+  .entete__nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: var(--esp-1) var(--esp-6); margin: 0 auto; padding-block: var(--esp-2); font-size: var(--taille-s); font-weight: 600; }
+  .entete__nav [aria-current='page'] { text-decoration: underline; text-underline-offset: 6px; }
+</style>

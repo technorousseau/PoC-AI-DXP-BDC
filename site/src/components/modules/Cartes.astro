@@ -1,0 +1,28 @@
+---
+interface Carte { titre: string; texte?: string; lien?: { libelle: string; url: string } }
+interface Props { titre: string; colonnes?: number; cartes: Carte[]; variante?: 'cartes' | 'tuiles' }
+const { titre, colonnes = 3, cartes, variante = 'cartes' } = Astro.props;
+---
+<section class:list={['section', { 'section--alt': variante === 'cartes' }]}>
+  <div class="conteneur">
+    <h2>{titre}</h2>
+    <ul class:list={['grille', variante]} style={`--colonnes:${colonnes}`}>
+      {cartes.map((c) => (
+        <li class="carte">
+          <h3>{c.lien && variante === 'tuiles' ? <a href={c.lien.url}>{c.titre}</a> : c.titre}</h3>
+          {c.texte && <p>{c.texte}</p>}
+          {c.lien && variante === 'cartes' && <a href={c.lien.url}>{c.lien.libelle}<span class="visuellement-cache"> : {c.titre}</span></a>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .grille { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--esp-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+  @media (min-width: 60rem) { .grille.cartes { grid-template-columns: repeat(var(--colonnes), 1fr); } }
+  .carte { background: var(--couleur-fond); border: 1px solid var(--couleur-bordure); border-radius: var(--rayon); padding: var(--esp-6); box-shadow: var(--ombre); }
+  .carte h3 { font-size: var(--taille-m); }
+  .tuiles .carte { border-top: 4px solid var(--couleur-accent); }
+  .tuiles .carte a { text-decoration: none; }
+  .tuiles .carte a::after { content: ' →'; }
+</style>

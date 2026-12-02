@@ -1,0 +1,16 @@
+# Accès et informations en attente
+
+Mis à jour le 2 décembre 2026.
+
+| Besoin | Pour quoi | Qui | État |
+|---|---|---|---|
+| Accès en écriture au dépôt GitHub | PR de Ti-Joe | Martin | reçu |
+| Compte AWS : rôle IAM pour Terraform, budget autorisé | Créer l'infrastructure | Martin / TI | en attente |
+| Domaine `pocbdc.info` : accès au registraire | Déléguer le DNS vers Route 53 | Martin | en attente |
+| Accès éditeur au conteneur GTM `GTM-NG46VVKJ` (ou étapes clic par clic) | Balises GA4, Clarity, événements | Martin | en attente |
+| Export GA4 → BigQuery | Résultats A/B dans GrowthBook | Martin | en attente |
+| Espace Notion + connecteur Notion dans Claude | Rédaction dans le wiki | Martin | en attente |
+| Clé API Anthropic (crédits prépayés) dans le secret `ANTHROPIC_API_KEY` | Déclencheur `@ti-joe` | Martin | en attente |
+| Choix des 3 à 5 centres pilotes et de leurs BCM | Étape 3 | Réseau des centres | en attente |
+| Valeur moyenne d'une demande et taux de transformation | Rapport en dollars (étape 4) | Ventes et Finance | en attente |
+| Adresse courriel des alertes (budget, erreurs) | Terraform `courriel_alertes` | Martin | en attente |

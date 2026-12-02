@@ -1,0 +1,76 @@
+# Contrôles qualité bloquants : chaque PR doit passer ces étapes avant fusion.
+# Voir docs/runbooks/controles-qualite.md
+name: Qualité
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qualite-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    name: Site (build, contenu, accessibilité, performance, liens)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      - name: Vérification des types et du schéma de contenu
+        run: npx astro check
+      - name: Build (Astro + index de recherche Pagefind)
+        run: npm run build
+      - name: Contrôles de contenu (langues officielles, noindex, GTM, consentement)
+        run: npm run test:content
+      - name: Accessibilité WCAG 2.1 AA (axe-core)
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:a11y
+      - name: Core Web Vitals (Lighthouse CI)
+        run: npx --yes @lhci/cli@0.15.1 autorun
+      - name: Liens internes (lychee, bloquant)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --no-progress --root-dir ${{ github.workspace }}/site/dist --exclude '/api/' 'site/dist/**/*.html'
+          fail: true
+          workingDirectory: .
+      - name: Liens externes (lychee, informatif)
+        uses: lycheeverse/lychee-action@v2
+        continue-on-error: true
+        with:
+          args: --no-progress --max-retries 2 --accept 200,403,429 --exclude googletagmanager.com 'site/dist/**/*.html'
+          fail: false
+          workingDirectory: .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-dist
+          path: site/dist
+          retention-days: 7
+
+  terraform:
+    name: Terraform (format et validation, sans appliquer)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra/terraform
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.2
+      - run: terraform fmt -check -recursive
+      - run: terraform init -backend=false
+      - run: terraform validate

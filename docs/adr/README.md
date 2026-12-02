@@ -1,0 +1,22 @@
+# Décisions d'architecture (ADR)
+
+Une décision par fichier : contexte, décision, conséquences, alternatives écartées.
+Quand une décision change, on ne réécrit pas l'ADR : on en ajoute un nouveau qui la
+remplace et on met le statut de l'ancien à « Remplacé par NNNN ».
+
+| N° | Décision | Statut |
+|---|---|---|
+| [0001](0001-site-statique-astro.md) | Site statique Astro, contenu Markdown dans GitHub | Accepté |
+| [0002](0002-hebergement-aws-terraform.md) | AWS ca-central-1 sans serveur, tout en Terraform | Accepté |
+| [0003](0003-wiki-notion.md) | Wiki de rédaction : Notion | Accepté |
+| [0004](0004-tests-ab-growthbook.md) | Tests A/B : GrowthBook + affectation au CDN | Accepté |
+| [0005](0005-consentement-cookieconsent.md) | Consentement Loi 25 : CookieConsent v3 + Consent Mode v2 | Accepté |
+| [0006](0006-mesure-ga4-gtm-clarity.md) | Mesure : GA4 via GTM, cartes de chaleur Clarity | Accepté |
+| [0007](0007-crm-hubspot.md) | CRM et automatisation : HubSpot gratuit | Accepté |
+| [0008](0008-courriel-ses-sondages-formbricks.md) | Courriel SES, sondages Formbricks | Accepté |
+| [0009](0009-recherche-et-medias.md) | Recherche Pagefind, médiathèque légère dans Git | Accepté |
+| [0010](0010-suivi-appels-ga4.md) | Suivi des appels : clics GA4 | Accepté |
+| [0011](0011-acces-protege.md) | Site protégé par mot de passe au CDN + noindex | Accepté |
+| [0012](0012-agent-ti-joe.md) | Agent Ti-Joe Connaissant (Claude) et Espace Ti-Joe | Accepté |
+| [0013](0013-controle-couts-claude.md) | Contrôle des coûts de Claude | Accepté |
+| [0014](0014-personnalisation-cdn.md) | Personnalisation au CDN | Accepté |

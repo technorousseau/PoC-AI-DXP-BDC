@@ -1,0 +1,44 @@
+/*
+ * Jetons de design (design tokens).
+ * Le design system officiel de BDC n'est pas disponible : ces valeurs sont des
+ * approximations du site public, à valider. Toute couleur ou taille utilisée dans
+ * les composants DOIT passer par ces variables (contrôlé en revue par Ti-Joe).
+ */
+:root {
+  /* Couleurs de marque (approximations) */
+  --couleur-marque: #00365f;        /* bleu marine BDC */
+  --couleur-marque-fonce: #002541;
+  --couleur-accent: #00668f;        /* bleu d’action, liens et boutons (contraste AA sur fonds pâles) */
+  --couleur-accent-fonce: #004e6e;
+  --couleur-surligne: #e3f1f8;
+  --couleur-texte: #1d2731;
+  --couleur-texte-doux: #4c5966;
+  --couleur-fond: #ffffff;
+  --couleur-fond-alt: #f3f5f7;
+  --couleur-bordure: #d7dde3;
+  --couleur-focus: #ffbf47;
+
+  /* Typographie : polices système pour un LCP optimal (aucune police web à charger) */
+  --police-base: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --taille-xs: 0.8125rem;
+  --taille-s: 0.9375rem;
+  --taille-m: 1.0625rem;
+  --taille-l: 1.375rem;
+  --taille-xl: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem);
+  --taille-xxl: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  --interligne: 1.6;
+
+  /* Espacements (échelle de 4 px) */
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 0.75rem;
+  --esp-4: 1rem;
+  --esp-6: 1.5rem;
+  --esp-8: 2rem;
+  --esp-12: 3rem;
+  --esp-16: 4rem;
+
+  --rayon: 6px;
+  --largeur-max: 72rem;
+  --ombre: 0 1px 3px rgb(0 0 0 / 0.12);
+}

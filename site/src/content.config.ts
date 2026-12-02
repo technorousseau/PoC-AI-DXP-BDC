@@ -1,0 +1,77 @@
+/**
+ * Modèle de contenu du site.
+ * Chaque page est un fichier Markdown dont l'en-tête (frontmatter) décrit le gabarit,
+ * la langue, la région et les modules affichés. Claude (Ti-Joe) et les rédacteurs
+ * écrivent dans ce format; le build échoue si une page ne respecte pas le schéma.
+ */
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const lien = z.object({ libelle: z.string(), url: z.string() });
+
+const carte = z.object({
+  titre: z.string(),
+  texte: z.string().optional(),
+  lien: lien.optional(),
+  image: z.string().optional(),
+  alt: z.string().optional(),
+});
+
+/** Un chiffre d'impact doit toujours citer sa source et sa date (aucun chiffre inventé). */
+const statistique = z.object({
+  valeur: z.string(),
+  libelle: z.string(),
+  source: z.url(),
+  date: z.coerce.date(),
+});
+
+const module = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('heros'), titre: z.string(), accroche: z.string(), intro: z.string().optional(), image: z.string().optional() }),
+  z.object({ type: z.literal('liens-rapides'), titre: z.string(), liens: z.array(lien) }),
+  z.object({ type: z.literal('cartes'), titre: z.string(), colonnes: z.number().int().min(2).max(4).default(3), cartes: z.array(carte) }),
+  z.object({ type: z.literal('mission'), titre: z.string(), texte: z.string(), lien: lien.optional() }),
+  z.object({ type: z.literal('impact'), titre: z.string(), statistiques: z.array(statistique).min(1) }),
+  z.object({ type: z.literal('certification'), titre: z.string(), texte: z.string(), liens: z.array(lien).default([]) }),
+  z.object({ type: z.literal('tuiles'), titre: z.string(), tuiles: z.array(carte) }),
+  z.object({ type: z.literal('infolettre'), titre: z.string(), texte: z.string() }),
+  z.object({ type: z.literal('regional'), titre: z.string().optional() }),
+  z.object({ type: z.literal('contenu') }), // insère le corps Markdown de la page
+]);
+
+const pages = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
+  schema: z.object({
+    titre: z.string(),
+    description: z.string().max(160),
+    langue: z.enum(['fr', 'en']),
+    /** Clé commune aux versions FR et EN d'une même page. */
+    cleTraduction: z.string(),
+    /** Chemin public sans la langue, ex. « a-propos/qui-nous-sommes ». */
+    chemin: z.string(),
+    gabarit: z.enum(['accueil-section', 'article', 'centre']).default('article'),
+    fil: z.array(lien).default([]),
+    region: z.string().default('national'),
+    statut: z.enum(['brouillon', 'approuve', 'publie']).default('publie'),
+    publication: z.coerce.date().optional(),
+    expiration: z.coerce.date().optional(),
+    sourceOriginale: z.url().optional(),
+    modules: z.array(module).default([{ type: 'contenu' }]),
+  }),
+});
+
+const centres = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/data/centres' }),
+  schema: z.object({
+    nom: z.object({ fr: z.string(), en: z.string() }),
+    region: z.string(),
+    telephone: z.string(),
+    adresse: z.string(),
+    bcm: z.object({ nom: z.string(), titre: z.object({ fr: z.string(), en: z.string() }) }),
+    expertises: z.object({ fr: z.array(z.string()), en: z.array(z.string()) }),
+    codesPostaux: z.array(z.string()).default([]),
+    exemple: z.boolean().default(false),
+  }),
+});
+
+export const collections = { pages, centres };

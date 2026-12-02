@@ -1,0 +1,51 @@
+---
+import '../styles/global.css';
+import Gtm from '../components/Gtm.astro';
+import EnTete from '../components/EnTete.astro';
+import PiedDePage from '../components/PiedDePage.astro';
+import FilAriane from '../components/FilAriane.astro';
+import type { Langue } from '../i18n/ui';
+
+interface Props {
+  titre: string;
+  description: string;
+  langue: Langue;
+  /** URL de la même page dans l'autre langue. */
+  urlAutreLangue: string;
+  fil?: { libelle: string; url: string }[];
+  /** Page d'origine sur bdc.ca : sert d'URL canonique pour éviter le contenu dupliqué. */
+  canonique?: string;
+  /** false : page exclue de l'index de recherche (404, recherche, variantes). */
+  indexer?: boolean;
+}
+const { titre, description, langue, urlAutreLangue, fil = [], canonique, indexer = true } = Astro.props;
+const autre = langue === 'fr' ? 'en' : 'fr';
+---
+<!doctype html>
+<html lang={langue === 'fr' ? 'fr-CA' : 'en-CA'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Gtm position="head" />
+    <title>{`${titre} | BDC (prototype)`}</title>
+    <meta name="description" content={description} />
+    <!-- Prototype interne : jamais indexé (doublé d'un en-tête X-Robots-Tag au CDN). -->
+    <meta name="robots" content="noindex, nofollow" />
+    {canonique && <link rel="canonical" href={canonique} />}
+    <link rel="alternate" hreflang={autre === 'fr' ? 'fr-CA' : 'en-CA'} href={new URL(urlAutreLangue, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <Gtm position="body" />
+    <a class="sauter-contenu" href="#contenu">{langue === 'fr' ? 'Passer au contenu principal' : 'Skip to main content'}</a>
+    <EnTete langue={langue} urlAutreLangue={urlAutreLangue} />
+    {fil.length > 0 && <FilAriane langue={langue} fil={fil} titre={titre} />}
+    <main id="contenu" data-pagefind-body={indexer ? '' : undefined}>
+      <slot />
+    </main>
+    <PiedDePage langue={langue} />
+    <script>
+      import '../scripts/consentement.ts';
+    </script>
+  </body>
+</html>

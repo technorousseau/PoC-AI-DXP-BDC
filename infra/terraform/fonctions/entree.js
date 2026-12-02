@@ -1,0 +1,71 @@
+// Fonction CloudFront « entrée » (viewer-request, runtime cloudfront-js-2.0).
+// 1. Protège le site par mot de passe partagé (authentification HTTP Basic).
+// 2. Redirige la racine et le domaine nu vers https://www.pocbdc.info/fr/a-propos/.
+// 3. Personnalise à la périphérie : choisit la variante régionale d'une page
+//    selon l'ordre de priorité du cahier (section 4.1), sans JavaScript client :
+//      1) choix explicite (témoin bdc_centre)  2) témoin d'intérêts (à venir)
+//      3) géolocalisation CloudFront           4) version nationale
+// 4. Ajoute index.html aux URL de répertoire (S3 via OAC ne le fait pas).
+// Les données (identifiants, centres, correspondances) vivent dans KeyValueStore,
+// modifiables sans redéployer la fonction.
+import cf from 'cloudfront';
+
+const kvs = cf.kvs();
+
+async function lire(cle, defaut) {
+  try { return await kvs.get(cle); } catch (e) { return defaut; }
+}
+
+function refuser() {
+  return {
+    statusCode: 401,
+    statusDescription: 'Unauthorized',
+    headers: {
+      'www-authenticate': { value: 'Basic realm="Prototype BDC", charset="UTF-8"' },
+      'cache-control': { value: 'no-store' },
+    },
+  };
+}
+
+function rediriger(url) {
+  return { statusCode: 302, statusDescription: 'Found', headers: { location: { value: url }, 'cache-control': { value: 'no-store' } } };
+}
+
+async function handler(event) {
+  const req = event.request;
+  const hote = req.headers.host ? req.headers.host.value : '';
+
+  // 1. Mot de passe partagé
+  const attendu = await lire('auth', null);
+  const recu = req.headers.authorization ? req.headers.authorization.value : '';
+  if (!attendu || recu !== 'Basic ' + attendu) return refuser();
+
+  // 2. Domaine canonique et racine
+  if (hote && !hote.startsWith('www.')) return rediriger('https://www.' + hote + req.uri);
+  if (req.uri === '/' || req.uri === '') return rediriger('/fr/a-propos/');
+
+  // 3. Personnalisation régionale
+  const pages = JSON.parse(await lire('pages_regionales', '[]'));
+  if (pages.indexOf(req.uri) !== -1) {
+    const centres = JSON.parse(await lire('centres', '[]'));
+    let centre = null;
+    const temoin = req.cookies.bdc_centre ? req.cookies.bdc_centre.value : null;
+    if (temoin && centres.indexOf(temoin) !== -1) centre = temoin;
+    if (!centre) {
+      const pays = req.headers['cloudfront-viewer-country'];
+      const region = req.headers['cloudfront-viewer-country-region'];
+      if (pays && region) {
+        const c = await lire('geo:' + pays.value + '-' + region.value, null);
+        if (c && centres.indexOf(c) !== -1) centre = c;
+      }
+    }
+    if (centre) req.uri = '/variantes/' + centre + req.uri;
+  }
+
+  // 4. Fichier index
+  if (req.uri.endsWith('/')) req.uri += 'index.html';
+  else if (req.uri.lastIndexOf('.') < req.uri.lastIndexOf('/')) req.uri += '/index.html';
+
+  delete req.headers.authorization; // ne pas transmettre le mot de passe à l'origine
+  return req;
+}

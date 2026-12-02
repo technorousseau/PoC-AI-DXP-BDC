@@ -1,0 +1,19 @@
+---
+/** Gabarit générique : toutes les pages de contenu FR/EN. */
+import Base from '../../layouts/Base.astro';
+import Modules from '../../components/Modules.astro';
+import { pagesVisibles, urlAutreLangue } from '../../lib/pages';
+
+export async function getStaticPaths() {
+  const pages = await pagesVisibles();
+  return pages.map((page) => ({
+    params: { lang: page.data.langue, chemin: page.data.chemin },
+    props: { page, urlAutre: urlAutreLangue(page, pages) },
+  }));
+}
+const { page, urlAutre } = Astro.props;
+const d = page.data;
+---
+<Base titre={d.titre} description={d.description} langue={d.langue} urlAutreLangue={urlAutre} fil={d.fil} canonique={d.sourceOriginale}>
+  <Modules page={page} />
+</Base>

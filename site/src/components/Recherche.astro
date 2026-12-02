@@ -1,0 +1,18 @@
+---
+/** Recherche Pagefind : index statique généré au build, aucun serveur. */
+import { t, type Langue } from '../i18n/ui';
+interface Props { langue: Langue }
+const { langue } = Astro.props;
+---
+<div class="section conteneur">
+  <h1>{t(langue).rechercheTitre}</h1>
+  <div id="recherche"></div>
+</div>
+<link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+<script is:inline src="/pagefind/pagefind-ui.js"></script>
+<script is:inline define:vars={{ langue }}>
+  window.addEventListener('DOMContentLoaded', () => {
+    // eslint-disable-next-line no-undef
+    new PagefindUI({ element: '#recherche', showSubResults: true, translations: langue === 'fr' ? { placeholder: 'Rechercher' } : {} });
+  });
+</script>

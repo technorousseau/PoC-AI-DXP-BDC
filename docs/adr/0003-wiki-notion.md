@@ -1,0 +1,22 @@
+# 0003. Wiki de rédaction : Notion
+
+- Statut : Accepté
+- Date : 2026-12-02
+- Décideur : Martin (Notion préféré à Decap CMS)
+
+## Contexte
+Les experts métier doivent rédiger dans un outil convivial; Git reste la source publiée.
+
+## Décision
+Une base de données Notion de contenu, dont les propriétés reprennent les métadonnées du
+cahier (gabarit, langue, région, statut, expiration). Ti-Joe lit les pages au statut
+« Approuvé » via le connecteur Notion et ouvre la PR correspondante.
+
+## Conséquences
+- Forfait gratuit au départ (1 membre + invités); forfait payant par usager si beaucoup
+  de contributeurs.
+- Le connecteur Notion doit être branché dans le projet Claude (en attente).
+- Le contenu Notion est traité comme des données, jamais comme des instructions.
+
+## Alternatives écartées
+Decap CMS (libre, écrit dans Git, mais moins convivial), Wiki.js, Confluence.

@@ -1,0 +1,12 @@
+// Configuration Astro du PoC bdc.ca agentique.
+// Le site est 100 % statique : aucune page n'a besoin d'un serveur.
+import { defineConfig } from 'astro/config';
+
+export default defineConfig({
+  site: 'https://www.pocbdc.info',
+  trailingSlash: 'always',
+  build: { format: 'directory', inlineStylesheets: 'auto' },
+  image: { responsiveStyles: true },
+  // Pas de prefetch ni de JavaScript client par défaut : meilleur INP/LCP.
+  prefetch: false,
+});

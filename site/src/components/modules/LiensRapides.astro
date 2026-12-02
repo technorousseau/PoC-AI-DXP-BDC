@@ -1,0 +1,12 @@
+---
+interface Props { titre: string; liens: { libelle: string; url: string }[] }
+const { titre, liens } = Astro.props;
+---
+<section class="section conteneur">
+  <h2>{titre}</h2>
+  <ul class="liens">{liens.map((l) => <li><a href={l.url}>{l.libelle}</a></li>)}</ul>
+</section>
+<style>
+  .liens { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--esp-3) var(--esp-6); }
+  .liens a { font-weight: 600; }
+</style>

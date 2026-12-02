@@ -1,0 +1,23 @@
+---
+/**
+ * Bloc régional : centre d'affaires, BCM, expertises et téléphone.
+ * Le build produit une variante de la page par centre pilote; une fonction
+ * CloudFront choisit la variante à servir (voir docs/architecture.md, section 6).
+ */
+import { t, type Langue } from '../../i18n/ui';
+import type { CollectionEntry } from 'astro:content';
+interface Props { langue: Langue; centre?: CollectionEntry<'centres'>; titre?: string }
+const { langue, centre, titre } = Astro.props;
+const ui = t(langue).regional;
+---
+{centre && (
+  <section class="section section--alt" data-pagefind-ignore>
+    <div class="conteneur regional">
+      <h2>{titre ?? ui.titre}{langue === 'fr' ? ' : ' : ': '}{centre.data.nom[langue]}</h2>
+      <p><strong>{ui.bcm}</strong>{langue === 'fr' ? ' : ' : ': '}{centre.data.bcm.nom}, {centre.data.bcm.titre[langue]}</p>
+      <p><strong>{ui.expertises}</strong>{langue === 'fr' ? ' : ' : ': '}{centre.data.expertises[langue].join(', ')}</p>
+      <p>{centre.data.adresse}</p>
+      <a class="bouton" href={`tel:${centre.data.telephone.replace(/[^0-9+]/g, '')}`} data-centre={centre.id}>{ui.appeler} {centre.data.telephone}</a>
+    </div>
+  </section>
+)}

@@ -8,6 +8,9 @@ gabarit: accueil-section
 statut: publie
 sourceOriginale: https://www.bdc.ca/en/about
 modules:
+  - type: alerte
+    texte: "Proposed BDC-EDC merger announced in Budget 2026: nothing changes today for our clients."
+    lien: { libelle: What it means for you, url: /en/announcements/bdc-edc-merger/ }
   - type: heros
     titre: About
     accroche: We are BDC, the bank for Canadian entrepreneurs

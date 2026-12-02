@@ -112,6 +112,7 @@ Portée (section 3 du cahier) : la section « À propos » en français et en an
 | Tuiles « Découvrez également » | `modules/Cartes.astro` (variante tuiles) | fait |
 | Formulaire infolettre | `modules/Infolettre.astro` | fait (API à brancher) |
 | Bloc régional (centre, BCM, téléphone) | `modules/Regional.astro` | fait |
+| Bandeau d'alerte (annonce importante, en haut de page) | `modules/Alerte.astro` | fait |
 | Bandeau de consentement | `scripts/consentement.ts` | fait |
 | Méga-menu, sélecteur de centre | à venir | étape 3 |
 
@@ -233,7 +234,7 @@ le conteneur GTM**, pas dans la page. Événements envoyés dans le `dataLayer` 
 | 2. Migration À propos | Pages FR/EN migrées par `migrer-page`, temps mesuré | à faire |
 | 3. Centres pilotes | 3 à 5 centres, BCM, personnalisation au CDN | en cours : 4 centres (Burnaby, Kitchener-Waterloo, Mississauga, Vaughan) |
 | 4. Conversion et mesure | Formulaires, HubSpot, courriel, GA4, Clarity, A/B | en cours : formulaires, relais HubSpot et SES branchés |
-| 5. Exercice chronométré | Annonce gouvernementale simulée, < 2 h | à faire |
+| 5. Exercice chronométré | Annonce gouvernementale (projet de fusion BDC-EDC), < 2 h | en cours (2 décembre 2026) |
 | 6. Dossier d'affaires | Mesures, coûts réels de l'IA, TCO 5 ans | à faire |
 
 ## 10. Informations en attente

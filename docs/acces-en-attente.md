@@ -15,6 +15,6 @@ Mis à jour le 2 décembre 2026.
 | Validation des villes associées à chaque centre et accord des BCM (nom affiché, photo) | Géolocalisation, bloc régional | BCM des centres pilotes | à valider |
 | Valeur moyenne d'une demande et taux de transformation | Rapport en dollars (étape 4) | Ventes et Finance | en attente |
 | Adresse courriel des alertes (budget, erreurs) | Terraform `courriel_alertes` | Martin | reçu (secret `COURRIEL_ALERTES`) |
-| Sortie du bac à sable SES | Courriels de remerciement à tous les visiteurs | Martin (console AWS) | demandée le 2 décembre 2026 ([procédure](runbooks/configurer-ses.md)) |
+| Sortie du bac à sable SES | Courriels de remerciement à tous les visiteurs | Martin (console AWS) | accordée le 2 décembre 2026 ([procédure](runbooks/configurer-ses.md)) |
 | Projet Microsoft Clarity | Cartes de chaleur et sessions | Martin | reçu (`zmt6hxzw6v`) |
 | Formulaire HubSpot « Infolettre PoC » | Relais des inscriptions | Martin | reçu, relais en fonction |

@@ -41,6 +41,9 @@ Texte soumis le 2 décembre 2026 (AWS lit les demandes en anglais) :
 > complaints are handled by the SES account-level suppression list, and we monitor the
 > reputation metrics in the SES dashboard and CloudWatch.
 
+**Statut : accès à la production accordé par AWS le 2 décembre 2026.** Le site envoie
+donc le courriel de remerciement à toute adresse saisie dans un formulaire.
+
 AWS répond en général en 24 heures. Si la demande est refusée ou que des précisions sont
 demandées, répondre dans le même dossier du Centre de soutien.
 

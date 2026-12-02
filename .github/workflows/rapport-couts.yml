@@ -1,0 +1,40 @@
+# Rapport hebdomadaire des coûts de Ti-Joe (pour le dossier d'affaires).
+# Agrège les artefacts « cout-ti-joe-* » des 7 derniers jours et ouvre un ticket.
+name: Rapport des coûts Claude
+
+on:
+  schedule:
+    - cron: '0 13 * * 1'   # lundi 8 h (heure de l'Est)
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  issues: write
+
+jobs:
+  rapport:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Agréger les coûts de la semaine
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DEPUIS=$(date -u -d '7 days ago' +%FT%TZ)
+          mkdir -p couts && echo "date,demande,demandeur,modele,cout_usd" > total.csv
+          gh api "repos/${{ github.repository }}/actions/artifacts?per_page=100" \
+            --jq ".artifacts[] | select(.name|startswith(\"cout-ti-joe-\")) | select(.created_at > \"$DEPUIS\") | .id" |
+          while read -r ID; do
+            gh api "repos/${{ github.repository }}/actions/artifacts/$ID/zip" > a.zip && unzip -o -q a.zip -d couts && tail -n +2 couts/tache.csv >> total.csv
+          done
+          TACHES=$(($(wc -l < total.csv) - 1))
+          TOTAL=$(awk -F, 'NR>1 {s+=$5} END {printf "%.2f", s}' total.csv)
+          {
+            echo "Semaine se terminant le $(date -u +%F)"
+            echo
+            echo "- Tâches : ${TACHES}"
+            echo "- Coût total : ${TOTAL} \$ US"
+            echo
+            echo '```csv'; cat total.csv; echo '```'
+          } > rapport.md
+          gh issue create --repo "${{ github.repository }}" --title "Coûts Ti-Joe : semaine du $(date -u +%F)" --body-file rapport.md --label rapport-couts || \
+          gh issue create --repo "${{ github.repository }}" --title "Coûts Ti-Joe : semaine du $(date -u +%F)" --body-file rapport.md

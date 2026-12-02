@@ -1,0 +1,74 @@
+# Ti-Joe Connaissant : l'agent Claude déclenché par « @ti-joe » dans un ticket ou une PR.
+# Il travaille sur une branche et ouvre une PR; il ne fusionne jamais lui-même.
+#
+# Plafonds de coût (approuvés par Martin, voir docs/adr/0013-controle-couts-claude.md) :
+# - Sonnet par défaut; Opus seulement si l'étiquette « opus » est posée sur le ticket/PR;
+# - nombre d'étapes limité (--max-turns) et budget en dollars par tâche (--max-budget-usd);
+# - coût de chaque tâche consigné dans le résumé du job et dans un artefact (rapport hebdo).
+# Secret requis : ANTHROPIC_API_KEY (clé d'un espace de travail à crédits prépayés,
+# rechargement automatique désactivé).
+name: Ti-Joe
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+  issues:
+    types: [opened, assigned]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  id-token: write
+  actions: read
+
+concurrency:
+  group: ti-joe-${{ github.event.issue.number || github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  ti-joe:
+    if: >-
+      contains(github.event.comment.body, '@ti-joe') ||
+      contains(github.event.issue.body, '@ti-joe')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MODELE: ${{ contains(github.event.issue.labels.*.name, 'opus') && 'claude-opus-5-5' || 'claude-sonnet-5-5' }}
+      BUDGET_USD: ${{ contains(github.event.issue.labels.*.name, 'opus') && '5' || '2' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Ti-Joe au travail
+        id: tijoe
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          trigger_phrase: '@ti-joe'
+          claude_args: >-
+            --model ${{ env.MODELE }}
+            --max-turns 40
+            --max-budget-usd ${{ env.BUDGET_USD }}
+      - name: Consigner le coût de la tâche
+        if: always()
+        run: |
+          mkdir -p couts
+          FICHIER="${{ steps.tijoe.outputs.execution_file }}"
+          COUT=$( [ -f "$FICHIER" ] && jq -r '[.[] | select(.type=="result") | .total_cost_usd] | last // 0' "$FICHIER" || echo 0 )
+          LIGNE="$(date -u +%F),${{ github.repository }}#${{ github.event.issue.number || github.event.pull_request.number }},${{ github.actor }},${MODELE},${COUT}"
+          echo "date,demande,demandeur,modele,cout_usd" > couts/tache.csv
+          echo "$LIGNE" >> couts/tache.csv
+          echo "### Coût de la tâche Ti-Joe" >> "$GITHUB_STEP_SUMMARY"
+          echo "Modèle : ${MODELE} · coût : ${COUT} \$ US (plafond ${BUDGET_USD} \$)" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cout-ti-joe-${{ github.run_id }}
+          path: couts/tache.csv
+          retention-days: 90

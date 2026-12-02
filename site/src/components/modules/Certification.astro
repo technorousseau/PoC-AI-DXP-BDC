@@ -1,0 +1,16 @@
+---
+interface Props { titre: string; texte: string; liens: { libelle: string; url: string }[] }
+const { titre, texte, liens } = Astro.props;
+---
+<section class="section conteneur">
+  <div class="certif">
+    <h2>{titre}</h2>
+    <p>{texte}</p>
+    <ul>{liens.map((l) => <li><a href={l.url}>{l.libelle}</a></li>)}</ul>
+  </div>
+</section>
+<style>
+  .certif { border: 1px solid var(--couleur-bordure); border-radius: var(--rayon); padding: var(--esp-8); background: var(--couleur-surligne); }
+  .certif h2 { font-size: var(--taille-l); }
+  .certif ul { margin: 0; padding-left: var(--esp-6); }
+</style>

@@ -1,0 +1,17 @@
+---
+interface Props { titre: string; texte: string; lien?: { libelle: string; url: string } }
+const { titre, texte, lien } = Astro.props;
+---
+<section class="mission">
+  <div class="conteneur">
+    <h2>{titre}</h2>
+    <p class="mission__texte">{texte}</p>
+    {lien && <a class="bouton" href={lien.url}>{lien.libelle}<span class="visuellement-cache"> : {titre}</span></a>}
+  </div>
+</section>
+<style>
+  .mission { background: var(--couleur-marque); color: #fff; padding-block: var(--esp-12); }
+  .mission h2 { color: #fff; }
+  .mission__texte { font-size: var(--taille-l); max-width: 40ch; }
+  .mission .bouton { background: #fff; color: var(--couleur-marque); }
+</style>

@@ -1,0 +1,30 @@
+---
+/**
+ * Google Tag Manager avec Consent Mode v2.
+ * GA4 (G-FWBFQN35ZS) et Clarity sont configurés DANS le conteneur GTM, pas ici.
+ * Mettre `position="head"` dans <head> et `position="body"` juste après <body>.
+ */
+interface Props { position: 'head' | 'body' }
+const { position } = Astro.props;
+const GTM_ID = 'GTM-NG46VVKJ';
+---
+{position === 'head' ? (
+  <>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      window.gtag = gtag;
+      gtag('consent', 'default', {
+        ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+        analytics_storage: 'denied', wait_for_update: 500
+      });
+    </script>
+    <script is:inline define:vars={{ GTM_ID }}>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer',GTM_ID);</script>
+  </>
+) : (
+  <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+)}

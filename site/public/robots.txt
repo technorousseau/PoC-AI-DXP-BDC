@@ -1,0 +1,3 @@
+# Prototype interne : aucune indexation.
+User-agent: *
+Disallow: /

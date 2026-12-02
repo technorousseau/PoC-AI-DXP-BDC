@@ -1,0 +1,6 @@
+# Copier en backend.hcl (non versionné) puis : terraform init -backend-config=backend.hcl
+bucket       = "pocbdc-terraform-etat-<ID_COMPTE>"
+key          = "poc/terraform.tfstate"
+region       = "ca-central-1"
+encrypt      = true
+use_lockfile = true

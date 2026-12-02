@@ -1,0 +1,30 @@
+---
+/**
+ * Formulaire d'infolettre. Pour l'instant sans envoi réel : l'API de formulaires
+ * (API Gateway + Lambda + DynamoDB, puis HubSpot) sera branchée à l'étape 4.
+ */
+import { t, type Langue } from '../../i18n/ui';
+interface Props { titre: string; texte: string; langue: Langue }
+const { titre, texte, langue } = Astro.props;
+const ui = t(langue).infolettre;
+const id = `courriel-${langue}`;
+---
+<section class="section section--alt">
+  <div class="conteneur infolettre">
+    <h2>{titre}</h2>
+    <p>{texte}</p>
+    <form method="post" action="/api/formulaires/infolettre" data-formulaire="infolettre">
+      <input type="hidden" name="langue" value={langue} />
+      <label for={id}>{ui.courriel}</label>
+      <div class="infolettre__ligne">
+        <input id={id} name="courriel" type="email" autocomplete="email" required />
+        <button class="bouton" type="submit">{ui.bouton}</button>
+      </div>
+    </form>
+  </div>
+</section>
+<style>
+  .infolettre label { display: block; font-weight: 600; margin-bottom: var(--esp-1); }
+  .infolettre__ligne { display: flex; flex-wrap: wrap; gap: var(--esp-3); }
+  .infolettre input[type='email'] { flex: 1 1 16rem; padding: var(--esp-3); border: 1px solid var(--couleur-texte-doux); border-radius: var(--rayon); font: inherit; }
+</style>

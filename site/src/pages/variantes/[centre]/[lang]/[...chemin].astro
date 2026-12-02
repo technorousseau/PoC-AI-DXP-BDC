@@ -1,0 +1,30 @@
+---
+/**
+ * Variantes régionales : une copie de chaque page contenant un module « regional »,
+ * par centre pilote. Jamais liées directement : la fonction CloudFront
+ * « personnalisation » réécrit /fr/a-propos/ en /variantes/<centre>/fr/a-propos/
+ * selon le choix du visiteur, le témoin d'intérêts ou la géolocalisation.
+ */
+import Base from '../../../../layouts/Base.astro';
+import Modules from '../../../../components/Modules.astro';
+import { getCollection } from 'astro:content';
+import { pagesVisibles, urlAutreLangue } from '../../../../lib/pages';
+
+export async function getStaticPaths() {
+  const pages = await pagesVisibles();
+  const centres = await getCollection('centres');
+  return centres.flatMap((centre) =>
+    pages
+      .filter((p) => p.data.modules.some((m) => m.type === 'regional'))
+      .map((page) => ({
+        params: { centre: centre.id, lang: page.data.langue, chemin: page.data.chemin },
+        props: { page, centre, urlAutre: urlAutreLangue(page, pages) },
+      })),
+  );
+}
+const { page, centre, urlAutre } = Astro.props;
+const d = page.data;
+---
+<Base titre={d.titre} description={d.description} langue={d.langue} urlAutreLangue={urlAutre} fil={d.fil} canonique={d.sourceOriginale}>
+  <div data-pagefind-ignore="all"><Modules page={page} centre={centre} /></div>
+</Base>

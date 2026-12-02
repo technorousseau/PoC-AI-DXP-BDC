@@ -1,0 +1,32 @@
+---
+/** Affiche les modules d'une page dans l'ordre déclaré dans son en-tête. */
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+import Heros from './modules/Heros.astro';
+import LiensRapides from './modules/LiensRapides.astro';
+import Cartes from './modules/Cartes.astro';
+import Mission from './modules/Mission.astro';
+import Impact from './modules/Impact.astro';
+import Certification from './modules/Certification.astro';
+import Infolettre from './modules/Infolettre.astro';
+import Regional from './modules/Regional.astro';
+
+interface Props { page: CollectionEntry<'pages'>; centre?: CollectionEntry<'centres'> }
+const { page, centre } = Astro.props;
+const { Content } = await render(page);
+const langue = page.data.langue;
+---
+{page.data.modules.map((m) => {
+  switch (m.type) {
+    case 'heros': return <Heros {...m} />;
+    case 'liens-rapides': return <LiensRapides {...m} />;
+    case 'cartes': return <Cartes {...m} />;
+    case 'tuiles': return <Cartes titre={m.titre} cartes={m.tuiles} variante="tuiles" colonnes={4} />;
+    case 'mission': return <Mission {...m} />;
+    case 'impact': return <Impact {...m} langue={langue} />;
+    case 'certification': return <Certification {...m} />;
+    case 'infolettre': return <Infolettre {...m} langue={langue} />;
+    case 'regional': return <Regional langue={langue} centre={centre} titre={m.titre} />;
+    case 'contenu': return <div class="section conteneur prose"><Content /></div>;
+  }
+})}

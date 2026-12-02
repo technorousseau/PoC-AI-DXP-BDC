@@ -1,0 +1,38 @@
+---
+import { t, type Langue } from '../i18n/ui';
+import { getCollection } from 'astro:content';
+interface Props { langue: Langue }
+const { langue } = Astro.props;
+const ui = t(langue);
+const pages = (await getCollection('pages', (p) => p.data.langue === langue && p.data.statut === 'publie'))
+  .sort((a, b) => a.data.chemin.localeCompare(b.data.chemin));
+---
+<footer class="pied">
+  <div class="conteneur pied__grille">
+    <div>
+      <h2>{ui.pied.apprendre}</h2>
+      <ul>{pages.map((p) => <li><a href={`/${langue}/${p.data.chemin}/`}>{p.data.titre}</a></li>)}</ul>
+    </div>
+    <div>
+      <h2>{ui.pied.joindre}</h2>
+      <ul>
+        <li><a href={`tel:${ui.pied.telephone.replaceAll('-', '')}`} data-centre="national">{ui.pied.telephone}</a></li>
+        <li><button type="button" class="pied__lien" data-ouvrir-temoins>{ui.pied.temoins}</button></li>
+      </ul>
+    </div>
+  </div>
+  <div class="conteneur pied__bas">
+    <p><strong>{ui.slogan}</strong></p>
+    <p>{ui.pied.mentions}</p>
+    <p>{ui.pied.propulse}</p>
+  </div>
+</footer>
+<style>
+  .pied { background: var(--couleur-marque-fonce); color: #fff; margin-top: var(--esp-16); font-size: var(--taille-s); }
+  .pied a, .pied__lien { color: #fff; }
+  .pied h2 { color: #fff; font-size: var(--taille-m); }
+  .pied ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--esp-2); }
+  .pied__grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--esp-8); padding-block: var(--esp-12) var(--esp-8); }
+  .pied__bas { border-top: 1px solid rgb(255 255 255 / 0.25); padding-block: var(--esp-6); }
+  .pied__lien { background: none; border: 0; padding: 0; font: inherit; text-decoration: underline; cursor: pointer; }
+</style>

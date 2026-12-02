@@ -16,6 +16,10 @@ description: Créer ou mettre à jour une page du site en français et en anglai
 3. **Choisir le gabarit et les modules.** `accueil-section` pour une page d'accueil de
    section (modules), `article` pour du texte long (module `contenu` + corps Markdown).
    N'utilise que les modules définis dans `site/src/content.config.ts`.
+   Une campagne pour un seul centre (propriété Notion « Centre » = un centre) reçoit
+   `region: <id du centre>` (ex. `burnaby`) : la page affiche directement ce centre dans
+   le bloc régional, sans choix de centre ni variantes. Chemins : `campagnes/<cle>` (FR)
+   et `campaigns/<cle>` (EN).
 4. **Rédiger les deux langues.** Ton BDC : direct, concret, centré sur l'entrepreneur.
    Écriture inclusive en français comme sur bdc.ca (« entrepreneur.es »). Description
    ≤ 160 caractères. Chaque statistique a `source` et `date`.

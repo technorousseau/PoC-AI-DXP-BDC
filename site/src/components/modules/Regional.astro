@@ -20,8 +20,10 @@ interface Props {
   piliers?: Pilier[];
   titreNational?: string;
   texteNational?: string;
+  /** Page ciblée sur un seul centre (ex. campagne régionale) : pas de choix de centre. */
+  fixe?: boolean;
 }
-const { langue, centre, titre, texte, piliers = [], titreNational, texteNational } = Astro.props;
+const { langue, centre, titre, texte, piliers = [], titreNational, texteNational, fixe = false } = Astro.props;
 const ui = t(langue).regional;
 const centres = (await getCollection('centres')).sort((a, b) => a.data.nom[langue].localeCompare(b.data.nom[langue], langue));
 const nomCentre = centre?.data.nom[langue] ?? '';
@@ -59,7 +61,7 @@ const tel = (n: string) => n.replace(/[^0-9+]/g, '');
         {texteNational && <p class="regional__intro">{texteNational}</p>}
       </>
     )}
-    <div class="regional__choix">
+    {!fixe && <div class="regional__choix">
       <p class="regional__choix-titre">{centre ? ui.changer : ui.titre}</p>
       <ul>
         {centres.map((c) => (
@@ -73,7 +75,7 @@ const tel = (n: string) => n.replace(/[^0-9+]/g, '');
           <li><button type="button" class="bouton-lien" data-choix-centre="national">{ui.national}</button></li>
         )}
       </ul>
-    </div>
+    </div>}
   </div>
 </section>
 <script>

@@ -26,7 +26,7 @@ const langue = page.data.langue;
     case 'impact': return <Impact {...m} langue={langue} />;
     case 'certification': return <Certification {...m} />;
     case 'infolettre': return <Infolettre {...m} langue={langue} />;
-    case 'regional': return <Regional {...m} langue={langue} centre={centre} />;
+    case 'regional': return <Regional {...m} langue={langue} centre={centre} fixe={page.data.region !== 'national'} />;
     case 'contenu': return <div class="section conteneur prose"><Content /></div>;
   }
 })}

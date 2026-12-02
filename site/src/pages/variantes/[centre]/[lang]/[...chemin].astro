@@ -15,7 +15,7 @@ export async function getStaticPaths() {
   const centres = await getCollection('centres');
   return centres.flatMap((centre) =>
     pages
-      .filter((p) => p.data.modules.some((m) => m.type === 'regional'))
+      .filter((p) => p.data.region === 'national' && p.data.modules.some((m) => m.type === 'regional'))
       .map((page) => ({
         params: { centre: centre.id, lang: page.data.langue, chemin: page.data.chemin },
         props: { page, centre, urlAutre: urlAutreLangue(page, pages) },

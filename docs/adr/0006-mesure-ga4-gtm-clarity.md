@@ -5,7 +5,7 @@
 - Décideur : Martin
 
 ## Décision
-Conteneur GTM `GTM-NG46VVKJ` (compte pocbdc) avec l'extrait standard. La balise GA4
+Conteneur GTM `GTM-NJNQQWKJ` (compte Google pocbdc, créé le 2 décembre 2026 en remplacement de `GTM-NG46VVKJ`, introuvable dans ce compte) avec l'extrait standard. La balise GA4
 `G-FWBFQN35ZS` et Microsoft Clarity sont configurées dans GTM et ne se déclenchent qu'après
 consentement analytique. L'extrait reçu au départ mélangeait `gtm.js` et `gtag()`; on
 utilise l'extrait GTM standard.

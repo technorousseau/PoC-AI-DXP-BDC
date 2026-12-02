@@ -17,7 +17,7 @@ Quatre ajustements par rapport au cahier :
   Skills versionnées dans `.claude/skills/`.
 - **Aucune licence d'entreprise** : chaque capacité DXP est couverte par un outil gratuit,
   libre ou natif AWS (section 4).
-- **Google Analytics 4 + Google Tag Manager** (conteneur `GTM-NG46VVKJ`) comme couche de
+- **Google Analytics 4 + Google Tag Manager** (conteneur `GTM-NJNQQWKJ`) comme couche de
   mesure, à la place de Tealium.
 - **Hébergement AWS**, région Canada (Centre) `ca-central-1`, domaine `pocbdc.info`.
 

@@ -7,10 +7,13 @@ Mis à jour le 2 décembre 2026.
 | Accès en écriture au dépôt GitHub | PR de Ti-Joe | Martin | reçu |
 | Compte AWS : rôle IAM pour Terraform, budget autorisé | Créer l'infrastructure | Martin / TI | reçu; infrastructure créée le 2 décembre 2026 (54 ressources) |
 | Domaine `pocbdc.info` : accès au registraire | Déléguer le DNS vers Route 53 (registraire : GoDaddy) | Martin | fait le 2 décembre 2026 |
-| Accès éditeur au conteneur GTM `GTM-NG46VVKJ` (ou étapes clic par clic) | Balises GA4, Clarity, événements | Martin | en attente |
+| Accès éditeur au conteneur GTM `GTM-NJNQQWKJ` (ou étapes clic par clic) | Balises GA4, Clarity, événements | Martin | en cours (étapes clic par clic) |
 | Export GA4 → BigQuery | Résultats A/B dans GrowthBook | Martin | en attente |
 | Espace Notion + connecteur Notion dans Claude | Rédaction dans le wiki | Martin | en attente |
 | Clé API Anthropic (crédits prépayés) dans le secret `ANTHROPIC_API_KEY` | Déclencheur `@ti-joe` | Martin | reçu (2 décembre 2026) |
 | Choix des 3 à 5 centres pilotes et de leurs BCM | Étape 3 | Réseau des centres | en attente |
 | Valeur moyenne d'une demande et taux de transformation | Rapport en dollars (étape 4) | Ventes et Finance | en attente |
-| Adresse courriel des alertes (budget, erreurs) | Terraform `courriel_alertes` | Martin | en attente |
+| Adresse courriel des alertes (budget, erreurs) | Terraform `courriel_alertes` | Martin | reçu (secret `COURRIEL_ALERTES`) |
+| Sortie du bac à sable SES | Courriels de remerciement à tous les visiteurs | Martin (console AWS) | demandée le 2 décembre 2026 ([procédure](runbooks/configurer-ses.md)) |
+| Projet Microsoft Clarity | Cartes de chaleur et sessions | Martin | reçu (`zmt6hxzw6v`) |
+| Formulaire HubSpot « Infolettre PoC » | Relais des inscriptions | Martin | reçu, relais en fonction |

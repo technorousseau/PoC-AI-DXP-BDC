@@ -22,7 +22,7 @@ for (const page of pages) {
   const iConsent = html.indexOf("gtag('consent', 'default'");
   const iGtm = html.indexOf('googletagmanager.com/gtm.js');
   if (iConsent < 0 || iGtm < 0 || iConsent > iGtm) err('GTM ou consentement par défaut absent ou mal ordonné');
-  if (!html.includes('GTM-NG46VVKJ')) err('conteneur GTM-NG46VVKJ absent');
+  if (!html.includes('GTM-NJNQQWKJ')) err('conteneur GTM-NJNQQWKJ absent');
   if (/lorem ipsum|\bTODO\b|\bXXX\b/i.test(html)) err('texte de remplissage publié');
   const alt = html.match(/<link rel="alternate" hreflang="[^"]+" href="https?:\/\/[^/]+(\/[^"]*)"/);
   if (!alt) err('lien vers l’autre langue manquant');

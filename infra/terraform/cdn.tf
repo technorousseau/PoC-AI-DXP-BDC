@@ -34,7 +34,7 @@ resource "aws_cloudfront_function" "entree" {
   runtime                      = "cloudfront-js-2.0"
   comment                      = "Mot de passe, redirections, personnalisation régionale, index.html"
   publish                      = true
-  code                         = file("${path.module}/fonctions/entree.js")
+  code                         = templatefile("${path.module}/fonctions/entree.js", { kvs_id = aws_cloudfront_key_value_store.config.id })
   key_value_store_associations = [aws_cloudfront_key_value_store.config.arn]
 }
 

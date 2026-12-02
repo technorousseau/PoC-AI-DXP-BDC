@@ -10,7 +10,9 @@
 // modifiables sans redéployer la fonction.
 import cf from 'cloudfront';
 
-const kvs = cf.kvs();
+// L'identifiant du KeyValueStore est injecté par Terraform (templatefile) :
+// cf.kvs() exige l'identifiant du magasin associé.
+const kvs = cf.kvs('${kvs_id}');
 
 async function lire(cle, defaut) {
   try { return await kvs.get(cle); } catch (e) { return defaut; }

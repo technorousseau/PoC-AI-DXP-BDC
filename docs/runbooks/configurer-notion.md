@@ -41,6 +41,14 @@ gras (**Titre :**, **Texte :**). La description SEO est en citation en haut de l
    lien dans **Lien de la PR**.
 5. Une personne approuve et fusionne la PR. Ti-Joe passe la ligne à **Publié**.
 
+## Créer une campagne
+
+Dans la base Contenus : flèche à côté de **New** › modèle **Nouvelle campagne**. Le modèle
+contient les sections Héros, Cartes, Impact, Bloc régional et Infolettre, à remplir ou à
+supprimer. Le gabarit Notion « campagne » correspond au gabarit `accueil-section` du site
+(page à modules), sous `fr/campagnes/<cle>` et `en/campaigns/<cle>`. Si seule la version
+FR existe, Ti-Joe rédige la version EN et la signale à faire valider dans la PR.
+
 ## Ajouter des rédacteurs
 
 Partagez la page « PoC bdc.ca : rédaction avec Ti-Joe » (bouton **Share**) en tant

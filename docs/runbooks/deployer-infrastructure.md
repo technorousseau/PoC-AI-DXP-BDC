@@ -33,6 +33,13 @@ Actions > **Infrastructure** > **Run workflow** (branche `main`).
    visible avant `terraform init`. Si Terraform échoue, l'exécution est rouge (pipefail).
 2. Lire le plan (résumé de l'exécution et journal), puis relancer avec l'action
    **appliquer** : c'est ce lancement volontaire qui vaut approbation.
+   **Premier lancement seulement :** Terraform attend la validation du certificat HTTPS,
+   qui exige que le domaine soit déjà délégué à Route 53. Pendant que l'exécution tourne,
+   copier les 4 serveurs de noms de la zone (console AWS > Route 53 > Zones hébergées >
+   `pocbdc.info` > enregistrement NS) et les inscrire chez GoDaddy (voir plus bas).
+   La validation suit en général en 15 à 30 minutes (délai maximal de Terraform : 75 min).
+   Le certificat et le WAF sont en `us-east-1` (exigence de CloudFront); le reste est en
+   `ca-central-1`.
 3. Le résumé de l'exécution affiche les serveurs de noms et les variables à reporter.
 
 Le rôle IAM n'accepte que la branche `main` : une branche de travail ne peut pas toucher

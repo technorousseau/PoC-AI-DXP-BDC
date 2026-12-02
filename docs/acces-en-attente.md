@@ -5,8 +5,8 @@ Mis à jour le 2 décembre 2026.
 | Besoin | Pour quoi | Qui | État |
 |---|---|---|---|
 | Accès en écriture au dépôt GitHub | PR de Ti-Joe | Martin | reçu |
-| Compte AWS : rôle IAM pour Terraform, budget autorisé | Créer l'infrastructure | Martin / TI | en attente |
-| Domaine `pocbdc.info` : accès au registraire | Déléguer le DNS vers Route 53 (registraire : GoDaddy; délégation en attente de l'accès AWS) | Martin | en attente |
+| Compte AWS : rôle IAM pour Terraform, budget autorisé | Créer l'infrastructure | Martin / TI | reçu; infrastructure créée le 2 décembre 2026 (54 ressources) |
+| Domaine `pocbdc.info` : accès au registraire | Déléguer le DNS vers Route 53 (registraire : GoDaddy) | Martin | fait le 2 décembre 2026 |
 | Accès éditeur au conteneur GTM `GTM-NG46VVKJ` (ou étapes clic par clic) | Balises GA4, Clarity, événements | Martin | en attente |
 | Export GA4 → BigQuery | Résultats A/B dans GrowthBook | Martin | en attente |
 | Espace Notion + connecteur Notion dans Claude | Rédaction dans le wiki | Martin | en attente |

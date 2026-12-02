@@ -15,7 +15,9 @@ import cf from 'cloudfront';
 const kvs = cf.kvs('${kvs_id}');
 
 async function lire(cle, defaut) {
-  try { return await kvs.get(cle); } catch (e) { return defaut; }
+  let valeur = defaut;
+  try { valeur = await kvs.get(cle); } catch (e) { valeur = defaut; }
+  return valeur;
 }
 
 function refuser() {
@@ -47,9 +49,12 @@ async function handler(event) {
   if (req.uri === '/' || req.uri === '') return rediriger('/fr/a-propos/');
 
   // 3. Personnalisation régionale
-  const pages = JSON.parse(await lire('pages_regionales', '[]'));
+  // Le moteur CloudFront refuse « await » dans les arguments d'un appel : lire d'abord.
+  const pagesBrut = await lire('pages_regionales', '[]');
+  const pages = JSON.parse(pagesBrut);
   if (pages.indexOf(req.uri) !== -1) {
-    const centres = JSON.parse(await lire('centres', '[]'));
+    const centresBrut = await lire('centres', '[]');
+    const centres = JSON.parse(centresBrut);
     let centre = null;
     const temoin = req.cookies.bdc_centre ? req.cookies.bdc_centre.value : null;
     if (temoin && centres.indexOf(temoin) !== -1) centre = temoin;

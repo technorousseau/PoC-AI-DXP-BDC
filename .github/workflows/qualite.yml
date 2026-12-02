@@ -74,3 +74,10 @@ jobs:
       - run: terraform fmt -check -recursive
       - run: terraform init -backend=false
       - run: terraform validate
+      - name: Fonction CloudFront compatible avec le moteur cloudfront-js-2.0
+        # Le moteur refuse « await » à l'intérieur des arguments d'un appel (ex. JSON.parse(await …)).
+        run: |
+          if grep -nE '[(,][[:space:]]*await[[:space:]]' fonctions/*.js; then
+            echo "::error::« await » dans des arguments : assigner d'abord à une variable."
+            exit 1
+          fi

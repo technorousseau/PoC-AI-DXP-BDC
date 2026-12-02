@@ -1,0 +1,8 @@
+# Qui approuve quoi. Une PR ne peut être fusionnée sans l'approbation des propriétaires.
+# Les BCM seront ajoutées par centre quand les centres pilotes seront choisis, ex. :
+# /site/src/data/centres/laval.json @bcm-laval
+
+*                       @technorousseau
+/infra/                 @technorousseau
+/.github/               @technorousseau
+/.claude/               @technorousseau

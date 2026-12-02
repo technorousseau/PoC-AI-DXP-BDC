@@ -15,6 +15,7 @@ const id = `courriel-${langue}`;
     <p>{texte}</p>
     <form method="post" action="/api/formulaires/infolettre" data-formulaire="infolettre">
       <input type="hidden" name="langue" value={langue} />
+      <input type="hidden" name="page" value={Astro.url.pathname} />
       <label for={id}>{ui.courriel}</label>
       <div class="infolettre__ligne">
         <input id={id} name="courriel" type="email" autocomplete="email" required />

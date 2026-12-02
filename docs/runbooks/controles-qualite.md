@@ -1,0 +1,20 @@
+# Contrôles qualité (bloquants)
+
+Workflow `.github/workflows/qualite.yml`, sur chaque PR et chaque fusion dans `main`.
+
+| Contrôle | Outil | Seuil bloquant |
+|---|---|---|
+| Types et schéma du contenu | `astro check` + schéma Zod | aucune erreur |
+| Build | Astro + Pagefind | réussi |
+| Langues officielles, noindex, GTM, consentement, texte de remplissage | `tests/content.mjs` | aucun problème |
+| Accessibilité WCAG 2.1 AA | axe-core (`tests/a11y.mjs`) | aucune violation grave ou critique |
+| Core Web Vitals (laboratoire) | Lighthouse CI (`lighthouserc.json`) | perf ≥ 90, a11y ≥ 95, LCP ≤ 2,5 s, CLS ≤ 0,1, TBT ≤ 200 ms |
+| Liens internes | lychee (hors ligne) | aucun lien brisé |
+| Liens externes | lychee | informatif seulement |
+| Infrastructure | `terraform fmt` + `validate` | réussi |
+
+Mesure du 2 décembre 2026 sur `/fr/a-propos/` : performance 100, accessibilité 100,
+LCP 0,4 s, CLS 0, TBT 0 ms. Le TBT sert d'indicateur de laboratoire pour l'INP; l'INP réel
+sera mesuré avec GA4 (web-vitals) une fois le site en ligne.
+
+À venir : relecture linguistique (LanguageTool) et régression visuelle (Playwright).

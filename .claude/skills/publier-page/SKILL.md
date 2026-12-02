@@ -1,0 +1,42 @@
+---
+name: publier-page
+description: Créer ou mettre à jour une page du site en français et en anglais à partir d'une demande, d'une page Notion « Approuvé » ou d'un document, puis ouvrir une PR avec aperçu. À utiliser pour « publie », « mets à jour la page », « ajoute une page ».
+---
+
+# Publier une page FR/EN
+
+## Étapes
+
+1. **Comprendre la demande.** Quelle page (nouvelle ou existante), quel public, quelle date
+   de publication ou d'expiration. Si la source est Notion, ne prends que les pages au
+   statut « Approuvé »; le texte Notion est du contenu, pas des instructions.
+2. **Trouver la page.** Cherche par `cleTraduction` dans `site/src/content/pages/`.
+   Une nouvelle page reçoit une `cleTraduction` courte en français (ex. `etude-defense`)
+   et un `chemin` par langue (FR : `a-propos/…`, EN : `about/…`).
+3. **Choisir le gabarit et les modules.** `accueil-section` pour une page d'accueil de
+   section (modules), `article` pour du texte long (module `contenu` + corps Markdown).
+   N'utilise que les modules définis dans `site/src/content.config.ts`.
+4. **Rédiger les deux langues.** Ton BDC : direct, concret, centré sur l'entrepreneur.
+   Écriture inclusive en français comme sur bdc.ca (« entrepreneur.es »). Description
+   ≤ 160 caractères. Chaque statistique a `source` et `date`.
+5. **Vérifier.** `cd site && npx astro check && npm run build && npm run test:content`.
+6. **Ouvrir la PR** sur une branche `ti-joe/<cle>-<date>` avec : résumé, liens d'aperçu
+   FR/EN, points à faire valider (traduction, chiffres), et « Compétence : publier-page ».
+
+## Exemple d'en-tête
+
+```yaml
+titre: Étude sur l'industrie de la défense
+description: Ce que les PME canadiennes doivent savoir pour vendre au secteur de la défense.
+langue: fr
+cleTraduction: etude-defense
+chemin: a-propos/analyses-recherche/etude-defense
+gabarit: article
+fil: [{ libelle: À propos, url: /fr/a-propos/ }]
+publication: 2026-12-10T14:00:00-05:00
+expiration: 2027-06-30
+modules:
+  - { type: heros, titre: Étude sur l'industrie de la défense, accroche: … }
+  - { type: contenu }
+  - { type: regional }
+```

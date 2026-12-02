@@ -33,8 +33,10 @@ de l'[ADR 0014](0014-personnalisation-cdn.md) ne suffit pas à les départager.
 - Téléphone affiché : 1-888-463-6232 (« T » sur les pages des centres, centre de solutions
   d'affaires BDC). Le numéro local marqué « F » sur bdc.ca est vraisemblablement un
   télécopieur et n'est pas affiché.
-- Pas de photo des responsables : initiales seulement, tant que les droits d'utilisation
-  et le consentement des personnes ne sont pas confirmés.
+- Pas de photo des responsables : un avatar illustré style BD (`bcm.avatar` : `homme`,
+  `femme` ou `neutre`, fichiers SVG dans `site/src/assets/avatars/`), tant que les droits
+  d'utilisation et le consentement des personnes ne sont pas confirmés. Le choix de
+  l'avatar est fait par un humain, jamais déduit du nom; `neutre` par défaut.
 
 ## Alternatives écartées
 - Code postal (`CloudFront-Viewer-Postal-Code`) : plus fin, mais la liste de codes par

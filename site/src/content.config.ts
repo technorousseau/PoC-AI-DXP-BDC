@@ -77,7 +77,12 @@ const centres = defineCollection({
     province: z.string().length(2),
     adresse: z.object({ fr: z.string(), en: z.string() }),
     telephone: z.string(),
-    bcm: z.object({ nom: z.string(), titre: z.object({ fr: z.string(), en: z.string() }) }),
+    bcm: z.object({
+      nom: z.string(),
+      titre: z.object({ fr: z.string(), en: z.string() }),
+      // Avatar illustré (style BD) en attendant des photos autorisées. Choisi par un humain, jamais deviné du nom.
+      avatar: z.enum(['homme', 'femme', 'neutre']).default('neutre'),
+    }),
     /** Géolocalisation CloudFront vers ce centre (lu par Terraform pour le KeyValueStore). */
     geo: z.object({
       provinces: z.array(z.string().regex(/^[A-Z]{2}-[A-Z]{2}$/)).default([]),

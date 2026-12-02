@@ -3,7 +3,7 @@
   "province": "ON",
   "adresse": {"fr": "137 Glasgow Street, bureau 355, Kitchener (Ontario)  N2G 4X8", "en": "137 Glasgow Street, Suite 355, Kitchener, Ontario N2G 4X8"},
   "telephone": "1-888-463-6232",
-  "bcm": { "nom": "David Cowburn", "titre": { "fr": "Responsable du centre d'affaires", "en": "Business Centre Manager" } },
+  "bcm": { "nom": "David Cowburn", "titre": { "fr": "Responsable du centre d'affaires", "en": "Business Centre Manager" }, "avatar": "neutre" },
   "geo": { "provinces": [], "villes": ["CA-ON:kitchener", "CA-ON:waterloo", "CA-ON:cambridge", "CA-ON:guelph"] },
   "source": "https://www.bdc.ca/en/business-centres/ontario/kitchener",
   "dateSource": "2026-12-02"

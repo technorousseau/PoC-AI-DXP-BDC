@@ -7,6 +7,10 @@
  */
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { t, type Langue } from '../../i18n/ui';
+import homme from '../../assets/avatars/homme.svg?raw';
+import femme from '../../assets/avatars/femme.svg?raw';
+import neutre from '../../assets/avatars/neutre.svg?raw';
+const avatars = { homme, femme, neutre };
 interface Pilier { titre: string; texte: string }
 interface Props {
   langue: Langue;
@@ -22,7 +26,6 @@ const ui = t(langue).regional;
 const centres = (await getCollection('centres')).sort((a, b) => a.data.nom[langue].localeCompare(b.data.nom[langue], langue));
 const nomCentre = centre?.data.nom[langue] ?? '';
 const remplacer = (x?: string) => x?.replaceAll('{centre}', nomCentre);
-const initiales = (nom: string) => nom.split(/\s+/).filter(Boolean).map((m) => m[0]).slice(0, 2).join('').toUpperCase();
 const tel = (n: string) => n.replace(/[^0-9+]/g, '');
 ---
 <section class="section section--alt regional" data-pagefind-ignore aria-labelledby="titre-regional">
@@ -42,7 +45,7 @@ const tel = (n: string) => n.replace(/[^0-9+]/g, '');
           <aside class="regional__contact" aria-label={`${ui.centre} ${nomCentre}`}>
             <p class="regional__surtitre">{ui.centre} · {nomCentre}</p>
             <div class="regional__personne">
-              <span class="regional__avatar" aria-hidden="true">{initiales(centre.data.bcm.nom)}</span>
+              <span class="regional__avatar" aria-hidden="true" set:html={avatars[centre.data.bcm.avatar]} />
               <p><span class="regional__role">{ui.bcm}</span><br /><strong>{centre.data.bcm.nom}</strong><br />{centre.data.bcm.titre[langue]}</p>
             </div>
             <p class="regional__adresse">{centre.data.adresse[langue]}</p>
@@ -97,7 +100,8 @@ const tel = (n: string) => n.replace(/[^0-9+]/g, '');
   .regional__surtitre, .regional__role { text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8rem; font-weight: 700; color: var(--couleur-texte-doux); margin: 0; }
   .regional__personne { display: flex; gap: var(--esp-4); align-items: center; margin: var(--esp-4) 0; }
   .regional__personne p { margin: 0; }
-  .regional__avatar { flex: none; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--couleur-accent); color: #fff; font-weight: 700; font-size: 1.1rem; }
+  .regional__avatar { flex: none; display: block; width: 4.5rem; height: 4.5rem; }
+  .regional__avatar :global(svg) { display: block; width: 100%; height: 100%; }
   .regional__adresse { color: var(--couleur-texte-doux); }
   .regional__choix { margin-top: var(--esp-8); }
   .regional__choix-titre { font-weight: 700; margin-bottom: var(--esp-2); }

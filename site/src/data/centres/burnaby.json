@@ -3,7 +3,7 @@
   "province": "BC",
   "adresse": {"fr": "3999 Henning Drive, bureau 302, Burnaby (Colombie-Britannique)  V5C 6P9", "en": "3999 Henning Drive, Suite 302, Burnaby, British Columbia V5C 6P9"},
   "telephone": "1-888-463-6232",
-  "bcm": { "nom": "Sarah Lloyd", "titre": { "fr": "Responsable du centre d'affaires", "en": "Business Centre Manager" } },
+  "bcm": { "nom": "Sarah Lloyd", "titre": { "fr": "Responsable du centre d'affaires", "en": "Business Centre Manager" }, "avatar": "neutre" },
   "geo": { "provinces": ["CA-BC"], "villes": [] },
   "source": "https://www.bdc.ca/en/business-centres/british-columbia/burnaby",
   "dateSource": "2026-12-02"

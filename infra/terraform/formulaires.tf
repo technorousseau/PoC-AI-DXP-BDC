@@ -84,8 +84,12 @@ resource "aws_lambda_function" "formulaires" {
 
   environment {
     variables = {
-      TABLE      = aws_dynamodb_table.soumissions.name
-      EXPEDITEUR = "ne-pas-repondre@${var.domaine}"
+      TABLE               = aws_dynamodb_table.soumissions.name
+      EXPEDITEUR          = "ne-pas-repondre@${var.domaine}"
+      SITE_URL            = "https://www.${var.domaine}"
+      HUBSPOT_PORTAIL     = var.hubspot_portail
+      HUBSPOT_FORMULAIRES = jsonencode(var.hubspot_formulaires)
+      HUBSPOT_API_HOTE    = var.hubspot_api_hote
     }
   }
 

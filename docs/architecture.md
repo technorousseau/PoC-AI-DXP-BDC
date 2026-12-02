@@ -227,7 +227,7 @@ le conteneur GTM**, pas dans la page. Événements envoyés dans le `dataLayer` 
 | 1. Fondations | Dépôt, Astro, gabarits, Terraform, CI/CD, compétences, docs | en cours |
 | 2. Migration À propos | Pages FR/EN migrées par `migrer-page`, temps mesuré | à faire |
 | 3. Centres pilotes | 3 à 5 centres, BCM, personnalisation au CDN | en attente des centres |
-| 4. Conversion et mesure | Formulaires, HubSpot, courriel, GA4, Clarity, A/B | à faire |
+| 4. Conversion et mesure | Formulaires, HubSpot, courriel, GA4, Clarity, A/B | en cours : formulaires, relais HubSpot et SES branchés |
 | 5. Exercice chronométré | Annonce gouvernementale simulée, < 2 h | à faire |
 | 6. Dossier d'affaires | Mesures, coûts réels de l'IA, TCO 5 ans | à faire |
 

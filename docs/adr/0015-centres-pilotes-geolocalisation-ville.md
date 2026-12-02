@@ -1,0 +1,44 @@
+# 0015. Centres pilotes et géolocalisation par ville
+
+- Statut : Accepté
+- Date : 2026-12-02
+- Décideur : Martin (choix des centres); Claude (mise en œuvre)
+
+## Contexte
+Martin a choisi 4 centres pilotes : Burnaby (C.-B.), Kitchener-Waterloo, Mississauga et
+Vaughan (Ontario). Trois sont dans la même province : la géolocalisation par province
+de l'[ADR 0014](0014-personnalisation-cdn.md) ne suffit pas à les départager.
+
+## Décision
+- **Géolocalisation par ville d'abord, puis par province.** La fonction CloudFront lit
+  l'en-tête `CloudFront-Viewer-City` et cherche la clé `ville:<pays>-<région>:<ville>`
+  (ex. `ville:CA-ON:kitchener`), puis `geo:<pays>-<région>` (ex. `geo:CA-BC`). Sans
+  correspondance : version nationale (ex. Toronto, Québec).
+- **Une seule source de vérité : les fiches `site/src/data/centres/*.json`.** Chaque fiche
+  déclare ses provinces et ses villes (`geo`). Terraform lit ces fiches pour remplir le
+  KeyValueStore; les variables `centres_pilotes` et `regions_vers_centres` sont retirées.
+  Ajouter un centre = une fiche JSON dans une PR, puis **Infrastructure** > **appliquer**.
+- **Choix du visiteur.** Le bloc régional propose les centres pilotes (boutons) et, sur
+  une variante, « Voir la version nationale ». Le choix pose le témoin nécessaire
+  `bdc_centre` (valeur d'un centre ou `national`), prioritaire sur la géolocalisation.
+- **Angle éditorial.** Le bloc parle d'un défi ou d'une occasion d'affaires (repris de la
+  campagne de considération « Whatever comes next for your business »,
+  bdc.ca/en/solutions/business-goals) plutôt que du seul prêt.
+
+## Conséquences
+- La géolocalisation par IP à l'échelle de la ville est approximative (réseaux mobiles,
+  RPV) : le choix explicite reste toujours possible et prioritaire.
+- Les villes associées à chaque centre ont été proposées par Claude (bdc.ca ne publie pas
+  de territoire par centre) : à valider par chaque responsable de centre.
+- Téléphone affiché : 1-888-463-6232 (« T » sur les pages des centres, centre de solutions
+  d'affaires BDC). Le numéro local marqué « F » sur bdc.ca est vraisemblablement un
+  télécopieur et n'est pas affiché.
+- Pas de photo des responsables : un avatar illustré style BD (`bcm.avatar` : `homme`,
+  `femme` ou `neutre`, fichiers SVG dans `site/src/assets/avatars/`), tant que les droits
+  d'utilisation et le consentement des personnes ne sont pas confirmés. Le choix de
+  l'avatar est fait par un humain, jamais déduit du nom; `neutre` par défaut.
+
+## Alternatives écartées
+- Code postal (`CloudFront-Viewer-Postal-Code`) : plus fin, mais la liste de codes par
+  centre serait longue et aussi approximative par IP.
+- Rattacher toute l'Ontario à un seul centre : faux pour deux des trois centres.

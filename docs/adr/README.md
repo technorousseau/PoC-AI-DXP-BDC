@@ -20,3 +20,4 @@ remplace et on met le statut de l'ancien à « Remplacé par NNNN ».
 | [0012](0012-agent-ti-joe.md) | Agent Ti-Joe Connaissant (Claude) et Espace Ti-Joe | Accepté |
 | [0013](0013-controle-couts-claude.md) | Contrôle des coûts de Claude | Accepté |
 | [0014](0014-personnalisation-cdn.md) | Personnalisation au CDN | Accepté |
+| [0015](0015-centres-pilotes-geolocalisation-ville.md) | Centres pilotes et géolocalisation par ville | Accepté |

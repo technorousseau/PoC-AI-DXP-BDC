@@ -35,7 +35,17 @@ const module = z.discriminatedUnion('type', [
   z.object({ type: z.literal('certification'), titre: z.string(), texte: z.string(), liens: z.array(lien).default([]) }),
   z.object({ type: z.literal('tuiles'), titre: z.string(), tuiles: z.array(carte) }),
   z.object({ type: z.literal('infolettre'), titre: z.string(), texte: z.string() }),
-  z.object({ type: z.literal('regional'), titre: z.string().optional() }),
+  z.object({
+    type: z.literal('regional'),
+    /** Titre et texte de la variante d'un centre; « {centre} » est remplacé par son nom. */
+    titre: z.string().optional(),
+    texte: z.string().optional(),
+    /** Façons d'aider (défi ou occasion), affichées avec la personne-ressource du centre. */
+    piliers: z.array(z.object({ titre: z.string(), texte: z.string() })).default([]),
+    /** Bloc de la version nationale : invitation à choisir un centre. */
+    titreNational: z.string().optional(),
+    texteNational: z.string().optional(),
+  }),
   z.object({ type: z.literal('contenu') }), // insère le corps Markdown de la page
 ]);
 
@@ -64,13 +74,23 @@ const centres = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/data/centres' }),
   schema: z.object({
     nom: z.object({ fr: z.string(), en: z.string() }),
-    region: z.string(),
+    province: z.string().length(2),
+    adresse: z.object({ fr: z.string(), en: z.string() }),
     telephone: z.string(),
-    adresse: z.string(),
-    bcm: z.object({ nom: z.string(), titre: z.object({ fr: z.string(), en: z.string() }) }),
-    expertises: z.object({ fr: z.array(z.string()), en: z.array(z.string()) }),
-    codesPostaux: z.array(z.string()).default([]),
-    exemple: z.boolean().default(false),
+    bcm: z.object({
+      nom: z.string(),
+      titre: z.object({ fr: z.string(), en: z.string() }),
+      // Avatar illustré (style BD) en attendant des photos autorisées. Choisi par un humain, jamais deviné du nom.
+      avatar: z.enum(['homme', 'femme', 'neutre']).default('neutre'),
+    }),
+    /** Géolocalisation CloudFront vers ce centre (lu par Terraform pour le KeyValueStore). */
+    geo: z.object({
+      provinces: z.array(z.string().regex(/^[A-Z]{2}-[A-Z]{2}$/)).default([]),
+      villes: z.array(z.string().regex(/^[A-Z]{2}-[A-Z]{2}:[a-z0-9-]+$/)).default([]),
+    }),
+    /** Page publique d'où viennent l'adresse et le téléphone. */
+    source: z.url(),
+    dateSource: z.coerce.date(),
   }),
 });
 

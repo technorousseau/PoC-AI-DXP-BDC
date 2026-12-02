@@ -14,16 +14,23 @@ resource "aws_cloudfrontkeyvaluestore_keys_exclusive" "config" {
   }
   resource_key_value_pair {
     key   = "centres"
-    value = jsonencode(var.centres_pilotes)
+    value = jsonencode(local.centres_pilotes)
   }
   resource_key_value_pair {
     key   = "pages_regionales"
     value = jsonencode(var.pages_regionales)
   }
   dynamic "resource_key_value_pair" {
-    for_each = var.regions_vers_centres
+    for_each = local.provinces_vers_centres
     content {
       key   = "geo:${resource_key_value_pair.key}"
+      value = resource_key_value_pair.value
+    }
+  }
+  dynamic "resource_key_value_pair" {
+    for_each = local.villes_vers_centres
+    content {
+      key   = "ville:${resource_key_value_pair.key}"
       value = resource_key_value_pair.value
     }
   }
@@ -51,7 +58,7 @@ resource "aws_cloudfront_origin_request_policy" "geo" {
   headers_config {
     header_behavior = "whitelist"
     headers {
-      items = ["CloudFront-Viewer-Country", "CloudFront-Viewer-Country-Region"]
+      items = ["CloudFront-Viewer-Country", "CloudFront-Viewer-Country-Region", "CloudFront-Viewer-City"]
     }
   }
   cookies_config {

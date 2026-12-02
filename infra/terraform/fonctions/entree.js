@@ -21,6 +21,13 @@ async function lire(cle, defaut) {
   return valeur;
 }
 
+// « Richmond Hill » ou « Richmond%20Hill » → « richmond-hill » (mêmes clés que Terraform).
+function normaliserVille(v) {
+  let texte = v;
+  try { texte = decodeURIComponent(v); } catch (e) { texte = v; }
+  return texte.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
 function refuser() {
   return {
     statusCode: 401,
@@ -65,15 +72,24 @@ async function handler(event) {
     const centres = JSON.parse(centresBrut);
     let centre = null;
     const temoin = req.cookies.bdc_centre ? req.cookies.bdc_centre.value : null;
-    if (temoin && centres.indexOf(temoin) !== -1) centre = temoin;
+    // 1) Choix explicite : un centre pilote, ou « national » pour ne jamais personnaliser.
+    if (temoin === 'national') centre = 'national';
+    else if (temoin && centres.indexOf(temoin) !== -1) centre = temoin;
+    // 3) Géolocalisation : d'abord la ville (plusieurs centres dans une province),
+    //    puis la province.
     if (!centre) {
       const pays = req.headers['cloudfront-viewer-country'];
       const region = req.headers['cloudfront-viewer-country-region'];
+      const ville = req.headers['cloudfront-viewer-city'];
       if (pays && region) {
-        const c = await lire('geo:' + pays.value + '-' + region.value, null);
+        const prefixe = pays.value + '-' + region.value;
+        let c = null;
+        if (ville) c = await lire('ville:' + prefixe + ':' + normaliserVille(ville.value), null);
+        if (!c) c = await lire('geo:' + prefixe, null);
         if (c && centres.indexOf(c) !== -1) centre = c;
       }
     }
+    if (centre === 'national') centre = null;
     if (centre) req.uri = '/variantes/' + centre + req.uri;
   }
 

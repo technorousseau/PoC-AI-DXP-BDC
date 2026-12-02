@@ -45,6 +45,17 @@ modules:
       - { valeur: '$58.6B', libelle: committed exclusively to business owners, source: https://www.bdc.ca/en/about, date: 2026-12-02 }
       - { valeur: '82%', libelle: of our clients are satisfied with our services, source: https://www.bdc.ca/en/about, date: 2026-12-02 }
   - type: regional
+    titre: A challenge or an opportunity? Talk it through with the {centre} team.
+    texte: Whether you’re investing, growing or working through a challenge, the {centre} business centre team helps you understand your options and take the next step.
+    piliers:
+      - titre: "Fund your next move"
+        texte: "Get flexible financing that helps preserve cash flow while you put your plans into action."
+      - titre: "Make confident business decisions"
+        texte: "Draw on practical expertise to challenge your thinking, strengthen your plans and decide what comes next."
+      - titre: "Work with a long-term partner"
+        texte: "Businesses go through highs and lows. Count on our patient support in times of need."
+    titreNational: A challenge or an opportunity? Let’s talk, close to you.
+    texteNational: Choose your business centre to meet the team that can support you.
   - type: certification
     titre: BDC Achieves PAIR Phase 1 Certification from CCIB
     texte: BDC has earned Partnership Accreditation in Indigenous Relations (PAIR), Phase 1, from the Canadian Council for Indigenous Business.

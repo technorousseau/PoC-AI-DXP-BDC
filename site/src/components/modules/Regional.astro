@@ -1,23 +1,112 @@
 ---
 /**
- * Bloc régional : centre d'affaires, BCM, expertises et téléphone.
- * Le build produit une variante de la page par centre pilote; une fonction
- * CloudFront choisit la variante à servir (voir docs/architecture.md, section 6).
+ * Bloc régional. Sur une variante de centre : « Un défi ou une occasion? », les façons
+ * d'aider, la personne-ressource du centre et son téléphone. Sur la version nationale :
+ * invitation à choisir son centre. Le choix pose le témoin nécessaire bdc_centre, que la
+ * fonction CloudFront lit en priorité (voir docs/architecture.md, personnalisation).
  */
+import { getCollection, type CollectionEntry } from 'astro:content';
 import { t, type Langue } from '../../i18n/ui';
-import type { CollectionEntry } from 'astro:content';
-interface Props { langue: Langue; centre?: CollectionEntry<'centres'>; titre?: string }
-const { langue, centre, titre } = Astro.props;
+import homme from '../../assets/avatars/homme.svg?raw';
+import femme from '../../assets/avatars/femme.svg?raw';
+import neutre from '../../assets/avatars/neutre.svg?raw';
+const avatars = { homme, femme, neutre };
+interface Pilier { titre: string; texte: string }
+interface Props {
+  langue: Langue;
+  centre?: CollectionEntry<'centres'>;
+  titre?: string;
+  texte?: string;
+  piliers?: Pilier[];
+  titreNational?: string;
+  texteNational?: string;
+}
+const { langue, centre, titre, texte, piliers = [], titreNational, texteNational } = Astro.props;
 const ui = t(langue).regional;
+const centres = (await getCollection('centres')).sort((a, b) => a.data.nom[langue].localeCompare(b.data.nom[langue], langue));
+const nomCentre = centre?.data.nom[langue] ?? '';
+const remplacer = (x?: string) => x?.replaceAll('{centre}', nomCentre);
+const tel = (n: string) => n.replace(/[^0-9+]/g, '');
 ---
-{centre && (
-  <section class="section section--alt" data-pagefind-ignore>
-    <div class="conteneur regional">
-      <h2>{titre ?? ui.titre}{langue === 'fr' ? ' : ' : ': '}{centre.data.nom[langue]}</h2>
-      <p><strong>{ui.bcm}</strong>{langue === 'fr' ? ' : ' : ': '}{centre.data.bcm.nom}, {centre.data.bcm.titre[langue]}</p>
-      <p><strong>{ui.expertises}</strong>{langue === 'fr' ? ' : ' : ': '}{centre.data.expertises[langue].join(', ')}</p>
-      <p>{centre.data.adresse}</p>
-      <a class="bouton" href={`tel:${centre.data.telephone.replace(/[^0-9+]/g, '')}`} data-centre={centre.id}>{ui.appeler} {centre.data.telephone}</a>
+<section class="section section--alt regional" data-pagefind-ignore aria-labelledby="titre-regional">
+  <div class="conteneur">
+    {centre ? (
+      <>
+        <h2 id="titre-regional">{remplacer(titre) ?? `${ui.titre} : ${nomCentre}`}</h2>
+        {texte && <p class="regional__intro">{remplacer(texte)}</p>}
+        <div class="regional__grille">
+          {piliers.length > 0 && (
+            <ul class="regional__piliers">
+              {piliers.map((p) => (
+                <li><h3>{p.titre}</h3><p>{p.texte}</p></li>
+              ))}
+            </ul>
+          )}
+          <aside class="regional__contact" aria-label={`${ui.centre} ${nomCentre}`}>
+            <p class="regional__surtitre">{ui.centre} · {nomCentre}</p>
+            <div class="regional__personne">
+              <span class="regional__avatar" aria-hidden="true" set:html={avatars[centre.data.bcm.avatar]} />
+              <p><span class="regional__role">{ui.bcm}</span><br /><strong>{centre.data.bcm.nom}</strong><br />{centre.data.bcm.titre[langue]}</p>
+            </div>
+            <p class="regional__adresse">{centre.data.adresse[langue]}</p>
+            <a class="bouton" href={`tel:${tel(centre.data.telephone)}`} data-centre={centre.id}>{ui.appeler} {centre.data.telephone}</a>
+          </aside>
+        </div>
+      </>
+    ) : (
+      <>
+        <h2 id="titre-regional">{titreNational ?? ui.titre}</h2>
+        {texteNational && <p class="regional__intro">{texteNational}</p>}
+      </>
+    )}
+    <div class="regional__choix">
+      <p class="regional__choix-titre">{centre ? ui.changer : ui.titre}</p>
+      <ul>
+        {centres.map((c) => (
+          <li>
+            <button type="button" class="bouton-secondaire" data-choix-centre={c.id} aria-pressed={c.id === centre?.id ? 'true' : 'false'}>
+              {c.data.nom[langue]}{c.id === centre?.id && <span class="visuellement-cache"> ({ui.actuel})</span>}
+            </button>
+          </li>
+        ))}
+        {centre && (
+          <li><button type="button" class="bouton-lien" data-choix-centre="national">{ui.national}</button></li>
+        )}
+      </ul>
     </div>
-  </section>
-)}
+  </div>
+</section>
+<script>
+  // Choix explicite du centre : témoin nécessaire (pas de consentement requis),
+  // lu par la fonction CloudFront, qui sert la variante du centre au rechargement.
+  document.querySelectorAll<HTMLButtonElement>('[data-choix-centre]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const id = b.dataset.choixCentre ?? 'national';
+      document.cookie = `bdc_centre=${encodeURIComponent(id)}; Max-Age=15552000; Path=/; Secure; SameSite=Lax`;
+      (window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({ event: 'choix_centre', centre: id });
+      location.reload();
+    });
+  });
+</script>
+<style>
+  .regional__intro { max-width: 48rem; font-size: var(--taille-m); }
+  .regional__grille { display: grid; gap: var(--esp-6); margin-top: var(--esp-6); }
+  @media (min-width: 60rem) { .regional__grille { grid-template-columns: 2fr 1fr; align-items: start; } }
+  .regional__piliers { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--esp-4); }
+  .regional__piliers li { background: var(--couleur-fond); border-left: 4px solid var(--couleur-accent); border-radius: var(--rayon); padding: var(--esp-4) var(--esp-6); }
+  .regional__piliers h3 { font-size: var(--taille-m); margin: 0 0 var(--esp-1); }
+  .regional__piliers p { margin: 0; }
+  .regional__contact { background: var(--couleur-fond); border: 1px solid var(--couleur-bordure); border-top: 4px solid var(--couleur-accent); border-radius: var(--rayon); padding: var(--esp-6); box-shadow: var(--ombre); }
+  .regional__surtitre, .regional__role { text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8rem; font-weight: 700; color: var(--couleur-texte-doux); margin: 0; }
+  .regional__personne { display: flex; gap: var(--esp-4); align-items: center; margin: var(--esp-4) 0; }
+  .regional__personne p { margin: 0; }
+  .regional__avatar { flex: none; display: block; width: 4.5rem; height: 4.5rem; }
+  .regional__avatar :global(svg) { display: block; width: 100%; height: 100%; }
+  .regional__adresse { color: var(--couleur-texte-doux); }
+  .regional__choix { margin-top: var(--esp-8); }
+  .regional__choix-titre { font-weight: 700; margin-bottom: var(--esp-2); }
+  .regional__choix ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--esp-2); align-items: center; }
+  .bouton-secondaire { font: inherit; cursor: pointer; padding: var(--esp-2) var(--esp-4); border: 2px solid var(--couleur-accent); border-radius: var(--rayon); background: var(--couleur-fond); color: var(--couleur-accent); font-weight: 600; }
+  .bouton-secondaire[aria-pressed='true'] { background: var(--couleur-accent); color: #fff; }
+  .bouton-lien { font: inherit; cursor: pointer; background: none; border: 0; color: var(--couleur-accent); text-decoration: underline; padding: var(--esp-2); }
+</style>

@@ -13,6 +13,9 @@
 4. La personne responsable (CODEOWNERS) approuve et fusionne : le workflow « Déploiement »
    publie sur le CDN en quelques minutes.
 
+Pour rédiger dans Notion (base « Contenus », statuts, propriétés) : voir
+[configurer-notion.md](configurer-notion.md).
+
 ## Publication à une date précise
 
 Mettez `publication:` (et éventuellement `expiration:`) dans l'en-tête de la page. Le site

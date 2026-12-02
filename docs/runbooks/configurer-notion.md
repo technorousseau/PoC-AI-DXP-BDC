@@ -35,7 +35,12 @@ gras (**Titre :**, **Texte :**). La description SEO est en citation en haut de l
 
 1. La personne rédige ou modifie la page FR et la page EN (même clé de traduction).
 2. Elle passe les deux au statut **Approuvé**.
-3. Elle demande à Ti-Joe : « publie la page Notion "À propos" ».
+3. Elle demande à Ti-Joe : « publie la page Notion "À propos" », ou elle attend la
+   vérification automatique : du lundi au vendredi, de 8 h à 18 h (heure de Toronto),
+   Ti-Joe vérifie la base toutes les heures et traite chaque page « Approuvé » dont le
+   « Lien de la PR » est vide. Une page incomplète (chiffre sans source, section vide)
+   reçoit un commentaire Notion et repasse à « À réviser ». Cette tâche planifiée
+   (« Ti-Joe : pages Notion approuvées → PR ») se gère dans le projet Claude.
 4. Ti-Joe (compétence `publier-page`) lit la page avec le connecteur Notion, met à jour
    `site/src/content/pages/{fr,en}/…`, lance les contrôles et ouvre la PR. Il inscrit le
    lien dans **Lien de la PR**.

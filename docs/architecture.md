@@ -188,7 +188,8 @@ Le même mécanisme servira à l'affectation A/B, sans scintillement. Voir [ADR 
 
 ## 7. Hébergement AWS
 
-Tout est décrit en Terraform dans `infra/terraform/` (voir le
+Tout est décrit en Terraform dans `infra/terraform/` et s'applique depuis le workflow GitHub
+« Infrastructure » avec un rôle IAM obtenu par OIDC (voir le
 [runbook](runbooks/deployer-infrastructure.md)). **Rien n'est encore appliqué** : en attente
 de l'accès AWS et du DNS.
 

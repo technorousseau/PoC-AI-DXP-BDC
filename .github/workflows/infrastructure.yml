@@ -1,0 +1,103 @@
+# Infrastructure AWS : Terraform lancé à la main depuis GitHub Actions.
+# Actions > Infrastructure > Run workflow :
+#   - action « plan »      : montre ce qui changerait, ne modifie rien;
+#   - action « appliquer » : refait le plan puis l'applique.
+# Seule une personne avec accès en écriture au dépôt peut le lancer, et seulement depuis main
+# (le rôle IAM n'accepte que la branche main). Lancer « plan » d'abord, lire, puis « appliquer ».
+#
+# Prérequis (voir docs/runbooks/deployer-infrastructure.md) :
+# - rôle IAM « pocbdc-terraform-github » (OIDC GitHub, branche main) : variable AWS_TERRAFORM_ROLE_ARN
+# - variable COURRIEL_ALERTES, secret SITE_IDENTIFIANTS (utilisateur:motdepasse du site)
+name: Infrastructure
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'plan (aucun changement) ou appliquer'
+        type: choice
+        options: [plan, appliquer]
+        default: plan
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: infrastructure
+  cancel-in-progress: false
+
+env:
+  TF_IN_AUTOMATION: 'true'
+  TF_VAR_courriel_alertes: ${{ vars.COURRIEL_ALERTES }}
+  TF_VAR_identifiants_site: ${{ secrets.SITE_IDENTIFIANTS }}
+
+defaults:
+  run:
+    working-directory: infra/terraform
+
+jobs:
+  terraform:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.2
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_TERRAFORM_ROLE_ARN }}
+          aws-region: ca-central-1
+      - name: Vérifier les prérequis
+        run: |
+          test -n "$TF_VAR_courriel_alertes" || { echo "::error::Variable COURRIEL_ALERTES manquante"; exit 1; }
+          test -n "$TF_VAR_identifiants_site" || { echo "::error::Secret SITE_IDENTIFIANTS manquant"; exit 1; }
+      - name: Compartiment d'état Terraform (créé au premier lancement)
+        id: etat
+        run: |
+          COMPTE=$(aws sts get-caller-identity --query Account --output text)
+          SEAU="pocbdc-terraform-etat-${COMPTE}"
+          if ! aws s3api head-bucket --bucket "$SEAU" 2>/dev/null; then
+            aws s3api create-bucket --bucket "$SEAU" --region ca-central-1 \
+              --create-bucket-configuration LocationConstraint=ca-central-1
+            aws s3api put-bucket-versioning --bucket "$SEAU" --versioning-configuration Status=Enabled
+            aws s3api put-public-access-block --bucket "$SEAU" --public-access-block-configuration \
+              BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true
+          fi
+          echo "seau=$SEAU" >> "$GITHUB_OUTPUT"
+      - name: Init
+        run: |
+          terraform init -input=false \
+            -backend-config="bucket=${{ steps.etat.outputs.seau }}" \
+            -backend-config="key=poc/terraform.tfstate" \
+            -backend-config="region=ca-central-1" \
+            -backend-config="encrypt=true" \
+            -backend-config="use_lockfile=true"
+      - name: Plan
+        run: |
+          terraform plan -input=false -no-color -out=plan.tfplan | tee plan.txt
+          {
+            echo "### Plan Terraform"
+            echo '```'
+            grep -E '^(Plan:|No changes)' plan.txt || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Appliquer
+        if: inputs.action == 'appliquer'
+        run: terraform apply -input=false -no-color plan.tfplan
+      - name: Sorties à reporter
+        if: inputs.action == 'appliquer'
+        run: |
+          {
+            echo "### Infrastructure créée"
+            echo "**Serveurs de noms à inscrire chez GoDaddy :**"
+            echo '```'
+            terraform output -json serveurs_de_noms | jq -r '.[]'
+            echo '```'
+            echo "**Variables du dépôt pour le déploiement du site :**"
+            echo '```'
+            terraform output -json variables_github | jq -r 'to_entries[] | "\(.key)=\(.value)"'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+

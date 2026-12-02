@@ -1,33 +1,48 @@
 # Déployer l'infrastructure AWS
 
-**État : écrit et validé (`terraform validate`), pas encore appliqué.** Ti-Joe n'applique
-jamais Terraform lui-même : une personne avec l'accès AWS le fait.
+**État : écrit et validé, pas encore appliqué.** Terraform s'applique depuis GitHub Actions
+(workflow « Infrastructure »), lancé par un humain. Ti-Joe ne l'applique jamais lui-même.
 
-## Une seule fois : préparer l'état Terraform
+## Une seule fois : préparer l'accès (console AWS)
 
-```bash
-aws s3api create-bucket --bucket pocbdc-terraform-etat-<ID_COMPTE> \
-  --region ca-central-1 --create-bucket-configuration LocationConstraint=ca-central-1
-aws s3api put-bucket-versioning --bucket pocbdc-terraform-etat-<ID_COMPTE> \
-  --versioning-configuration Status=Enabled
-cd infra/terraform
-cp backend.hcl.exemple backend.hcl          # remplacer <ID_COMPTE>
-cp terraform.tfvars.exemple terraform.tfvars # mettre courriel_alertes
-```
+1. IAM > Fournisseurs d'identité > Ajouter : OpenID Connect,
+   URL `https://token.actions.githubusercontent.com`, public `sts.amazonaws.com`.
+2. IAM > Rôles > Créer : Identité Web, ce fournisseur, organisation `technorousseau`,
+   dépôt `PoC-AI-DXP-BDC`, branche `main`; autorisation `AdministratorAccess` (PoC);
+   nom `pocbdc-terraform-github`.
+3. Dans GitHub (Settings > Secrets and variables > Actions) :
+   - variable `AWS_TERRAFORM_ROLE_ARN` = ARN du rôle;
+   - variable `COURRIEL_ALERTES` = adresse des alertes;
+   - secret `SITE_IDENTIFIANTS` = `utilisateur:motdepasse` du site (jamais dans Git ni dans le clavardage).
+
+Aucune clé AWS n'est stockée : GitHub emprunte le rôle par OIDC à chaque exécution.
 
 ## Appliquer
 
+Actions > **Infrastructure** > **Run workflow** (branche `main`).
+
+1. Lancer avec l'action **plan** : crée au besoin le compartiment d'état
+   `pocbdc-terraform-etat-<compte>` et affiche ce qui changerait, sans rien modifier.
+2. Lire le plan (résumé de l'exécution et journal), puis relancer avec l'action
+   **appliquer** : c'est ce lancement volontaire qui vaut approbation.
+3. Le résumé de l'exécution affiche les serveurs de noms et les variables à reporter.
+
+Le rôle IAM n'accepte que la branche `main` : une branche de travail ne peut pas toucher
+à l'infrastructure.
+
+### En local (optionnel)
+
 ```bash
-export TF_VAR_identifiants_site='demo:<mot de passe partagé>'
-terraform init -backend-config=backend.hcl
-terraform plan -out plan.tfplan
-terraform apply plan.tfplan
+cd infra/terraform
+cp backend.hcl.exemple backend.hcl   # remplacer <ID_COMPTE>
+export TF_VAR_identifiants_site='demo:<mot de passe>' TF_VAR_courriel_alertes='…'
+terraform init -backend-config=backend.hcl && terraform plan
 ```
 
 ## Après le premier `apply`
 
-1. **DNS** : inscrire les `serveurs_de_noms` (sortie Terraform) chez le registraire de
-   `pocbdc.info`. Le certificat ACM se valide ensuite tout seul (quelques minutes à
+1. **DNS** : inscrire les 4 serveurs de noms chez GoDaddy (Mon domaine > `pocbdc.info` >
+   DNS > Serveurs de noms > Modifier > « J'utiliserai mes propres serveurs de noms »). Le certificat ACM se valide ensuite tout seul (quelques minutes à
    quelques heures); relancer `terraform apply` s'il a expiré entre-temps.
 2. **GitHub** : créer l'environnement `production` (Settings > Environments) et copier
    les valeurs de la sortie `variables_github` dans les variables du dépôt.

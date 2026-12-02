@@ -10,6 +10,7 @@ import Impact from './modules/Impact.astro';
 import Certification from './modules/Certification.astro';
 import Infolettre from './modules/Infolettre.astro';
 import Regional from './modules/Regional.astro';
+import Alerte from './modules/Alerte.astro';
 
 interface Props { page: CollectionEntry<'pages'>; centre?: CollectionEntry<'centres'> }
 const { page, centre } = Astro.props;
@@ -27,6 +28,7 @@ const langue = page.data.langue;
     case 'certification': return <Certification {...m} />;
     case 'infolettre': return <Infolettre {...m} langue={langue} />;
     case 'regional': return <Regional {...m} langue={langue} centre={centre} fixe={page.data.region !== 'national'} />;
+    case 'alerte': return <Alerte {...m} langue={langue} />;
     case 'contenu': return <div class="section conteneur prose"><Content /></div>;
   }
 })}

@@ -1,0 +1,22 @@
+---
+/**
+ * Bandeau d'alerte : annonce importante (ex. annonce gouvernementale) placée en haut
+ * d'une page, avec un lien vers la page qui l'explique.
+ */
+import type { Langue } from '../../i18n/ui';
+interface Props { texte: string; lien: { libelle: string; url: string }; langue: Langue }
+const { texte, lien, langue } = Astro.props;
+---
+<aside class="alerte" aria-label={langue === 'fr' ? 'Annonce importante' : 'Important announcement'} data-pagefind-ignore>
+  <div class="conteneur alerte__contenu">
+    <span class="alerte__icone" aria-hidden="true">!</span>
+    <p>{texte} <a href={lien.url}>{lien.libelle}</a></p>
+  </div>
+</aside>
+<style>
+  .alerte { background: #fff4d6; border-bottom: 3px solid var(--couleur-focus); }
+  .alerte__contenu { display: flex; gap: var(--esp-3); align-items: center; padding-block: var(--esp-3); }
+  .alerte p { margin: 0; font-weight: 600; color: var(--couleur-texte); }
+  .alerte a { color: var(--couleur-marque); text-decoration: underline; white-space: nowrap; }
+  .alerte__icone { flex: none; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--couleur-marque); color: #fff; font-weight: 700; }
+</style>

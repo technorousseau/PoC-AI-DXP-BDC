@@ -46,6 +46,8 @@ const module = z.discriminatedUnion('type', [
     titreNational: z.string().optional(),
     texteNational: z.string().optional(),
   }),
+  /** Bandeau d'alerte (ex. annonce gouvernementale) : une phrase et un lien vers la page détaillée. */
+  z.object({ type: z.literal('alerte'), texte: z.string(), lien: lien }),
   z.object({ type: z.literal('contenu') }), // insère le corps Markdown de la page
 ]);
 

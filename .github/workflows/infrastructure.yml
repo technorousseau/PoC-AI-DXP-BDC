@@ -29,11 +29,14 @@ concurrency:
 
 env:
   TF_IN_AUTOMATION: 'true'
-  TF_VAR_courriel_alertes: ${{ vars.COURRIEL_ALERTES }}
+  # Secret de préférence : le dépôt est public et les journaux d'exécution aussi.
+  TF_VAR_courriel_alertes: ${{ secrets.COURRIEL_ALERTES || vars.COURRIEL_ALERTES }}
   TF_VAR_identifiants_site: ${{ secrets.SITE_IDENTIFIANTS }}
 
 defaults:
   run:
+    # shell: bash active pipefail : un échec de terraform dans « | tee » fait échouer l'étape.
+    shell: bash
     working-directory: infra/terraform
 
 jobs:
@@ -58,7 +61,7 @@ jobs:
           aws-region: ca-central-1
       - name: Vérifier les prérequis
         run: |
-          test -n "$TF_VAR_courriel_alertes" || { echo "::error::Variable COURRIEL_ALERTES manquante"; exit 1; }
+          test -n "$TF_VAR_courriel_alertes" || { echo "::error::Secret (ou variable) COURRIEL_ALERTES manquant"; exit 1; }
           test -n "$TF_VAR_identifiants_site" || { echo "::error::Secret SITE_IDENTIFIANTS manquant"; exit 1; }
       - name: Compartiment d'état Terraform (créé au premier lancement)
         id: etat
@@ -71,6 +74,9 @@ jobs:
             aws s3api put-bucket-versioning --bucket "$SEAU" --versioning-configuration Status=Enabled
             aws s3api put-public-access-block --bucket "$SEAU" --public-access-block-configuration \
               BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true
+            # Un compartiment tout neuf met jusqu'à une minute à être visible partout.
+            aws s3api wait bucket-exists --bucket "$SEAU"
+            sleep 60
           fi
           echo "seau=$SEAU" >> "$GITHUB_OUTPUT"
       - name: Init

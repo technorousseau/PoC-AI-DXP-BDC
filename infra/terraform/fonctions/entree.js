@@ -5,7 +5,8 @@
 //    selon l'ordre de priorité du cahier (section 4.1), sans JavaScript client :
 //      1) choix explicite (témoin bdc_centre)  2) témoin d'intérêts (à venir)
 //      3) géolocalisation CloudFront           4) version nationale
-// 4. Ajoute index.html aux URL de répertoire (S3 via OAC ne le fait pas).
+// 4. Ajoute index.html aux URL de répertoire (S3 via OAC ne le fait pas),
+//    sauf pour l'API des formulaires (/api/…).
 // Les données (identifiants, centres, correspondances) vivent dans KeyValueStore,
 // modifiables sans redéployer la fonction.
 import cf from 'cloudfront';
@@ -47,6 +48,12 @@ async function handler(event) {
   // 2. Domaine canonique et racine
   if (hote && !hote.startsWith('www.')) return rediriger('https://www.' + hote + req.uri);
   if (req.uri === '/' || req.uri === '') return rediriger('/fr/a-propos/');
+
+  // L'API des formulaires (/api/…) passe telle quelle : ni variante ni index.html.
+  if (req.uri.startsWith('/api/')) {
+    delete req.headers.authorization;
+    return req;
+  }
 
   // 3. Personnalisation régionale
   // Le moteur CloudFront refuse « await » dans les arguments d'un appel : lire d'abord.

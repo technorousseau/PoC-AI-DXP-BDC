@@ -8,6 +8,9 @@ gabarit: accueil-section
 statut: publie
 sourceOriginale: https://www.bdc.ca/fr/a-propos
 modules:
+  - type: alerte
+    texte: "Projet de fusion BDC-EDC annoncé dans le budget fédéral 2026 : rien ne change aujourd'hui pour nos clients."
+    lien: { libelle: Ce que ça change pour vous, url: /fr/annonces/fusion-bdc-edc/ }
   - type: heros
     titre: À propos
     accroche: Nous sommes BDC, la banque des entrepreneur.es

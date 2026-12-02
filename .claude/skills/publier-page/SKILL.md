@@ -48,3 +48,9 @@ modules:
   - { type: contenu }
   - { type: regional }
 ```
+
+Annonce urgente (ex. annonce gouvernementale) : créer la page qui l'explique (gabarit
+`article`, réponses tirées uniquement des sources officielles, liens en bas de page), puis
+ajouter en tête des pages concernées un bandeau
+`{ type: alerte, texte: "…", lien: { libelle: …, url: /fr/… } }`, en FR et en EN.
+Retirer le bandeau dans une PR quand l'annonce n'est plus d'actualité.

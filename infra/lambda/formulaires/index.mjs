@@ -16,6 +16,7 @@ const COURRIEL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const SITE_URL = process.env.SITE_URL ?? '';
 const HUBSPOT_PORTAIL = process.env.HUBSPOT_PORTAIL ?? '';
 const HUBSPOT_FORMULAIRES = JSON.parse(process.env.HUBSPOT_FORMULAIRES || '{}');
+const HUBSPOT_API_HOTE = process.env.HUBSPOT_API_HOTE || 'api.hsforms.com';
 
 const MERCI = {
   fr: { sujet: 'Merci de votre intérêt pour BDC', corps: 'Bonjour,\n\nNous avons bien reçu votre demande. Une personne de notre équipe communiquera avec vous sous peu.\n\nL’équipe BDC (prototype)' },
@@ -38,7 +39,7 @@ function lireTemoin(event, nom) {
 export async function relayerHubspot({ type, courriel, page, hutk }) {
   const formulaire = HUBSPOT_FORMULAIRES[type];
   if (!HUBSPOT_PORTAIL || !formulaire) return 'non-configure';
-  const url = `https://api.hsforms.com/submissions/v3/integration/submit/${HUBSPOT_PORTAIL}/${formulaire}`;
+  const url = `https://${HUBSPOT_API_HOTE}/submissions/v3/integration/submit/${HUBSPOT_PORTAIL}/${formulaire}`;
   const contexte = { pageUri: SITE_URL + page };
   if (hutk) contexte.hutk = hutk;
   try {

@@ -74,5 +74,13 @@ variable "hubspot_portail" {
 variable "hubspot_formulaires" {
   description = "ID (GUID) du formulaire HubSpot par type de formulaire du site (infolettre, demande)"
   type        = map(string)
-  default     = {}
+  default = {
+    infolettre = "ffa85ad8-d36b-4789-ba9a-2f8d213ce98d" # « Infolettre PoC »
+  }
+}
+
+variable "hubspot_api_hote" {
+  description = "Hôte de l'API de soumission de formulaires HubSpot (le compte est hébergé en na3)"
+  type        = string
+  default     = "api.hsforms.com"
 }

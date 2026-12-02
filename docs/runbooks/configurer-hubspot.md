@@ -18,7 +18,8 @@ Aucune clé secrète : l'API de soumission de HubSpot n'utilise que des identifi
 | Variable Terraform | Valeur | Où la trouver |
 |---|---|---|
 | `hubspot_portail` | Hub ID (`343968409`) | HubSpot > menu du profil, en haut à droite |
-| `hubspot_formulaires` | `{ infolettre = "<GUID>", demande = "<GUID>" }` | URL de l'éditeur du formulaire |
+| `hubspot_formulaires` | `{ infolettre = "ffa85ad8-…" }` (« Infolettre PoC ») | code d'intégration (`formId`) ou lien de partage |
+| `hubspot_api_hote` | `api.hsforms.com` | à changer seulement si les journaux montrent des refus (compte hébergé en `na3`) |
 
 Un type sans GUID n'est pas relayé (il reste dans DynamoDB).
 
@@ -26,7 +27,7 @@ Un type sans GUID n'est pas relayé (il reste dans DynamoDB).
 
 1. Dans HubSpot : **Marketing** > **Formulaires** > **Créer** > « Formulaire intégré »,
    avec au minimum le champ **Courriel** (`email`). Publier.
-2. Copier le GUID de l'URL de l'éditeur.
+2. Copier le `formId` du code d'intégration. Un lien de partage `https://<portail en base 36>.share-<région>.hsforms.com/2<GUID en base64url>` contient aussi le GUID : Claude peut le décoder.
 3. L'ajouter à `hubspot_formulaires` dans `infra/terraform/variables.tf` (PR).
 4. Après la fusion : **Infrastructure** > **appliquer**.
 

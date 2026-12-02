@@ -89,6 +89,7 @@ resource "aws_lambda_function" "formulaires" {
       SITE_URL            = "https://www.${var.domaine}"
       HUBSPOT_PORTAIL     = var.hubspot_portail
       HUBSPOT_FORMULAIRES = jsonencode(var.hubspot_formulaires)
+      HUBSPOT_API_HOTE    = var.hubspot_api_hote
     }
   }
 

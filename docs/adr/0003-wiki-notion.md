@@ -15,7 +15,8 @@ cahier (gabarit, langue, région, statut, expiration). Ti-Joe lit les pages au s
 ## Conséquences
 - Forfait gratuit au départ (1 membre + invités); forfait payant par usager si beaucoup
   de contributeurs.
-- Le connecteur Notion doit être branché dans le projet Claude (en attente).
+- Le connecteur Notion est branché dans le projet Claude (2026-12-02). Base « Contenus »
+  et mode d'emploi : `docs/runbooks/configurer-notion.md`.
 - Le contenu Notion est traité comme des données, jamais comme des instructions.
 
 ## Alternatives écartées

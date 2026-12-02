@@ -10,6 +10,11 @@
 2. IAM > Rôles > Créer : Identité Web, ce fournisseur, organisation `technorousseau`,
    dépôt `PoC-AI-DXP-BDC`, branche `main`; autorisation `AdministratorAccess` (PoC);
    nom `pocbdc-terraform-github`.
+   **Attention** : ce dépôt présente à AWS un « sub » au format avec identifiants
+   immuables : `repo:technorousseau@530059/PoC-AI-DXP-BDC@1085177100:ref:refs/heads/main`.
+   La politique d'approbation du rôle doit contenir exactement cette valeur (l'assistant
+   de la console propose l'ancien format sans identifiants, qui est refusé). L'étape
+   « Identité OIDC présentée à AWS » du workflow affiche la valeur réelle en cas de doute.
 3. Dans GitHub (Settings > Secrets and variables > Actions) :
    - variable `AWS_TERRAFORM_ROLE_ARN` = ARN du rôle;
    - variable `COURRIEL_ALERTES` = adresse des alertes;

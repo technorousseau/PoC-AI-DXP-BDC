@@ -2,5 +2,3 @@
 courriel_alertes   = "adresse@exemple.com"
 budget_mensuel_usd = 20
 # identifiants_site : passer par la variable d'environnement TF_VAR_identifiants_site="demo:motdepasse"
-centres_pilotes      = []
-regions_vers_centres = {}

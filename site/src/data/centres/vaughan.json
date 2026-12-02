@@ -1,0 +1,10 @@
+{
+  "nom": { "fr": "Vaughan", "en": "Vaughan" },
+  "province": "ON",
+  "adresse": {"fr": "610 Applewood Crescent, bureau 101, Vaughan (Ontario)  L4K 0E3", "en": "610 Applewood Crescent, Suite 101, Vaughan, Ontario L4K 0E3"},
+  "telephone": "1-888-463-6232",
+  "bcm": { "nom": "Michael Di Girolamo", "titre": { "fr": "Responsable du centre d'affaires", "en": "Business Centre Manager" } },
+  "geo": { "provinces": [], "villes": ["CA-ON:vaughan", "CA-ON:woodbridge", "CA-ON:concord", "CA-ON:maple", "CA-ON:richmond-hill", "CA-ON:king-city"] },
+  "source": "https://www.bdc.ca/en/business-centres/ontario/vaughan",
+  "dateSource": "2026-12-02"
+}

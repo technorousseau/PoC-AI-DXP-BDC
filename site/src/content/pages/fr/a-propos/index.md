@@ -45,6 +45,17 @@ modules:
       - { valeur: '58,6 G$', libelle: engagés exclusivement pour les propriétaires d'entreprise, source: https://www.bdc.ca/fr/a-propos, date: 2026-12-02 }
       - { valeur: '82 %', libelle: de notre clientèle se dit satisfaite de nos services, source: https://www.bdc.ca/fr/a-propos, date: 2026-12-02 }
   - type: regional
+    titre: Un défi ou une occasion? L’équipe de {centre} en parle avec vous.
+    texte: Que vous vouliez investir, croître ou traverser une période difficile, l’équipe du centre d’affaires de {centre} vous aide à comprendre vos options et à passer à l’étape suivante.
+    piliers:
+      - titre: "Financer votre prochaine étape"
+        texte: "Obtenez un financement souple qui préserve vos liquidités pendant que vous réalisez vos projets."
+      - titre: "Prendre des décisions en toute confiance"
+        texte: "Appuyez-vous sur une expertise concrète pour remettre en question vos idées, solidifier vos plans et décider de la suite."
+      - titre: "Compter sur un partenaire à long terme"
+        texte: "Les entreprises connaissent des hauts et des bas. Comptez sur notre soutien patient quand vous en avez besoin."
+    titreNational: Un défi ou une occasion? Parlons-en près de chez vous.
+    texteNational: Choisissez votre centre d’affaires pour voir l’équipe qui peut vous accompagner.
   - type: certification
     titre: BDC obtient la certification APRA Phase 1 du CCEA
     texte: BDC a obtenu l'Attestation de partenariat en relations avec les autochtones (APRA), Phase 1, du Conseil canadien pour l'entreprise autochtone.

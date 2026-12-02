@@ -45,18 +45,6 @@ variable "identifiants_site" {
   sensitive   = true
 }
 
-variable "centres_pilotes" {
-  description = "Identifiants des centres pilotes (noms des fichiers site/src/data/centres/*.json)."
-  type        = list(string)
-  default     = []
-}
-
-variable "regions_vers_centres" {
-  description = "Correspondance géolocalisation CloudFront (ex. « CA-QC ») vers un centre pilote."
-  type        = map(string)
-  default     = {}
-}
-
 variable "pages_regionales" {
   description = "Chemins publics qui ont une variante par centre."
   type        = list(string)

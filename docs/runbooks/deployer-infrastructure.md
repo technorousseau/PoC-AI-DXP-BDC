@@ -67,8 +67,9 @@ terraform init -backend-config=backend.hcl && terraform plan
 
 ## Changer le mot de passe du site ou les centres
 
-Modifier `TF_VAR_identifiants_site`, `centres_pilotes` ou `regions_vers_centres` puis
-`terraform apply` : seules les clés du KeyValueStore changent, sans redéploiement.
+Mot de passe : modifier le secret `SITE_IDENTIFIANTS`. Centres : modifier les fiches
+`site/src/data/centres/*.json` (champ `geo` pour la géolocalisation) dans une PR. Puis
+**Infrastructure** > **appliquer** : seules les clés du KeyValueStore changent.
 
 ## Coût
 

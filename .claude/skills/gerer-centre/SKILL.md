@@ -10,7 +10,11 @@ description: Ajouter ou modifier un centre d'affaires pilote (nom, BCM, expertis
    `exemple` doit être `false` pour un vrai centre.
 2. Ne mets que des informations publiques ou fournies par la BCM. Ne devine jamais un nom,
    un numéro ou une adresse : demande-les.
-3. Pour la personnalisation au CDN, ajoute l'id dans `centres_pilotes` et la région dans
-   `regions_vers_centres` (ex. `"CA-QC" = "rimouski"`) dans la PR, en expliquant à
-   l'humain que ces valeurs s'appliquent avec Terraform (`docs/runbooks/deployer-infrastructure.md`).
+3. Géolocalisation : renseigne `geo.provinces` (ex. `"CA-BC"`, seulement si le centre est
+   seul pilote de sa province) et `geo.villes` (ex. `"CA-ON:kitchener"`, nom de ville en
+   minuscules, tirets au lieu des espaces). Terraform lit les fiches pour remplir le
+   KeyValueStore : explique à l'humain qu'il faut lancer **Infrastructure** > **appliquer**
+   après la fusion (`docs/runbooks/deployer-infrastructure.md`, ADR 0015).
+   Indique `source` (page bdc.ca du centre) et `dateSource`. Le téléphone affiché est celui
+   marqué « T » sur bdc.ca; n'affiche pas de photo sans accord écrit de la personne.
 4. Ouvre la PR et demande la validation de la BCM concernée (CODEOWNERS du centre).

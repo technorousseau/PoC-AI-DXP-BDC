@@ -22,7 +22,7 @@ data "aws_iam_policy_document" "github_confiance" {
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${var.depot_github}:environment:production"]
+      values   = ["repo:${var.sujet_oidc_depot}:environment:production"]
     }
   }
 }

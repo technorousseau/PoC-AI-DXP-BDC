@@ -10,9 +10,15 @@
 2. IAM > Rôles > Créer : Identité Web, ce fournisseur, organisation `technorousseau`,
    dépôt `PoC-AI-DXP-BDC`, branche `main`; autorisation `AdministratorAccess` (PoC);
    nom `pocbdc-terraform-github`.
+   **Attention** : ce dépôt présente à AWS un « sub » au format avec identifiants
+   immuables : `repo:technorousseau@530059/PoC-AI-DXP-BDC@1085177100:ref:refs/heads/main`.
+   La politique d'approbation du rôle doit contenir exactement cette valeur (l'assistant
+   de la console propose l'ancien format sans identifiants, qui est refusé). L'étape
+   « Identité OIDC présentée à AWS » du workflow affiche la valeur réelle en cas de doute.
 3. Dans GitHub (Settings > Secrets and variables > Actions) :
    - variable `AWS_TERRAFORM_ROLE_ARN` = ARN du rôle;
-   - variable `COURRIEL_ALERTES` = adresse des alertes;
+   - secret `COURRIEL_ALERTES` = adresse des alertes (secret plutôt que variable : le dépôt
+     et ses journaux d'exécution sont publics, un secret est masqué dans les journaux);
    - secret `SITE_IDENTIFIANTS` = `utilisateur:motdepasse` du site (jamais dans Git ni dans le clavardage).
 
 Aucune clé AWS n'est stockée : GitHub emprunte le rôle par OIDC à chaque exécution.
@@ -23,6 +29,8 @@ Actions > **Infrastructure** > **Run workflow** (branche `main`).
 
 1. Lancer avec l'action **plan** : crée au besoin le compartiment d'état
    `pocbdc-terraform-etat-<compte>` et affiche ce qui changerait, sans rien modifier.
+   Au tout premier lancement, l'étape attend une minute que le nouveau compartiment soit
+   visible avant `terraform init`. Si Terraform échoue, l'exécution est rouge (pipefail).
 2. Lire le plan (résumé de l'exécution et journal), puis relancer avec l'action
    **appliquer** : c'est ce lancement volontaire qui vaut approbation.
 3. Le résumé de l'exécution affiche les serveurs de noms et les variables à reporter.

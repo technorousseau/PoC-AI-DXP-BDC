@@ -22,6 +22,12 @@ variable "depot_github" {
   default     = "technorousseau/PoC-AI-DXP-BDC"
 }
 
+variable "sujet_oidc_depot" {
+  description = "Identité du dépôt dans le « sub » des jetons OIDC GitHub (format avec identifiants immuables : propriétaire@id/dépôt@id)."
+  type        = string
+  default     = "technorousseau@530059/PoC-AI-DXP-BDC@1085177100"
+}
+
 variable "courriel_alertes" {
   description = "Adresse qui reçoit les alertes de budget et de surveillance."
   type        = string

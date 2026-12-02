@@ -6,7 +6,9 @@
    « Ti-Joe Connaissant », ou (bientôt) dans l'Espace Ti-Joe du site.
    Exemple : « @ti-joe publie une page sur l'étude défense à partir de la page Notion
    "Étude défense" ».
-2. Ti-Joe ouvre une PR avec les deux langues et la liste des points à valider.
+2. Ti-Joe pousse ses changements sur une branche `claude/…` et répond dans le ticket avec un
+   résumé, le coût de la tâche et un lien **« Create PR »** : cliquez-le pour ouvrir la PR
+   (premier contrôle humain). La PR contient les deux langues et les points à valider.
 3. Les contrôles qualité tournent automatiquement. Corrigez ou demandez à Ti-Joe.
 4. La personne responsable (CODEOWNERS) approuve et fusionne : le workflow « Déploiement »
    publie sur le CDN en quelques minutes.

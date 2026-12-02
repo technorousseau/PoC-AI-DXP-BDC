@@ -74,3 +74,20 @@ Modifier `TF_VAR_identifiants_site`, `centres_pilotes` ou `regions_vers_centres`
 
 ≈ 15 $ US/mois (WAF ≈ 10 $, le reste quasi gratuit au trafic de démonstration).
 Budget AWS avec alertes à 80 % (réel) et 100 % (prévu) du montant `budget_mensuel_usd`.
+
+## Accès au site et erreur 401
+
+Le site est protégé par un identifiant et un mot de passe partagés (secret GitHub
+`SITE_IDENTIFIANTS`, copié dans le KeyValueStore CloudFront par Terraform). Un **401**
+veut dire que la protection fonctionne : aucun identifiant valide n'a été reçu.
+
+Causes habituelles chez un invité :
+- mauvaise adresse (le site est `https://www.pocbdc.info`);
+- identifiant ou mot de passe absent, erroné, ou fenêtre de connexion annulée;
+- lien ouvert dans le navigateur intégré d'une application (Messenger, LinkedIn,
+  Instagram) qui n'affiche pas la fenêtre de connexion : ouvrir dans Chrome, Safari ou Edge;
+- mauvais mot de passe gardé en mémoire : fermer le navigateur ou utiliser une fenêtre privée.
+
+Le domaine sans `www` est redirigé vers `www` **avant** la demande de mot de passe, pour
+qu'il ne soit demandé qu'une fois. Changer le mot de passe : modifier le secret
+`SITE_IDENTIFIANTS`, puis **Infrastructure** > **appliquer**.

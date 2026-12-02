@@ -3,7 +3,7 @@
   "province": "ON",
   "adresse": {"fr": "201 City Centre Drive, bureau 301, Mississauga (Ontario)  L5B 2T4", "en": "201 City Centre Drive, Suite 301, Mississauga, Ontario L5B 2T4"},
   "telephone": "1-888-463-6232",
-  "bcm": { "nom": "Khurrum Khan", "titre": { "fr": "Responsable du centre d'affaires", "en": "Business Centre Manager" }, "avatar": "neutre" },
+  "bcm": { "nom": "Khurrum Khan", "titre": { "fr": "Responsable du centre d'affaires", "en": "Business Centre Manager" }, "avatar": "homme" },
   "geo": { "provinces": [], "villes": ["CA-ON:mississauga", "CA-ON:brampton", "CA-ON:oakville", "CA-ON:milton"] },
   "source": "https://www.bdc.ca/en/business-centres/ontario/mississauga",
   "dateSource": "2026-12-02"

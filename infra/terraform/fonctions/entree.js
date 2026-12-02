@@ -40,13 +40,14 @@ async function handler(event) {
   const req = event.request;
   const hote = req.headers.host ? req.headers.host.value : '';
 
-  // 1. Mot de passe partagé
+  // 1. Domaine canonique d'abord : le navigateur ne demande le mot de passe qu'une
+  //    fois, sur www (les identifiants Basic sont mémorisés par domaine).
+  if (hote && !hote.startsWith('www.')) return rediriger('https://www.' + hote + req.uri);
+
+  // 2. Mot de passe partagé, puis racine
   const attendu = await lire('auth', null);
   const recu = req.headers.authorization ? req.headers.authorization.value : '';
   if (!attendu || recu !== 'Basic ' + attendu) return refuser();
-
-  // 2. Domaine canonique et racine
-  if (hote && !hote.startsWith('www.')) return rediriger('https://www.' + hote + req.uri);
   if (req.uri === '/' || req.uri === '') return rediriger('/fr/a-propos/');
 
   // L'API des formulaires (/api/…) passe telle quelle : ni variante ni index.html.

@@ -1,9 +1,10 @@
 # Publication depuis GitHub Actions par OIDC : aucune clé AWS stockée dans GitHub.
 # Seul l'environnement « production » du dépôt peut prendre ce rôle.
 
-resource "aws_iam_openid_connect_provider" "github" {
-  url            = "https://token.actions.githubusercontent.com"
-  client_id_list = ["sts.amazonaws.com"]
+# Le fournisseur OIDC GitHub est créé à la main une seule fois (il sert aussi au rôle
+# « pocbdc-terraform-github » qui applique ce Terraform). On le lit ici.
+data "aws_iam_openid_connect_provider" "github" {
+  url = "https://token.actions.githubusercontent.com"
 }
 
 data "aws_iam_policy_document" "github_confiance" {
@@ -11,7 +12,7 @@ data "aws_iam_policy_document" "github_confiance" {
     actions = ["sts:AssumeRoleWithWebIdentity"]
     principals {
       type        = "Federated"
-      identifiers = [aws_iam_openid_connect_provider.github.arn]
+      identifiers = [data.aws_iam_openid_connect_provider.github.arn]
     }
     condition {
       test     = "StringEquals"

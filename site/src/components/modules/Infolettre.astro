@@ -1,7 +1,7 @@
 ---
 /**
- * Formulaire d'infolettre. Pour l'instant sans envoi réel : l'API de formulaires
- * (API Gateway + Lambda + DynamoDB, puis HubSpot) sera branchée à l'étape 4.
+ * Formulaire d'infolettre, envoyé à l'API de formulaires (API Gateway + Lambda) :
+ * DynamoDB, courriel de remerciement (SES) et relais vers HubSpot (ADR 0007).
  */
 import { t, type Langue } from '../../i18n/ui';
 interface Props { titre: string; texte: string; langue: Langue }

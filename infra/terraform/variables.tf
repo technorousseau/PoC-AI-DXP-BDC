@@ -62,3 +62,17 @@ variable "pages_regionales" {
   type        = list(string)
   default     = ["/fr/a-propos/", "/en/about/"]
 }
+
+# HubSpot (ADR 0007) : identifiants publics, pas des secrets (ils figurent dans tout
+# formulaire HubSpot intégré à une page). Formulaire vide = relais désactivé.
+variable "hubspot_portail" {
+  description = "Hub ID du compte HubSpot"
+  type        = string
+  default     = "343968409"
+}
+
+variable "hubspot_formulaires" {
+  description = "ID (GUID) du formulaire HubSpot par type de formulaire du site (infolettre, demande)"
+  type        = map(string)
+  default     = {}
+}

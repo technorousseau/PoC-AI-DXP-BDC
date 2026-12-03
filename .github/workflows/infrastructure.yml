@@ -48,6 +48,12 @@ jobs:
       - uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: 1.17.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Dépendances de la fonction de l'assistant (SDK Anthropic, empaqueté par Terraform)
+        working-directory: infra/lambda/assistant
+        run: npm ci --omit=dev --no-audit --no-fund
       - name: Identité OIDC présentée à AWS (diagnostic, aucun secret)
         run: |
           JETON=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \

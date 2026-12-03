@@ -1,0 +1,12 @@
+{
+  "name": "pocbdc-assistant",
+  "private": true,
+  "type": "module",
+  "description": "Assistant du site : répond aux visiteurs à partir du contenu publié (Claude). Voir docs/adr/0019-assistant-du-site.md.",
+  "scripts": {
+    "test": "node --test test.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.16.0"
+  }
+}

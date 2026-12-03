@@ -306,14 +306,19 @@ async function creer(u, corps) {
     method: 'POST',
     body: JSON.stringify({ title: titre, body: corpsTicket({ texte, langue, ref }), labels: [ETIQUETTE] }),
   });
+  // GitHub peut ignorer « labels » à la création selon les droits du jeton : on la pose à part.
+  if (!(ticket.labels ?? []).some((l) => l.name === ETIQUETTE)) {
+    await github(`/repos/${DEPOT}/issues/${ticket.number}/labels`, { method: 'POST', body: JSON.stringify({ labels: [ETIQUETTE] }) })
+      .catch((e) => console.error('Étiquette non posée', e.message));
+  }
   await consigner({ utilisateur: u.sub, horodatage: new Date().toISOString(), type: 'demande', numero: ticket.number, texte, courriel: u.courriel, langue, ref });
   return reponse(201, { numero: ticket.number, etat: 'en_file' });
 }
 
 async function approuver(u, numero) {
   if (!peutApprouver(u)) return reponse(403, { erreur: 'droits' });
-  const ticket = await github(`/repos/${DEPOT}/issues/${numero}`);
-  if (!(ticket.labels ?? []).some((l) => l.name === ETIQUETTE)) return reponse(404, { erreur: 'introuvable' });
+  // Seules les demandes faites dans l'Espace (consignées dans DynamoDB) peuvent être publiées ici.
+  if (!(await demandesRecentes()).some((d) => d.numero === numero)) return reponse(404, { erreur: 'introuvable' });
   const suivi = await suiviDemande(numero, { creerPR: false });
   if (suivi.etat !== 'pret') return reponse(409, { erreur: 'pas_pret', etat: suivi.etat });
   if (suivi.controles !== 'ok') return reponse(409, { erreur: 'controles', controles: suivi.controles });

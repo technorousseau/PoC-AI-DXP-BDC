@@ -145,6 +145,8 @@ const textes = {
 
 <style>
   .espace { max-width: 52rem; }
+  /* « hidden » doit l'emporter sur les display ci-dessous (formulaire masqué sans droit). */
+  .espace [hidden] { display: none !important; }
   .espace__intro { font-size: var(--poc-text-body-lg-font-size, 1.125rem); }
   .espace__statut:empty { display: none; }
   .espace__statut--formulaire { font-weight: var(--poc-font-weight-700); margin: 0; }

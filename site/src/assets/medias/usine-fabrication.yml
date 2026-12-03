@@ -1,0 +1,10 @@
+fichier: ./usine-fabrication.jpg
+titre: Usine de fabrication
+alt_fr: Illustration d'une usine avec ses cheminées au lever du soleil
+alt_en: Illustration of a factory with its chimneys at sunrise
+region: national
+secteur: manufacturier
+mots_cles: [usine, fabrication, production, industrie]
+droits: { source: Illustration générée pour le PoC, licence: usage libre dans le PoC }
+expiration: 2027-12-31
+point_focal: { x: 45, y: 50 }

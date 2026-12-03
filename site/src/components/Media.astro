@@ -1,0 +1,40 @@
+---
+/**
+ * Image de la médiathèque (ADR 0020) : AVIF/WebP en plusieurs largeurs, recadrée selon un
+ * ratio en gardant le point focal visible (object-fit: cover + object-position).
+ */
+import { Picture } from 'astro:assets';
+import { media, positionFocale } from '../lib/medias';
+import type { Langue } from '../i18n/ui';
+
+interface Props {
+  id: string;
+  langue: Langue;
+  /** Ratio d'affichage, ex. « 16/9 », « 1/1 », « 4/5 ». */
+  ratio?: string;
+  /** Attribut sizes (largeur affichée selon l'écran). */
+  sizes?: string;
+  /** true pour l'image principale au-dessus de la ligne de flottaison (LCP). */
+  prioritaire?: boolean;
+  class?: string;
+}
+const { id, langue, ratio = '16/9', sizes = '(min-width: 64rem) 50vw, 100vw', prioritaire = false, class: classe } = Astro.props;
+const m = await media(id);
+---
+{m && (
+  <Picture
+    src={m.data.fichier}
+    alt={langue === 'fr' ? m.data.alt_fr : m.data.alt_en}
+    formats={['avif', 'webp']}
+    widths={[480, 800, 1200, 1600]}
+    sizes={sizes}
+    loading={prioritaire ? 'eager' : 'lazy'}
+    fetchpriority={prioritaire ? 'high' : 'auto'}
+    class:list={['media', classe]}
+    style={`aspect-ratio: ${ratio}; object-position: ${positionFocale(m)};`}
+    data-media={id}
+  />
+)}
+<style>
+  :global(img.media) { display: block; width: 100%; height: auto; object-fit: cover; }
+</style>

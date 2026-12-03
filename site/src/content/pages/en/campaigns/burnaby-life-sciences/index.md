@@ -13,6 +13,7 @@ modules:
     titre: Life sciences in Burnaby
     accroche: Your discovery is ready to grow. Let’s talk about what’s next.
     intro: From research to commercialization, every stage takes financing and big decisions. The BDC Burnaby team knows your industry and is here to help.
+    image: laboratoire-sciences-vie
   - type: impact
     titre: A sector that matters in Burnaby
     statistiques:

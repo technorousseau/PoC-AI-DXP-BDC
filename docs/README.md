@@ -14,6 +14,7 @@ Tenue à jour par Ti-Joe Connaissant (Claude) dans la même PR que chaque change
   - [Configurer Ti-Joe et ses coûts](runbooks/configurer-ti-joe.md)
   - [Configurer l'Espace Ti-Joe](runbooks/configurer-espace-ti-joe.md)
   - [Configurer l'assistant du site (chatbot)](runbooks/configurer-assistant.md)
+  - [Utiliser la Médiathèque (images, point focal)](runbooks/mediatheque.md)
   - [Configurer Google Tag Manager](runbooks/configurer-gtm.md)
   - [Configurer le relais vers HubSpot](runbooks/configurer-hubspot.md)
   - [Configurer les courriels de remerciement (SES)](runbooks/configurer-ses.md)

@@ -1,0 +1,10 @@
+fichier: ./laboratoire-sciences-vie.jpg
+titre: Laboratoire de sciences de la vie
+alt_fr: Illustration d'un laboratoire avec des éprouvettes, un erlenmeyer et un écran de résultats
+alt_en: Illustration of a laboratory with test tubes, a flask and a results screen
+region: colombie-britannique
+secteur: sciences-de-la-vie
+mots_cles: [laboratoire, recherche, biotechnologie, santé]
+droits: { source: Illustration générée pour le PoC, licence: usage libre dans le PoC }
+expiration: 2027-12-31
+point_focal: { x: 62, y: 55 }

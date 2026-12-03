@@ -96,4 +96,26 @@ const centres = defineCollection({
   }),
 });
 
-export const collections = { pages, centres };
+/**
+ * Médiathèque (DAM léger, ADR 0020) : une fiche YAML par image dans src/assets/medias/.
+ * Le build convertit l'image en AVIF/WebP; le point focal (en %) guide tous les recadrages.
+ */
+const medias = defineCollection({
+  loader: glob({ pattern: '*.yml', base: './src/assets/medias' }),
+  schema: ({ image }) =>
+    z.object({
+      fichier: image(),
+      titre: z.string(),
+      alt_fr: z.string().min(10),
+      alt_en: z.string().min(10),
+      region: z.string().default('national'),
+      secteur: z.string().optional(),
+      mots_cles: z.array(z.string()).default([]),
+      /** Une image sans source ni licence connue n'entre pas dans la médiathèque. */
+      droits: z.object({ source: z.string().min(3), licence: z.string().min(3) }),
+      expiration: z.coerce.date(),
+      point_focal: z.object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100) }).default({ x: 50, y: 50 }),
+    }),
+});
+
+export const collections = { pages, centres, medias };

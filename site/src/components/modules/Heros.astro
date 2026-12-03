@@ -1,12 +1,17 @@
 ---
-interface Props { titre: string; accroche: string; intro?: string }
-const { titre, accroche, intro } = Astro.props;
+import Media from '../Media.astro';
+import type { Langue } from '../../i18n/ui';
+interface Props { titre: string; accroche: string; intro?: string; image?: string; langue: Langue }
+const { titre, accroche, intro, image, langue } = Astro.props;
 ---
-<section class="heros">
-  <div class="conteneur">
-    <h1>{titre}</h1>
-    <p class="heros__accroche">{accroche}</p>
-    {intro && <p class="heros__intro">{intro}</p>}
+<section class:list={['heros', { 'heros--image': image }]}>
+  <div class="conteneur heros__grille">
+    <div>
+      <h1>{titre}</h1>
+      <p class="heros__accroche">{accroche}</p>
+      {intro && <p class="heros__intro">{intro}</p>}
+    </div>
+    {image && <Media id={image} langue={langue} ratio="4/3" sizes="(min-width: 64rem) 40vw, 100vw" prioritaire class="heros__image" />}
   </div>
 </section>
 <style>
@@ -14,4 +19,7 @@ const { titre, accroche, intro } = Astro.props;
   .heros h1 { color: var(--poc-color-text); font-size: var(--poc-text-heading-2xl-font-size); font-weight: var(--poc-text-heading-2xl-font-weight); margin-bottom: var(--esp-2); }
   .heros__accroche { font-size: var(--poc-text-heading-md-font-size); font-weight: var(--poc-text-heading-md-font-weight); }
   .heros__intro { font-size: var(--poc-text-body-lg-font-size); max-width: 48rem; }
+  .heros--image { padding-block: var(--esp-12); }
+  .heros--image .heros__grille { display: grid; gap: var(--esp-8); align-items: center; }
+  @media (min-width: 64rem) { .heros--image .heros__grille { grid-template-columns: 3fr 2fr; } }
 </style>

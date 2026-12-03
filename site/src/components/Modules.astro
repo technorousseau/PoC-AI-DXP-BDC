@@ -19,7 +19,7 @@ const langue = page.data.langue;
 ---
 {page.data.modules.map((m) => {
   switch (m.type) {
-    case 'heros': return <Heros {...m} />;
+    case 'heros': return <Heros {...m} langue={langue} />;
     case 'liens-rapides': return <LiensRapides {...m} />;
     case 'cartes': return <Cartes {...m} />;
     case 'tuiles': return <Cartes titre={m.titre} cartes={m.tuiles} variante="tuiles" colonnes={4} />;

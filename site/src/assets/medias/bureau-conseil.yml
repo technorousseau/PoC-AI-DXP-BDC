@@ -1,0 +1,10 @@
+fichier: ./bureau-conseil.jpg
+titre: Bureau de conseil
+alt_fr: Illustration d'un bureau avec un écran de graphiques en croissance et un ordinateur portable
+alt_en: Illustration of an office with a screen showing growth charts and a laptop
+region: national
+secteur: services-conseils
+mots_cles: [conseil, bureau, croissance, financement]
+droits: { source: Illustration générée pour le PoC, licence: usage libre dans le PoC }
+expiration: 2027-12-31
+point_focal: { x: 70, y: 35 }

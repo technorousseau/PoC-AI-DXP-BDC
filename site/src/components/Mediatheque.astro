@@ -1,0 +1,170 @@
+---
+/**
+ * Médiathèque (DAM léger, ADR 0020) : toutes les images du site avec leurs métadonnées,
+ * leurs droits et leur expiration, et un éditeur de point focal. Le point focal choisi est
+ * envoyé à Ti-Joe (Espace Ti-Joe), qui ouvre la PR : rien ne change sans approbation.
+ */
+import { getImage } from 'astro:assets';
+import { toutesLesMedias, estExpiree, positionFocale } from '../lib/medias';
+import type { Langue } from '../i18n/ui';
+
+interface Props { langue: Langue }
+const { langue } = Astro.props;
+const fr = langue === 'fr';
+const T = fr
+  ? {
+      titre: 'Médiathèque', intro: 'Les images du site, leurs droits et leur point focal. Les images sont converties en AVIF et WebP à chaque publication.',
+      filtre: 'Filtrer les images', filtreAide: 'Mot-clé, région ou secteur', nombre: 'image(s)', region: 'Région', secteur: 'Secteur', droits: 'Droits',
+      expire: 'Expire le', expiree: 'Expirée : masquée sur le site', bientot: 'Expire dans moins de 90 jours', point: 'Point focal', modifier: 'Régler le point focal',
+      editeur: 'Point focal', editeurAide: 'Cliquez sur le sujet de l’image, ou utilisez les flèches du clavier ou les champs ci-dessous. Les aperçus montrent les recadrages du site.',
+      x: 'Horizontal (%)', y: 'Vertical (%)', apercus: 'Aperçus des recadrages', large: 'Bannière 16:9', carre: 'Carré 1:1', portrait: 'Portrait 4:5',
+      envoyer: 'Demander à Ti-Joe d’enregistrer', copier: 'Copier la ligne YAML', copie: 'Copié', fermer: 'Fermer', ajouter: 'Ajouter une image',
+      ajouterTexte: 'Déposez l’image et sa fiche YAML dans le dossier site/src/assets/medias/ du dépôt GitHub (glisser-déposer), ou demandez à Ti-Joe dans une PR.',
+      demande: (id: string, x: number, y: number) => `Médiathèque: mettre le point focal de l’image « ${id} » à x: ${x}, y: ${y} (fichier site/src/assets/medias/${id}.yml).`,
+    }
+  : {
+      titre: 'Media library', intro: 'The site’s images, their rights and their focal point. Images are converted to AVIF and WebP on every publication.',
+      filtre: 'Filter images', filtreAide: 'Keyword, region or sector', nombre: 'image(s)', region: 'Region', secteur: 'Sector', droits: 'Rights',
+      expire: 'Expires on', expiree: 'Expired: hidden on the site', bientot: 'Expires in less than 90 days', point: 'Focal point', modifier: 'Set the focal point',
+      editeur: 'Focal point', editeurAide: 'Click the subject of the image, or use the arrow keys or the fields below. The previews show the site’s crops.',
+      x: 'Horizontal (%)', y: 'Vertical (%)', apercus: 'Crop previews', large: 'Banner 16:9', carre: 'Square 1:1', portrait: 'Portrait 4:5',
+      envoyer: 'Ask Ti-Joe to save it', copier: 'Copy the YAML line', copie: 'Copied', fermer: 'Close', ajouter: 'Add an image',
+      ajouterTexte: 'Drop the image and its YAML file into the site/src/assets/medias/ folder of the GitHub repository (drag and drop), or ask Ti-Joe in a PR.',
+      demande: (id: string, x: number, y: number) => `Media library: set the focal point of image "${id}" to x: ${x}, y: ${y} (file site/src/assets/medias/${id}.yml).`,
+    };
+
+const aujourdhui = new Date();
+const dans90 = new Date(aujourdhui.getTime() + 90 * 86400000);
+const medias = await Promise.all(
+  (await toutesLesMedias()).sort((a, b) => a.id.localeCompare(b.id)).map(async (m) => {
+    const vignette = await getImage({ src: m.data.fichier, width: 640, format: 'webp' });
+    const grande = await getImage({ src: m.data.fichier, width: 1200, format: 'webp' });
+    return { m, vignette: vignette.src, grande: grande.src, expiree: estExpiree(m, aujourdhui), bientot: !estExpiree(m, aujourdhui) && m.data.expiration < dans90 };
+  }),
+);
+const date = (d: Date) => d.toLocaleDateString(fr ? 'fr-CA' : 'en-CA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const exemples = Object.fromEntries(medias.map(({ m }) => [m.id, T.demande(m.id, 0, 0)]));
+---
+<div class="section conteneur mediatheque" data-mediatheque data-langue={langue}
+  data-textes={JSON.stringify({ copie: T.copie, copier: T.copier, demande: T.demande('{id}', 0, 0) })} data-exemples={JSON.stringify(exemples)}>
+  <h1>{T.titre}</h1>
+  <p class="mediatheque__intro">{T.intro}</p>
+
+  <div class="mediatheque__outils">
+    <div>
+      <label for="mediatheque-filtre" class="mediatheque__etiquette">{T.filtre}</label>
+      <input id="mediatheque-filtre" type="search" data-filtre aria-describedby="mediatheque-filtre-aide" />
+      <p id="mediatheque-filtre-aide" class="mediatheque__aide">{T.filtreAide}</p>
+    </div>
+    <p class="mediatheque__nombre" aria-live="polite"><span data-nombre>{medias.length}</span> {T.nombre}</p>
+  </div>
+
+  <ul class="mediatheque__grille" role="list">
+    {medias.map(({ m, vignette, grande, expiree, bientot }) => (
+      <li class="fiche" data-fiche data-id={m.id} data-grande={grande} data-x={m.data.point_focal.x} data-y={m.data.point_focal.y}
+        data-recherche={[m.id, m.data.titre, m.data.region, m.data.secteur, ...m.data.mots_cles, m.data.alt_fr, m.data.alt_en].join(' ').toLowerCase()}>
+        <img src={vignette} alt={fr ? m.data.alt_fr : m.data.alt_en} width="640" height="427" loading="lazy" class="fiche__image" style={`object-position: ${positionFocale(m)};`} />
+        <div class="fiche__corps">
+          <h2 class="fiche__titre">{m.data.titre}</h2>
+          <p class="fiche__id"><code>{m.id}</code></p>
+          <dl class="fiche__meta">
+            <div><dt>{T.region}</dt><dd>{m.data.region}</dd></div>
+            {m.data.secteur && <div><dt>{T.secteur}</dt><dd>{m.data.secteur}</dd></div>}
+            <div><dt>{T.droits}</dt><dd>{m.data.droits.source} ({m.data.droits.licence})</dd></div>
+            <div><dt>{T.expire}</dt><dd>{date(m.data.expiration)}</dd></div>
+            <div><dt>{T.point}</dt><dd>x: {m.data.point_focal.x}, y: {m.data.point_focal.y}</dd></div>
+          </dl>
+          {expiree && <p class="fiche__alerte fiche__alerte--expiree">{T.expiree}</p>}
+          {bientot && <p class="fiche__alerte">{T.bientot}</p>}
+          <button type="button" class="bouton bouton--outline" data-modifier>{T.modifier}<span class="visuellement-cache"> : {m.data.titre}</span></button>
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  <section class="mediatheque__ajout" aria-labelledby="mediatheque-ajout">
+    <h2 id="mediatheque-ajout">{T.ajouter}</h2>
+    <p>{T.ajouterTexte}</p>
+  </section>
+
+  <dialog class="editeur" data-editeur aria-labelledby="editeur-titre">
+    <div class="editeur__entete">
+      <h2 id="editeur-titre">{T.editeur} : <span data-editeur-nom></span></h2>
+      <button type="button" class="editeur__fermer" data-fermer aria-label={T.fermer}>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+      </button>
+    </div>
+    <p class="editeur__aide" id="editeur-aide">{T.editeurAide}</p>
+    <div class="editeur__corps">
+      <div class="editeur__zone" data-zone tabindex="0" role="group" aria-describedby="editeur-aide" aria-label={T.editeur}>
+        <img data-editeur-image alt="" />
+        <span class="editeur__point" data-point aria-hidden="true"></span>
+      </div>
+      <div class="editeur__cote">
+        <div class="editeur__champs">
+          <label>{T.x}<input type="number" min="0" max="100" step="1" data-x /></label>
+          <label>{T.y}<input type="number" min="0" max="100" step="1" data-y /></label>
+        </div>
+        <h3 class="editeur__soustitre">{T.apercus}</h3>
+        <div class="editeur__apercus">
+          <figure><img data-apercu style="aspect-ratio: 16/9" alt="" /><figcaption>{T.large}</figcaption></figure>
+          <figure><img data-apercu style="aspect-ratio: 1/1" alt="" /><figcaption>{T.carre}</figcaption></figure>
+          <figure><img data-apercu style="aspect-ratio: 4/5" alt="" /><figcaption>{T.portrait}</figcaption></figure>
+        </div>
+        <p><code data-yaml></code></p>
+        <div class="editeur__actions">
+          <a class="bouton bouton--primaire" data-envoyer href={fr ? '/fr/ti-joe/' : '/en/ti-joe/'}>{T.envoyer}</a>
+          <button type="button" class="bouton bouton--outline" data-copier>{T.copier}</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  import '../scripts/mediatheque.ts';
+</script>
+
+<style>
+  .mediatheque__intro { max-width: 48rem; }
+  .mediatheque__outils { display: flex; flex-wrap: wrap; gap: var(--esp-4); align-items: flex-end; justify-content: space-between; margin-block: var(--esp-6); }
+  .mediatheque__etiquette { display: block; font-weight: var(--poc-font-weight-450); margin-bottom: var(--esp-1); }
+  .mediatheque input[type='search'] { min-width: min(24rem, 100%); min-height: 44px; padding: var(--esp-2); font: inherit; border: 1px solid var(--poc-color-input-border); }
+  .mediatheque__aide { margin: var(--esp-1) 0 0; font-size: var(--taille-xs); color: var(--poc-color-text-secondary); }
+  .mediatheque__nombre { margin: 0; }
+  .mediatheque__grille { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--esp-6); grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); }
+  .fiche { border: 1px solid var(--poc-color-border-secondary); background: var(--poc-color-bg); display: flex; flex-direction: column; }
+  .fiche[hidden] { display: none; }
+  .fiche__image { width: 100%; aspect-ratio: 3/2; object-fit: cover; display: block; }
+  .fiche__corps { padding: var(--esp-4); display: flex; flex-direction: column; gap: var(--esp-2); flex: 1; }
+  .fiche__titre { font-size: var(--taille-l); margin: 0; }
+  .fiche__id { margin: 0; font-size: var(--taille-xs); }
+  .fiche__meta { margin: 0; display: grid; gap: var(--esp-1); font-size: var(--taille-s); }
+  .fiche__meta div { display: flex; gap: var(--esp-2); }
+  .fiche__meta dt { font-weight: var(--poc-font-weight-450); min-width: 6.5rem; }
+  .fiche__meta dd { margin: 0; }
+  .fiche__alerte { margin: 0; padding: var(--esp-1) var(--esp-2); background: var(--poc-color-bg-surface-info); font-size: var(--taille-s); }
+  .fiche__alerte--expiree { background: var(--poc-color-bg-fill-brand-active); color: var(--poc-color-text-inverse); }
+  .fiche .bouton { margin-top: auto; align-self: flex-start; }
+  .mediatheque__ajout { margin-top: var(--esp-12); max-width: 48rem; }
+  .editeur { width: min(72rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: var(--esp-6); border: 1px solid var(--poc-color-border-secondary); color: var(--poc-color-text); }
+  .editeur::backdrop { background: rgb(0 0 0 / 0.5); }
+  .editeur__entete { display: flex; justify-content: space-between; align-items: center; gap: var(--esp-4); }
+  .editeur__entete h2 { margin: 0; font-size: var(--taille-xl); }
+  .editeur__fermer { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 0; background: transparent; color: inherit; cursor: pointer; }
+  .editeur__corps { display: grid; gap: var(--esp-6); margin-top: var(--esp-4); }
+  @media (min-width: 64rem) { .editeur__corps { grid-template-columns: 3fr 2fr; } }
+  .editeur__zone { position: relative; cursor: crosshair; align-self: start; }
+  .editeur__zone:focus-visible, .editeur__fermer:focus-visible { outline: 3px solid var(--poc-color-border-focus); outline-offset: 3px; }
+  .editeur__zone img { display: block; width: 100%; height: auto; }
+  .editeur__point { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 3px var(--poc-color-bg-fill), 0 0 8px rgb(0 0 0 / 0.6); pointer-events: none; }
+  .editeur__champs { display: flex; gap: var(--esp-4); }
+  .editeur__champs label { display: flex; flex-direction: column; gap: var(--esp-1); font-weight: var(--poc-font-weight-450); }
+  .editeur__champs input { width: 7rem; min-height: 44px; padding: var(--esp-2); font: inherit; border: 1px solid var(--poc-color-input-border); }
+  .editeur__soustitre { font-size: var(--taille-m); margin: var(--esp-4) 0 var(--esp-2); }
+  .editeur__apercus { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--esp-2); align-items: end; }
+  .editeur__apercus figure { margin: 0; }
+  .editeur__apercus img { width: 100%; object-fit: cover; display: block; }
+  .editeur__apercus figcaption { font-size: var(--taille-xs); margin-top: var(--esp-1); }
+  .editeur__actions { display: flex; flex-wrap: wrap; gap: var(--esp-2); }
+</style>

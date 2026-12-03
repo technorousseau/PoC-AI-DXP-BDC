@@ -28,6 +28,11 @@ function demarrer(racine: HTMLElement) {
   const formulaire = $<HTMLFormElement>('[data-formulaire]');
   const retour = location.origin + location.pathname;
   const CLE = 'espace-ti-joe';
+  const demandePreparee = new URLSearchParams(location.search).get('demande');
+  if (demandePreparee) {
+    sessionStorage.setItem(`${CLE}-brouillon`, demandePreparee.slice(0, 2000));
+    history.replaceState(null, '', location.pathname);
+  }
   let config: { domaine: string; clientId: string } | null = null;
   let minuterie: number | undefined;
   let peutApprouver = false;
@@ -206,6 +211,13 @@ function demarrer(racine: HTMLElement) {
     $<HTMLElement>('[data-compte]').textContent = `${T.connecte} : ${moi.courriel} · ${moi.restantes}/${moi.quota} ${T.restantes}`;
     formulaire.hidden = !moi.peutDemander;
     $<HTMLElement>('[data-lecture-seule]').hidden = moi.peutDemander;
+    // Demande préparée ailleurs sur le site (ex. Médiathèque : point focal), gardée pendant la connexion.
+    const brouillon = sessionStorage.getItem(`${CLE}-brouillon`);
+    const champ = formulaire.elements.namedItem('texte') as HTMLTextAreaElement | null;
+    if (brouillon && champ && moi.peutDemander && !champ.value) {
+      champ.value = brouillon;
+      sessionStorage.removeItem(`${CLE}-brouillon`);
+    }
   }
 
   racine.querySelector('[data-action="connexion"]')?.addEventListener('click', connexion);

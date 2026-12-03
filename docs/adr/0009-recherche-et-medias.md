@@ -12,3 +12,4 @@ un fichier de métadonnées (texte alternatif FR/EN, région, secteur, droits, e
 ## Conséquences
 - Répond à la question du cahier : une solution légère suffit pour le PoC.
 - Les variantes régionales sont exclues de l'index pour éviter les doublons.
+- Complété le 3 décembre 2026 par l'[ADR 0020](0020-mediatheque.md) : page Médiathèque, point focal.

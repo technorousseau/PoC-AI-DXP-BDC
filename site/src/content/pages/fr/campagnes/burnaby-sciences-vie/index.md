@@ -13,6 +13,7 @@ modules:
     titre: Sciences de la vie à Burnaby
     accroche: Votre découverte est prête à grandir. Parlons de la suite.
     intro: De la recherche à la commercialisation, chaque étape demande du financement et des décisions importantes. L’équipe BDC de Burnaby connaît votre secteur et vous accompagne.
+    image: laboratoire-sciences-vie
   - type: impact
     titre: Un secteur qui compte à Burnaby
     statistiques:

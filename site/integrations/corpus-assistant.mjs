@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 const IGNORER = new Set(['script', 'style', 'noscript', 'svg', 'nav', 'form', 'button', 'template']);
 const BLOC = new Set(['p', 'li', 'h1', 'h2', 'h3', 'h4', 'td', 'th', 'dd', 'dt', 'blockquote', 'figcaption', 'br', 'div', 'section']);
 /** Pages sans contenu utile pour répondre (recherche, Espace Ti-Joe, variantes de test, erreurs). */
-const EXCLUES = /^(?:variantes\/|(?:fr|en)\/(?:ti-joe|recherche|search)\/|404)/;
+const EXCLUES = /^(?:variantes\/|(?:fr|en)\/(?:ti-joe|recherche|search|mediatheque|media-library)\/|404)/;
 const LONGUEUR_MAX = 1500;
 
 function texteDe(noeud) {

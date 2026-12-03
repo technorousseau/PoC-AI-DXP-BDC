@@ -1,44 +1,143 @@
 /*
- * Jetons de design (design tokens).
- * Le design system officiel de BDC n'est pas disponible : ces valeurs sont des
- * approximations du site public, à valider. Toute couleur ou taille utilisée dans
- * les composants DOIT passer par ces variables (contrôlé en revue par Ti-Joe).
+ * Jetons de design du PoC : valeurs propres au prototype (couleurs relevées sur le site
+ * public bdc.ca, espacements, tailles), sans aucun fichier de design system tiers.
+ * Les composants utilisent ces variables : ne jamais coder une couleur ou une taille en dur.
+ * Décision : docs/adr/0016-jetons-de-design.md.
  */
 :root {
-  /* Couleurs de marque (approximations) */
-  --couleur-marque: #00365f;        /* bleu marine BDC */
-  --couleur-marque-fonce: #002541;
-  --couleur-accent: #00668f;        /* bleu d’action, liens et boutons (contraste AA sur fonds pâles) */
-  --couleur-accent-fonce: #004e6e;
-  --couleur-surligne: #e3f1f8;
-  --couleur-texte: #1d2731;
-  --couleur-texte-doux: #4c5966;
-  --couleur-fond: #ffffff;
-  --couleur-fond-alt: #f3f5f7;
-  --couleur-bordure: #d7dde3;
-  --couleur-focus: #ffbf47;
+  /* Valeurs de base */
+  --poc-border-radius-0: 0rem;
+  --poc-border-radius-075: 0.375rem;
+  --poc-border-radius-button: 624.9375rem;
+  --poc-border-radius-card: 0rem;
+  --poc-border-width-012: 0.0625rem;
+  --poc-border-width-025: 0.125rem;
+  --poc-border-width-050: 0.25rem;
+  --poc-border-width-input: 0.0625rem;
+  --poc-border-width-input-active: 0.1875rem;
+  --poc-border-width-input-hover: 0.125rem;
+  --poc-color-bg: #ffffff;
+  --poc-color-bg-fill: #18303f;
+  --poc-color-bg-fill-brand: #ee0202;
+  --poc-color-bg-fill-brand-active: #a80020;
+  --poc-color-bg-fill-brand-hover: #ca0a0c;
+  --poc-color-bg-fill-hover: rgba(0, 0, 0, 0);
+  --poc-color-bg-fill-info: #3969f8;
+  --poc-color-bg-fill-neutral: #344956;
+  --poc-color-bg-fill-secondary: rgba(0, 0, 0, 0);
+  --poc-color-bg-fill-secondary-hover: #18303f;
+  --poc-color-bg-fill-selected: #18303f;
+  --poc-color-bg-subtle: #f7f6f6;
+  --poc-color-bg-surface-info: #edf1f9;
+  --poc-color-bg-surface-inverse: #18303f;
+  --poc-color-bg-surface-tertiary: #faf9f6;
+  --poc-color-border-button: #18303f;
+  --poc-color-border-button-hover: #18303f;
+  --poc-color-border-button-selected: #18303f;
+  --poc-color-border-focus: #5673f1;
+  --poc-color-border-secondary: #dadee0;
+  --poc-color-input-bg-surface: #ffffff;
+  --poc-color-input-bg-surface-active: #ffffff;
+  --poc-color-input-bg-surface-hover: #ffffff;
+  --poc-color-input-border: #8a969d;
+  --poc-color-input-border-active: #18303f;
+  --poc-color-input-border-hover: #697983;
+  --poc-color-text: #18303f;
+  --poc-color-text-brand: #ee0202;
+  --poc-color-text-brand-on-bg-fill: #ffffff;
+  --poc-color-text-brand-on-bg-fill-hover: #ffffff;
+  --poc-color-text-info-on-bg-fill: #ffffff;
+  --poc-color-text-inverse: #ffffff;
+  --poc-color-text-link: #18303f;
+  --poc-color-text-link-hover: #18303f;
+  --poc-color-text-on-bg-fill: #ffffff;
+  --poc-color-text-on-bg-fill-hover: #18303f;
+  --poc-color-text-secondary: #697983;
+  --poc-color-text-secondary-on-bg-fill: #18303f;
+  --poc-color-text-secondary-on-bg-fill-hover: #ffffff;
+  --poc-font-family-circular: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --poc-font-weight-400: 400;
+  --poc-font-weight-450: 450;
+  --poc-font-weight-700: 700;
+  --poc-grey-8: #4f626d;
+  --poc-motion-duration-150: 150ms;
+  --poc-motion-ease-in-out: cubic-bezier(0.4, 0, 0.56, 1);
+  --poc-space-0: 0rem;
+  --poc-space-012: 0.0625rem;
+  --poc-space-050: 0.25rem;
+  --poc-space-075: 0.375rem;
+  --poc-space-100: 0.5rem;
+  --poc-space-150: 0.75rem;
+  --poc-space-200: 1rem;
+  --poc-space-250: 1.25rem;
+  --poc-space-300: 1.5rem;
+  --poc-space-400: 2rem;
+  --poc-space-600: 3rem;
+  --poc-space-800: 4rem;
+  --poc-text-body-lg-font-size: 1.125rem;
+  --poc-text-body-md-font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --poc-text-body-md-font-size: 1rem;
+  --poc-text-body-md-font-weight: 400;
+  --poc-text-body-sm-font-size: 0.875rem;
+  --poc-text-body-xs-font-size: 0.75rem;
+  --poc-text-heading-2xl-font-size: 4rem;
+  --poc-text-heading-2xl-font-weight: 400;
+  --poc-text-heading-lg-font-size: 2rem;
+  --poc-text-heading-lg-font-weight: 400;
+  --poc-text-heading-md-font-size: 1.5rem;
+  --poc-text-heading-md-font-weight: 450;
+  --poc-text-heading-sm-font-size: 1rem;
+  --poc-text-heading-sm-font-weight: 450;
+  --poc-text-heading-xl-font-size: 3rem;
+  --poc-text-heading-xl-font-weight: 400;
 
-  /* Typographie : polices système pour un LCP optimal (aucune police web à charger) */
-  --police-base: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --taille-xs: 0.8125rem;
-  --taille-s: 0.9375rem;
-  --taille-m: 1.0625rem;
-  --taille-l: 1.375rem;
-  --taille-xl: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem);
-  --taille-xxl: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
-  --interligne: 1.6;
+  /* Rôles du site */
+  /* Couleurs (rôles du site) */
+  --couleur-marque: var(--poc-color-bg-surface-inverse);   /* en-tête, héros, bande mission */
+  --couleur-marque-fonce: var(--poc-color-bg-surface-inverse); /* pied de page */
+  --couleur-accent: var(--poc-color-text-brand);           /* rouge BDC : filets et accents décoratifs */
+  --couleur-accent-fonce: var(--poc-color-bg-fill-brand-hover);
+  --couleur-surligne: var(--poc-color-bg-surface-info);
+  --couleur-texte: var(--poc-color-text);
+  --couleur-texte-doux: var(--poc-color-text-secondary);
+  --couleur-texte-inverse: var(--poc-color-text-inverse);
+  --couleur-lien: var(--poc-color-text-link);
+  --couleur-fond: var(--poc-color-bg);
+  --couleur-fond-alt: var(--poc-color-bg-subtle);
+  --couleur-bordure: var(--poc-color-border-secondary);
+  --couleur-focus: var(--poc-color-border-focus);
 
-  /* Espacements (échelle de 4 px) */
-  --esp-1: 0.25rem;
-  --esp-2: 0.5rem;
-  --esp-3: 0.75rem;
-  --esp-4: 1rem;
-  --esp-6: 1.5rem;
-  --esp-8: 2rem;
-  --esp-12: 3rem;
-  --esp-16: 4rem;
+  /* Typographie : police du système (aucune police sous licence). */
+  --police-base: var(--poc-font-family-circular);
+  --taille-xs: var(--poc-text-body-xs-font-size);
+  --taille-s: var(--poc-text-body-sm-font-size);
+  --taille-m: var(--poc-text-body-md-font-size);
+  --taille-l: var(--poc-text-heading-md-font-size);
+  --taille-xl: var(--poc-text-heading-lg-font-size);
+  --taille-xxl: var(--poc-text-heading-xl-font-size);
+  --interligne: 1.5;
 
-  --rayon: 6px;
+  /* Espacements */
+  --esp-1: var(--poc-space-050);
+  --esp-2: var(--poc-space-100);
+  --esp-3: var(--poc-space-150);
+  --esp-4: var(--poc-space-200);
+  --esp-6: var(--poc-space-300);
+  --esp-8: var(--poc-space-400);
+  --esp-12: var(--poc-space-600);
+  --esp-16: var(--poc-space-800);
+
+  --rayon: var(--poc-border-radius-075);
   --largeur-max: 72rem;
-  --ombre: 0 1px 3px rgb(0 0 0 / 0.12);
+  --ombre: none;
+}
+
+/* Titres plus petits sur mobile */
+@media (width <= 768px) {
+  :root {
+    --poc-text-heading-2xl-font-size: 2rem;
+    --poc-text-heading-xl-font-size: 1.75rem;
+    --poc-text-heading-lg-font-size: 1.5rem;
+    --poc-text-heading-md-font-size: 1.25rem;
+  }
 }

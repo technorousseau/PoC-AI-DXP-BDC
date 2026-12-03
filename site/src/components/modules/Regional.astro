@@ -66,7 +66,7 @@ const tel = (n: string) => n.replace(/[^0-9+]/g, '');
       <ul>
         {centres.map((c) => (
           <li>
-            <button type="button" class="bouton-secondaire" data-choix-centre={c.id} aria-pressed={c.id === centre?.id ? 'true' : 'false'}>
+            <button type="button" class="bouton bouton--outline" data-choix-centre={c.id} aria-pressed={c.id === centre?.id ? 'true' : 'false'}>
               {c.data.nom[langue]}{c.id === centre?.id && <span class="visuellement-cache"> ({ui.actuel})</span>}
             </button>
           </li>
@@ -99,16 +99,16 @@ const tel = (n: string) => n.replace(/[^0-9+]/g, '');
   .regional__piliers h3 { font-size: var(--taille-m); margin: 0 0 var(--esp-1); }
   .regional__piliers p { margin: 0; }
   .regional__contact { background: var(--couleur-fond); border: 1px solid var(--couleur-bordure); border-top: 4px solid var(--couleur-accent); border-radius: var(--rayon); padding: var(--esp-6); box-shadow: var(--ombre); }
-  .regional__surtitre, .regional__role { text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8rem; font-weight: 700; color: var(--couleur-texte-doux); margin: 0; }
+  .regional__surtitre, .regional__role { text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8rem; font-weight: var(--poc-font-weight-700); color: var(--couleur-texte-doux); margin: 0; }
   .regional__personne { display: flex; gap: var(--esp-4); align-items: center; margin: var(--esp-4) 0; }
   .regional__personne p { margin: 0; }
   .regional__avatar { flex: none; display: block; width: 4.5rem; height: 4.5rem; }
   .regional__avatar :global(svg) { display: block; width: 100%; height: 100%; }
   .regional__adresse { color: var(--couleur-texte-doux); }
   .regional__choix { margin-top: var(--esp-8); }
-  .regional__choix-titre { font-weight: 700; margin-bottom: var(--esp-2); }
+  .regional__choix-titre { font-weight: var(--poc-font-weight-700); margin-bottom: var(--esp-2); }
   .regional__choix ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--esp-2); align-items: center; }
-  .bouton-secondaire { font: inherit; cursor: pointer; padding: var(--esp-2) var(--esp-4); border: 2px solid var(--couleur-accent); border-radius: var(--rayon); background: var(--couleur-fond); color: var(--couleur-accent); font-weight: 600; }
-  .bouton-secondaire[aria-pressed='true'] { background: var(--couleur-accent); color: #fff; }
-  .bouton-lien { font: inherit; cursor: pointer; background: none; border: 0; color: var(--couleur-accent); text-decoration: underline; padding: var(--esp-2); }
+  /* Variante sobre du bouton (lien) */
+  .bouton-lien { font: inherit; font-weight: var(--poc-font-weight-450); cursor: pointer; background: none; border: 0; border-radius: var(--poc-border-radius-0); color: var(--poc-color-text-link); text-decoration: underline; padding: var(--esp-2); }
+  .bouton-lien:hover { text-decoration: none; }
 </style>

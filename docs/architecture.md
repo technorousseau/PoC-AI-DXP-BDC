@@ -117,9 +117,9 @@ Portée (section 3 du cahier) : la section « À propos » en français et en an
 | Méga-menu, sélecteur de centre | à venir | étape 3 |
 
 Le site réplique la marque et le contenu de BDC : il est donc **privé** (mot de passe
-partagé au CDN, `noindex`, URL canoniques vers bdc.ca). Le design system officiel n'étant
-pas disponible, les jetons visuels (`site/src/styles/jetons.css`) sont des approximations
-du site public, à valider.
+partagé au CDN, `noindex`, URL canoniques vers bdc.ca). L'apparence repose sur nos
+propres jetons de design (`site/src/styles/jetons.css`, voir l'[ADR 0016](adr/0016-jetons-de-design.md)),
+avec la police du système.
 
 ## 4. Substituts aux outils DXP
 

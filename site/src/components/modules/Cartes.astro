@@ -20,7 +20,7 @@ const { titre, colonnes = 3, cartes, variante = 'cartes' } = Astro.props;
 <style>
   .grille { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--esp-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
   @media (min-width: 60rem) { .grille.cartes { grid-template-columns: repeat(var(--colonnes), 1fr); } }
-  .carte { background: var(--couleur-fond); border: 1px solid var(--couleur-bordure); border-radius: var(--rayon); padding: var(--esp-6); box-shadow: var(--ombre); }
+  .carte { background: var(--couleur-fond); border: 1px solid var(--couleur-bordure); border-radius: var(--poc-border-radius-card); padding: var(--esp-6); box-shadow: var(--ombre); }
   .carte h3 { font-size: var(--taille-m); }
   .tuiles .carte { border-top: 4px solid var(--couleur-accent); }
   .tuiles .carte a { text-decoration: none; }

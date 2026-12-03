@@ -11,13 +11,16 @@ body {
   background: var(--couleur-fond);
 }
 img { max-width: 100%; height: auto; display: block; }
-a { color: var(--couleur-accent); }
-a:hover { color: var(--couleur-accent-fonce); }
-:focus-visible { outline: 3px solid var(--couleur-focus); outline-offset: 2px; }
-h1, h2, h3, h4 { line-height: 1.2; color: var(--couleur-marque); margin: 0 0 var(--esp-4); text-wrap: balance; }
-h1 { font-size: var(--taille-xxl); }
-h2 { font-size: var(--taille-xl); }
-h3 { font-size: var(--taille-l); }
+/* Liens : couleur du texte, soulignés */
+a { color: var(--couleur-lien); text-decoration: underline; }
+a:hover { color: var(--poc-color-text-link-hover); text-decoration: none; }
+/* Focus visible */
+:focus-visible { outline: var(--poc-border-width-025) solid var(--poc-color-border-focus); outline-offset: var(--poc-space-012); }
+h1, h2, h3, h4 { line-height: 1.2; color: var(--poc-color-text); margin: 0 0 var(--esp-4); text-wrap: balance; }
+h1 { font-size: var(--poc-text-heading-xl-font-size); font-weight: var(--poc-text-heading-xl-font-weight); }
+h2 { font-size: var(--poc-text-heading-lg-font-size); font-weight: var(--poc-text-heading-lg-font-weight); }
+h3 { font-size: var(--poc-text-heading-md-font-size); font-weight: var(--poc-text-heading-md-font-weight); }
+h4 { font-size: var(--poc-text-heading-sm-font-size); font-weight: var(--poc-text-heading-sm-font-weight); }
 p { margin: 0 0 var(--esp-4); max-width: 70ch; }
 
 .conteneur { max-width: var(--largeur-max); margin-inline: auto; padding-inline: var(--esp-4); }
@@ -29,22 +32,37 @@ p { margin: 0 0 var(--esp-4); max-width: 70ch; }
 }
 .sauter-contenu { position: absolute; left: -999px; top: 0; background: var(--couleur-fond); padding: var(--esp-2) var(--esp-4); z-index: 10; }
 .sauter-contenu:focus { left: var(--esp-4); }
+/*
+ * Bouton du PoC, en forme de pilule.
+ * .bouton = variante principale (rouge BDC); .bouton--filled, .bouton--outline : autres variantes.
+ */
 .bouton {
-  display: inline-block; background: var(--couleur-accent); color: #fff; border: 0;
-  border-radius: var(--rayon); padding: var(--esp-3) var(--esp-6); font: inherit; font-weight: 600;
-  text-decoration: none; cursor: pointer;
+  position: relative; display: inline-flex; justify-content: center; align-items: center; gap: var(--poc-space-075);
+  padding: var(--poc-space-100) var(--poc-space-250);
+  border: var(--poc-border-width-012) solid var(--poc-color-bg-fill-brand); border-radius: var(--poc-border-radius-button);
+  background: var(--poc-color-bg-fill-brand); color: var(--poc-color-text-brand-on-bg-fill);
+  font: inherit; font-weight: var(--poc-font-weight-450); text-align: center; text-decoration: none;
+  cursor: pointer; user-select: none; width: fit-content;
 }
-.bouton:hover { background: var(--couleur-accent-fonce); color: #fff; }
+.bouton:hover { background: var(--poc-color-bg-fill-brand-hover); border-color: var(--poc-color-bg-fill-brand-hover); color: var(--poc-color-text-brand-on-bg-fill-hover); }
+.bouton:active { background: var(--poc-color-bg-fill-brand-active); border-color: var(--poc-color-bg-fill-brand-active); }
+.bouton:visited { color: var(--poc-color-text-brand-on-bg-fill); }
+.bouton--filled { background: var(--poc-color-bg-fill); border-color: var(--poc-color-border-button); color: var(--poc-color-text-on-bg-fill); }
+.bouton--filled:hover { background: var(--poc-color-bg-fill-hover); border-color: var(--poc-color-border-button-hover); color: var(--poc-color-text-on-bg-fill-hover); }
+.bouton--outline { background: var(--poc-color-bg-fill-secondary); border-color: var(--poc-color-border-button); color: var(--poc-color-text-secondary-on-bg-fill); }
+.bouton--outline:hover { background: var(--poc-color-bg-fill-secondary-hover); border-color: var(--poc-color-border-button-hover); color: var(--poc-color-text-secondary-on-bg-fill-hover); }
+.bouton--outline[aria-pressed='true'] { background: var(--poc-color-bg-fill-selected); border-color: var(--poc-color-border-button-selected); color: var(--poc-color-text-on-bg-fill); }
 .prose { max-width: 70ch; }
 
 /* Bandeau de consentement aux couleurs du site (variables CookieConsent v3) */
 #cc-main {
   --cc-font-family: var(--police-base);
-  --cc-btn-primary-bg: var(--couleur-accent);
-  --cc-btn-primary-border-color: var(--couleur-accent);
-  --cc-btn-primary-hover-bg: var(--couleur-accent-fonce);
-  --cc-btn-primary-hover-border-color: var(--couleur-accent-fonce);
-  --cc-toggle-on-bg: var(--couleur-accent);
+  --cc-btn-primary-bg: var(--poc-color-bg-fill);
+  --cc-btn-primary-border-color: var(--poc-color-bg-fill);
+  --cc-btn-primary-hover-bg: var(--poc-color-bg-fill-neutral);
+  --cc-btn-primary-hover-border-color: var(--poc-color-bg-fill-neutral);
+  --cc-btn-border-radius: var(--poc-border-radius-button);
+  --cc-toggle-on-bg: var(--poc-color-bg-fill);
   --cc-primary-color: var(--couleur-texte);
   --cc-secondary-color: var(--couleur-texte-doux);
 }

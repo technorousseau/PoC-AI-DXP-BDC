@@ -31,7 +31,7 @@ tu réponds en anglais si on t'écrit en anglais.
 | Schéma du contenu (validé au build) | `site/src/content.config.ts` |
 | Centres d'affaires | `site/src/data/centres/*.json` |
 | Modules visuels | `site/src/components/modules/` |
-| Jetons de design | `site/src/styles/jetons.css` |
+| Jetons de design (couleurs, espacements, tailles) | `site/src/styles/jetons.css` |
 | Infrastructure AWS | `infra/terraform/` (ne jamais appliquer toi-même) |
 | Compétences | `.claude/skills/*/SKILL.md` |
 | Documentation | `docs/` |

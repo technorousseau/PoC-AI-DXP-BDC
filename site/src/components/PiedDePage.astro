@@ -28,11 +28,11 @@ const pages = (await getCollection('pages', (p) => p.data.langue === langue && p
   </div>
 </footer>
 <style>
-  .pied { background: var(--couleur-marque-fonce); color: #fff; margin-top: var(--esp-16); font-size: var(--taille-s); }
-  .pied a, .pied__lien { color: #fff; }
-  .pied h2 { color: #fff; font-size: var(--taille-m); }
+  .pied { background: var(--poc-color-bg-surface-inverse); color: var(--poc-color-text-inverse); margin-top: var(--esp-16); font-size: var(--taille-s); }
+  .pied a, .pied__lien { color: var(--poc-color-text-inverse); }
+  .pied h2 { color: var(--poc-color-text-inverse); font-size: var(--poc-text-heading-sm-font-size); font-weight: var(--poc-text-heading-sm-font-weight); }
   .pied ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--esp-2); }
   .pied__grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--esp-8); padding-block: var(--esp-12) var(--esp-8); }
-  .pied__bas { border-top: 1px solid rgb(255 255 255 / 0.25); padding-block: var(--esp-6); }
+  .pied__bas { border-top: var(--poc-border-width-012) solid var(--poc-grey-8); padding-block: var(--esp-6); }
   .pied__lien { background: none; border: 0; padding: 0; font: inherit; text-decoration: underline; cursor: pointer; }
 </style>

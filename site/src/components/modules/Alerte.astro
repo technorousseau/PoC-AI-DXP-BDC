@@ -1,22 +1,36 @@
 ---
 /**
- * Bandeau d'alerte : annonce importante (ex. annonce gouvernementale) placée en haut
- * d'une page, avec un lien vers la page qui l'explique.
+ * Bandeau d'alerte : annonce importante (ex. annonce gouvernementale) en haut d'une page.
+ * <aside aria-label> plutôt que role="banner", pour ne pas créer un second repère
+ * « banner » à côté de l'en-tête (règle axe landmark-no-duplicate-banner).
  */
 import type { Langue } from '../../i18n/ui';
 interface Props { texte: string; lien: { libelle: string; url: string }; langue: Langue }
 const { texte, lien, langue } = Astro.props;
 ---
-<aside class="alerte" aria-label={langue === 'fr' ? 'Annonce importante' : 'Important announcement'} data-pagefind-ignore>
-  <div class="conteneur alerte__contenu">
-    <span class="alerte__icone" aria-hidden="true">!</span>
+<aside class="alerte alerte--info" aria-label={langue === 'fr' ? 'Annonce importante' : 'Important announcement'} data-pagefind-ignore>
+  <div class="alerte__espace"></div>
+  <div class="alerte__contenu">
     <p>{texte} <a href={lien.url}>{lien.libelle}</a></p>
   </div>
+  <div class="alerte__espace"></div>
 </aside>
 <style>
-  .alerte { background: #fff4d6; border-bottom: 3px solid var(--couleur-focus); }
-  .alerte__contenu { display: flex; gap: var(--esp-3); align-items: center; padding-block: var(--esp-3); }
-  .alerte p { margin: 0; font-weight: 600; color: var(--couleur-texte); }
-  .alerte a { color: var(--couleur-marque); text-decoration: underline; white-space: nowrap; }
-  .alerte__icone { flex: none; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--couleur-marque); color: #fff; font-weight: 700; }
+  .alerte { display: flex; align-items: center; gap: var(--poc-space-100); padding: var(--poc-space-200) var(--poc-space-100); flex-shrink: 0; }
+  .alerte--info { background: var(--poc-color-bg-fill-info); }
+  .alerte__espace { width: 36px; height: 36px; flex-shrink: 0; }
+  .alerte__contenu {
+    display: flex; flex: 1 0 0; justify-content: center; align-items: baseline; gap: var(--poc-space-100);
+    color: var(--poc-color-text-info-on-bg-fill); text-align: center;
+    font-family: var(--poc-text-body-md-font-family); font-size: var(--poc-text-body-md-font-size); font-weight: var(--poc-text-body-md-font-weight);
+  }
+  .alerte__contenu p { margin: 0; max-width: none; }
+  .alerte__contenu a { color: var(--poc-color-text-info-on-bg-fill); text-decoration: underline; }
+  .alerte__contenu a:hover { text-decoration: none; }
+  .alerte__contenu a:focus-visible { outline-color: var(--poc-color-text-info-on-bg-fill); }
+  @media (max-width: 576px) {
+    .alerte { padding: var(--poc-space-200) var(--poc-space-100) var(--poc-space-200) var(--poc-space-200); }
+    .alerte__espace { display: none; }
+    .alerte__contenu { flex-direction: column; align-items: center; gap: var(--poc-space-0); }
+  }
 </style>

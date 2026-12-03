@@ -55,6 +55,7 @@ jobs:
             --model ${{ env.MODELE }}
             --max-turns 40
             --max-budget-usd ${{ env.BUDGET_USD }}
+            --allowedTools "WebSearch,WebFetch"
       - name: Consigner le coût de la tâche
         if: always()
         run: |

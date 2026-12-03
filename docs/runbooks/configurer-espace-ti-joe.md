@@ -74,6 +74,10 @@ sequenceDiagram
 - **« Une erreur est survenue. (HTTP 404) » à l'envoi** : CloudFront transforme tout refus
   403 en page 404 (réglage du site statique). Côté API, un 403 veut dire « compte sans
   groupe » : vérifier le groupe Cognito, puis se déconnecter et se reconnecter.
+- **Étiquette `espace-ti-joe`** : elle sert à repérer les tickets de l'Espace dans GitHub.
+  La Lambda la pose dans un second appel si GitHub l'ignore à la création. Le bouton
+  « Approuver et publier » ne dépend pas d'elle : il vérifie que la demande est consignée
+  dans DynamoDB.
 
 ## Au quotidien
 

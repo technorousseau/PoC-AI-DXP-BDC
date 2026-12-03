@@ -1,44 +1,50 @@
 /*
- * Jetons de design (design tokens).
- * Le design system officiel de BDC n'est pas disponible : ces valeurs sont des
- * approximations du site public, à valider. Toute couleur ou taille utilisée dans
- * les composants DOIT passer par ces variables (contrôlé en revue par Ti-Joe).
+ * Jetons de design du site, branchés sur LEAF, le design system de BDC
+ * (kit a32.0.0-t7.11.0, fichier leaf-tokens.css généré : ne pas le modifier).
+ * Les composants utilisent soit ces alias, soit directement les variables --bdc-*.
+ * Ne jamais coder une couleur, une taille ou une police en dur (voir design/leaf/AGENTS.md).
+ * Décision : docs/adr/0016-design-system-leaf.md.
  */
+@import './leaf-tokens.css';
+
 :root {
-  /* Couleurs de marque (approximations) */
-  --couleur-marque: #00365f;        /* bleu marine BDC */
-  --couleur-marque-fonce: #002541;
-  --couleur-accent: #00668f;        /* bleu d’action, liens et boutons (contraste AA sur fonds pâles) */
-  --couleur-accent-fonce: #004e6e;
-  --couleur-surligne: #e3f1f8;
-  --couleur-texte: #1d2731;
-  --couleur-texte-doux: #4c5966;
-  --couleur-fond: #ffffff;
-  --couleur-fond-alt: #f3f5f7;
-  --couleur-bordure: #d7dde3;
-  --couleur-focus: #ffbf47;
+  /* Couleurs (rôles du site -> jetons sémantiques LEAF) */
+  --couleur-marque: var(--bdc-color-bg-surface-inverse);   /* en-tête, héros, bande mission */
+  --couleur-marque-fonce: var(--bdc-color-bg-surface-inverse); /* pied de page */
+  --couleur-accent: var(--bdc-color-text-brand);           /* rouge BDC : filets et accents décoratifs */
+  --couleur-accent-fonce: var(--bdc-color-bg-fill-brand-hover);
+  --couleur-surligne: var(--bdc-color-bg-surface-info);
+  --couleur-texte: var(--bdc-color-text);
+  --couleur-texte-doux: var(--bdc-color-text-secondary);
+  --couleur-texte-inverse: var(--bdc-color-text-inverse);
+  --couleur-lien: var(--bdc-color-text-link);
+  --couleur-fond: var(--bdc-color-bg);
+  --couleur-fond-alt: var(--bdc-color-bg-subtle);
+  --couleur-bordure: var(--bdc-color-border-secondary);
+  --couleur-focus: var(--bdc-color-border-focus);
 
-  /* Typographie : polices système pour un LCP optimal (aucune police web à charger) */
-  --police-base: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --taille-xs: 0.8125rem;
-  --taille-s: 0.9375rem;
-  --taille-m: 1.0625rem;
-  --taille-l: 1.375rem;
-  --taille-xl: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem);
-  --taille-xxl: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
-  --interligne: 1.6;
+  /* Typographie LEAF. La police Circular est sous licence et n'est pas fournie :
+     la pile LEAF se rabat sur la police du système. */
+  --police-base: var(--bdc-font-family-circular);
+  --taille-xs: var(--bdc-text-body-xs-font-size);
+  --taille-s: var(--bdc-text-body-sm-font-size);
+  --taille-m: var(--bdc-text-body-md-font-size);
+  --taille-l: var(--bdc-text-heading-md-font-size);
+  --taille-xl: var(--bdc-text-heading-lg-font-size);
+  --taille-xxl: var(--bdc-text-heading-xl-font-size);
+  --interligne: 1.5;
 
-  /* Espacements (échelle de 4 px) */
-  --esp-1: 0.25rem;
-  --esp-2: 0.5rem;
-  --esp-3: 0.75rem;
-  --esp-4: 1rem;
-  --esp-6: 1.5rem;
-  --esp-8: 2rem;
-  --esp-12: 3rem;
-  --esp-16: 4rem;
+  /* Espacements LEAF */
+  --esp-1: var(--bdc-space-050);
+  --esp-2: var(--bdc-space-100);
+  --esp-3: var(--bdc-space-150);
+  --esp-4: var(--bdc-space-200);
+  --esp-6: var(--bdc-space-300);
+  --esp-8: var(--bdc-space-400);
+  --esp-12: var(--bdc-space-600);
+  --esp-16: var(--bdc-space-800);
 
-  --rayon: 6px;
+  --rayon: var(--bdc-border-radius-075);
   --largeur-max: 72rem;
-  --ombre: 0 1px 3px rgb(0 0 0 / 0.12);
+  --ombre: none;
 }

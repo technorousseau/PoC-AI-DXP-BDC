@@ -11,13 +11,16 @@ body {
   background: var(--couleur-fond);
 }
 img { max-width: 100%; height: auto; display: block; }
-a { color: var(--couleur-accent); }
-a:hover { color: var(--couleur-accent-fonce); }
-:focus-visible { outline: 3px solid var(--couleur-focus); outline-offset: 2px; }
-h1, h2, h3, h4 { line-height: 1.2; color: var(--couleur-marque); margin: 0 0 var(--esp-4); text-wrap: balance; }
-h1 { font-size: var(--taille-xxl); }
-h2 { font-size: var(--taille-xl); }
-h3 { font-size: var(--taille-l); }
+/* Liens LEAF : couleur du texte, soulignés */
+a { color: var(--couleur-lien); text-decoration: underline; }
+a:hover { color: var(--bdc-color-text-link-hover); text-decoration: none; }
+/* Focus visible LEAF */
+:focus-visible { outline: var(--bdc-border-width-025) solid var(--bdc-color-border-focus); outline-offset: var(--bdc-space-012); }
+h1, h2, h3, h4 { line-height: 1.2; color: var(--bdc-color-text); margin: 0 0 var(--esp-4); text-wrap: balance; }
+h1 { font-size: var(--bdc-text-heading-xl-font-size); font-weight: var(--bdc-text-heading-xl-font-weight); }
+h2 { font-size: var(--bdc-text-heading-lg-font-size); font-weight: var(--bdc-text-heading-lg-font-weight); }
+h3 { font-size: var(--bdc-text-heading-md-font-size); font-weight: var(--bdc-text-heading-md-font-weight); }
+h4 { font-size: var(--bdc-text-heading-sm-font-size); font-weight: var(--bdc-text-heading-sm-font-weight); }
 p { margin: 0 0 var(--esp-4); max-width: 70ch; }
 
 .conteneur { max-width: var(--largeur-max); margin-inline: auto; padding-inline: var(--esp-4); }
@@ -29,22 +32,37 @@ p { margin: 0 0 var(--esp-4); max-width: 70ch; }
 }
 .sauter-contenu { position: absolute; left: -999px; top: 0; background: var(--couleur-fond); padding: var(--esp-2) var(--esp-4); z-index: 10; }
 .sauter-contenu:focus { left: var(--esp-4); }
+/*
+ * Bouton LEAF (design/leaf/components/button.md), taille md avec libellé.
+ * .bouton = variante brand (rouge BDC); .bouton--filled, .bouton--outline : autres variantes du contrat.
+ */
 .bouton {
-  display: inline-block; background: var(--couleur-accent); color: #fff; border: 0;
-  border-radius: var(--rayon); padding: var(--esp-3) var(--esp-6); font: inherit; font-weight: 600;
-  text-decoration: none; cursor: pointer;
+  position: relative; display: inline-flex; justify-content: center; align-items: center; gap: var(--bdc-space-075);
+  padding: var(--bdc-space-100) var(--bdc-space-250);
+  border: var(--bdc-border-width-012) solid var(--bdc-color-bg-fill-brand); border-radius: var(--bdc-border-radius-button);
+  background: var(--bdc-color-bg-fill-brand); color: var(--bdc-color-text-brand-on-bg-fill);
+  font: inherit; font-weight: var(--bdc-font-weight-450); text-align: center; text-decoration: none;
+  cursor: pointer; user-select: none; width: fit-content;
 }
-.bouton:hover { background: var(--couleur-accent-fonce); color: #fff; }
+.bouton:hover { background: var(--bdc-color-bg-fill-brand-hover); border-color: var(--bdc-color-bg-fill-brand-hover); color: var(--bdc-color-text-brand-on-bg-fill-hover); }
+.bouton:active { background: var(--bdc-color-bg-fill-brand-active); border-color: var(--bdc-color-bg-fill-brand-active); }
+.bouton:visited { color: var(--bdc-color-text-brand-on-bg-fill); }
+.bouton--filled { background: var(--bdc-color-bg-fill); border-color: var(--bdc-color-border-button); color: var(--bdc-color-text-on-bg-fill); }
+.bouton--filled:hover { background: var(--bdc-color-bg-fill-hover); border-color: var(--bdc-color-border-button-hover); color: var(--bdc-color-text-on-bg-fill-hover); }
+.bouton--outline { background: var(--bdc-color-bg-fill-secondary); border-color: var(--bdc-color-border-button); color: var(--bdc-color-text-secondary-on-bg-fill); }
+.bouton--outline:hover { background: var(--bdc-color-bg-fill-secondary-hover); border-color: var(--bdc-color-border-button-hover); color: var(--bdc-color-text-secondary-on-bg-fill-hover); }
+.bouton--outline[aria-pressed='true'] { background: var(--bdc-color-bg-fill-selected); border-color: var(--bdc-color-border-button-selected); color: var(--bdc-color-text-on-bg-fill); }
 .prose { max-width: 70ch; }
 
 /* Bandeau de consentement aux couleurs du site (variables CookieConsent v3) */
 #cc-main {
   --cc-font-family: var(--police-base);
-  --cc-btn-primary-bg: var(--couleur-accent);
-  --cc-btn-primary-border-color: var(--couleur-accent);
-  --cc-btn-primary-hover-bg: var(--couleur-accent-fonce);
-  --cc-btn-primary-hover-border-color: var(--couleur-accent-fonce);
-  --cc-toggle-on-bg: var(--couleur-accent);
+  --cc-btn-primary-bg: var(--bdc-color-bg-fill);
+  --cc-btn-primary-border-color: var(--bdc-color-bg-fill);
+  --cc-btn-primary-hover-bg: var(--bdc-color-bg-fill-neutral);
+  --cc-btn-primary-hover-border-color: var(--bdc-color-bg-fill-neutral);
+  --cc-btn-border-radius: var(--bdc-border-radius-button);
+  --cc-toggle-on-bg: var(--bdc-color-bg-fill);
   --cc-primary-color: var(--couleur-texte);
   --cc-secondary-color: var(--couleur-texte-doux);
 }

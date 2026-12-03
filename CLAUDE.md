@@ -31,7 +31,8 @@ tu réponds en anglais si on t'écrit en anglais.
 | Schéma du contenu (validé au build) | `site/src/content.config.ts` |
 | Centres d'affaires | `site/src/data/centres/*.json` |
 | Modules visuels | `site/src/components/modules/` |
-| Jetons de design | `site/src/styles/jetons.css` |
+| Jetons de design (alias vers LEAF) | `site/src/styles/jetons.css` |
+| Design system LEAF de BDC (jetons, icônes, contrats de composants) | `design/leaf/` (lire `AGENTS.md`; ne pas modifier) |
 | Infrastructure AWS | `infra/terraform/` (ne jamais appliquer toi-même) |
 | Compétences | `.claude/skills/*/SKILL.md` |
 | Documentation | `docs/` |

@@ -10,8 +10,8 @@ const { titre, accroche, intro } = Astro.props;
   </div>
 </section>
 <style>
-  .heros { background: linear-gradient(135deg, var(--couleur-marque) 0%, var(--couleur-accent) 100%); color: #fff; padding-block: var(--esp-16); }
-  .heros h1 { color: #fff; margin-bottom: var(--esp-2); }
-  .heros__accroche { font-size: var(--taille-l); font-weight: 600; }
-  .heros__intro { font-size: var(--taille-m); opacity: 0.95; }
+  .heros { background: var(--bdc-color-bg-surface-tertiary); color: var(--bdc-color-text); padding-block: var(--esp-16); border-bottom: var(--bdc-border-width-050) solid var(--bdc-color-bg-fill-brand); }
+  .heros h1 { color: var(--bdc-color-text); font-size: var(--bdc-text-heading-2xl-font-size); font-weight: var(--bdc-text-heading-2xl-font-weight); margin-bottom: var(--esp-2); }
+  .heros__accroche { font-size: var(--bdc-text-heading-md-font-size); font-weight: var(--bdc-text-heading-md-font-weight); }
+  .heros__intro { font-size: var(--bdc-text-body-lg-font-size); max-width: 48rem; }
 </style>

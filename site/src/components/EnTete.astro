@@ -24,13 +24,14 @@ const actif = Astro.url.pathname;
   </nav>
 </header>
 <style>
-  .entete { background: var(--couleur-marque); color: #fff; }
-  .entete a { color: #fff; text-decoration: none; }
+  .entete { background: var(--bdc-color-bg); color: var(--bdc-color-text); border-bottom: var(--bdc-border-width-012) solid var(--bdc-color-border-secondary); }
+  .entete a { color: var(--bdc-color-text); text-decoration: none; }
   .entete a:hover { text-decoration: underline; }
   .entete__haut { display: flex; justify-content: space-between; align-items: center; padding-block: var(--esp-3); gap: var(--esp-4); }
-  .entete__logo { display: inline-flex; color: #fff; }
+  .entete__logo { display: inline-flex; color: var(--bdc-color-text-brand); }
+  .entete a.entete__logo { color: var(--bdc-color-text-brand); }
   .entete__outils { display: flex; gap: var(--esp-6); font-size: var(--taille-s); }
-  .entete__nav { background: var(--couleur-marque-fonce); }
-  .entete__nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: var(--esp-1) var(--esp-6); margin: 0 auto; padding-block: var(--esp-2); font-size: var(--taille-s); font-weight: 600; }
-  .entete__nav [aria-current='page'] { text-decoration: underline; text-underline-offset: 6px; }
+  .entete__nav { background: var(--bdc-color-bg); }
+  .entete__nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: var(--esp-1) var(--esp-6); margin: 0 auto; padding-block: var(--esp-2); font-size: var(--taille-s); font-weight: var(--bdc-font-weight-450); }
+  .entete__nav [aria-current='page'] { text-decoration: underline; text-decoration-color: var(--bdc-color-text-brand); text-decoration-thickness: var(--bdc-border-width-025); text-underline-offset: 6px; }
 </style>

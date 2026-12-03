@@ -21,6 +21,6 @@ const fmt = new Intl.DateTimeFormat(langue === 'fr' ? 'fr-CA' : 'en-CA', { dateS
   .impact { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--esp-6); margin: 0; }
   .impact__item { display: flex; flex-direction: column; border-left: 4px solid var(--couleur-accent); padding-left: var(--esp-4); }
   .impact__item dt { order: 2; }
-  .impact__valeur { order: 1; margin: 0; font-size: var(--taille-xxl); font-weight: 800; color: var(--couleur-marque); font-variant-numeric: tabular-nums; }
+  .impact__valeur { order: 1; margin: 0; font-size: var(--taille-xxl); font-weight: var(--bdc-font-weight-700); color: var(--couleur-marque); font-variant-numeric: tabular-nums; }
   .impact__source { order: 3; margin: var(--esp-2) 0 0; font-size: var(--taille-xs); color: var(--couleur-texte-doux); }
 </style>

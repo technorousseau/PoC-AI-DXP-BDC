@@ -110,7 +110,8 @@ Portée (section 3 du cahier) : la section « À propos » en français et en an
 | Compteurs d'impact sourcés et datés | `modules/Impact.astro` | fait |
 | Bloc certification (APRA, B Corp) | `modules/Certification.astro` | fait |
 | Tuiles « Découvrez également » | `modules/Cartes.astro` (variante tuiles) | fait |
-| Formulaire infolettre | `modules/Infolettre.astro` | fait (API à brancher) |
+| Formulaire infolettre | `modules/Infolettre.astro` | fait (relayé à HubSpot) |
+| Formulaire de campagne (champs au choix; campagne, langue et centre envoyés à HubSpot) | `modules/Formulaire.astro` | fait ([HubSpot](runbooks/configurer-hubspot.md)) |
 | Bloc régional (centre, BCM, téléphone) | `modules/Regional.astro` | fait |
 | Bandeau d'alerte (annonce importante, en haut de page) | `modules/Alerte.astro` | fait |
 | Bandeau de consentement | `scripts/consentement.ts` | fait |

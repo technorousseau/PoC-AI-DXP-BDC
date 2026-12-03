@@ -31,6 +31,14 @@ export const ui = {
       espace: 'Espace Ti-Joe',
     },
     infolettre: { courriel: 'Adresse courriel', bouton: "S'inscrire" },
+    infolettreMerci: 'Merci! Votre inscription est enregistrée.',
+    formulaire: {
+      champs: { prenom: 'Prénom', nom: 'Nom', courriel: 'Adresse courriel', entreprise: 'Entreprise', telephone: 'Téléphone', message: 'Votre message' },
+      facultatif: 'facultatif',
+      bouton: 'Envoyer',
+      merci: 'Merci! Nous avons bien reçu votre demande. Une personne de notre équipe communiquera avec vous sous peu.',
+      consentement: 'Nous utilisons ces renseignements seulement pour répondre à votre demande. Vous pouvez retirer votre consentement en tout temps.',
+    },
     regional: {
       titre: 'Votre centre d’affaires',
       bcm: 'Votre personne-ressource',
@@ -71,6 +79,14 @@ export const ui = {
       espace: 'Ti-Joe space',
     },
     infolettre: { courriel: 'Email address', bouton: 'Subscribe' },
+    infolettreMerci: 'Thank you! Your subscription has been recorded.',
+    formulaire: {
+      champs: { prenom: 'First name', nom: 'Last name', courriel: 'Email address', entreprise: 'Company', telephone: 'Phone', message: 'Your message' },
+      facultatif: 'optional',
+      bouton: 'Send',
+      merci: 'Thank you! We have received your request. A member of our team will contact you shortly.',
+      consentement: 'We use this information only to respond to your request. You can withdraw your consent at any time.',
+    },
     regional: {
       titre: 'Your business centre',
       bcm: 'Your contact',

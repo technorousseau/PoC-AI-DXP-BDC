@@ -9,6 +9,7 @@ import Mission from './modules/Mission.astro';
 import Impact from './modules/Impact.astro';
 import Certification from './modules/Certification.astro';
 import Infolettre from './modules/Infolettre.astro';
+import Formulaire from './modules/Formulaire.astro';
 import Regional from './modules/Regional.astro';
 import Alerte from './modules/Alerte.astro';
 
@@ -27,6 +28,7 @@ const langue = page.data.langue;
     case 'impact': return <Impact {...m} langue={langue} />;
     case 'certification': return <Certification {...m} />;
     case 'infolettre': return <Infolettre {...m} langue={langue} />;
+    case 'formulaire': return <Formulaire {...m} langue={langue} region={page.data.region} />;
     case 'regional': return <Regional {...m} langue={langue} centre={centre} fixe={page.data.region !== 'national'} />;
     case 'alerte': return <Alerte {...m} langue={langue} />;
     case 'contenu': return <div class="section conteneur prose"><Content /></div>;

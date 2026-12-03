@@ -1,0 +1,25 @@
+/* Champs de formulaire du PoC (infolettre, formulaire de campagne). */
+.champ { display: flex; flex-direction: column; gap: var(--poc-space-050); color: var(--poc-color-text); }
+.champ__libelle { font-size: var(--poc-text-body-md-font-size); font-weight: var(--poc-font-weight-450); }
+.champ__groupe {
+  box-sizing: border-box; display: flex; align-items: center; gap: var(--poc-space-100); width: 100%;
+  padding: var(--poc-space-200);
+  border: var(--poc-border-width-input) solid var(--poc-color-input-border); border-radius: var(--poc-border-radius-075);
+  background: var(--poc-color-input-bg-surface); box-shadow: inset 0 0 0 0 transparent;
+  transition: border-color var(--poc-motion-duration-150) var(--poc-motion-ease-in-out), background var(--poc-motion-duration-150) var(--poc-motion-ease-in-out), box-shadow var(--poc-motion-duration-150) var(--poc-motion-ease-in-out);
+}
+.champ__groupe:hover { border-color: var(--poc-color-input-border-hover); box-shadow: inset 0 0 0 calc(var(--poc-border-width-input-hover) - var(--poc-border-width-input)) var(--poc-color-input-border-hover); background: var(--poc-color-input-bg-surface-hover); }
+.champ__groupe:focus-within { outline: var(--poc-border-width-025) solid var(--poc-color-border-focus); outline-offset: var(--poc-space-012); border-color: var(--poc-color-input-border-active); box-shadow: inset 0 0 0 calc(var(--poc-border-width-input-active) - var(--poc-border-width-input)) var(--poc-color-input-border-active); background: var(--poc-color-input-bg-surface-active); }
+.champ__enveloppe { display: flex; flex: 1 1 auto; min-width: 0; }
+.champ__saisie {
+  box-sizing: border-box; width: 100%; min-width: 0; color: var(--poc-color-text);
+  font-family: var(--poc-text-body-md-font-family); font-size: var(--poc-text-body-md-font-size); font-weight: var(--poc-font-weight-400);
+  line-height: 150%; height: auto; padding: 0; border: none; background: transparent; box-shadow: none; outline: none;
+}
+textarea.champ__saisie { min-height: 6rem; resize: vertical; }
+.champ__facultatif { font-weight: var(--poc-font-weight-400); color: var(--poc-color-text-secondary); }
+.formulaire-merci {
+  margin-top: var(--poc-space-200); padding: var(--poc-space-200);
+  border-left: var(--poc-border-width-050) solid var(--poc-color-border-focus);
+  background: var(--poc-color-input-bg-surface);
+}

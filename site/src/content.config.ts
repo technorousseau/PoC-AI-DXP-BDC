@@ -35,6 +35,21 @@ const module = z.discriminatedUnion('type', [
   z.object({ type: z.literal('certification'), titre: z.string(), texte: z.string(), liens: z.array(lien).default([]) }),
   z.object({ type: z.literal('tuiles'), titre: z.string(), tuiles: z.array(carte) }),
   z.object({ type: z.literal('infolettre'), titre: z.string(), texte: z.string() }),
+  /**
+   * Formulaire de campagne : relayé à HubSpot avec le nom de la campagne, la langue et le centre
+   * (ADR 0007). Le courriel est toujours demandé; les autres champs sont choisis par page.
+   */
+  z.object({
+    type: z.literal('formulaire'),
+    titre: z.string(),
+    texte: z.string().optional(),
+    /** Identifiant de la campagne, le même en FR et en EN (ex. « vaughan-transition-electrique »). */
+    campagne: z.string().regex(/^[a-z0-9-]{3,64}$/),
+    champs: z.array(z.enum(['prenom', 'nom', 'entreprise', 'telephone', 'message'])).default(['prenom', 'nom', 'entreprise']),
+    /** Champs obligatoires en plus du courriel. */
+    obligatoires: z.array(z.enum(['prenom', 'nom', 'entreprise', 'telephone', 'message'])).default([]),
+    bouton: z.string().optional(),
+  }),
   z.object({
     type: z.literal('regional'),
     /** Titre et texte de la variante d'un centre; « {centre} » est remplacé par son nom. */

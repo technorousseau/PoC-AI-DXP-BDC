@@ -34,6 +34,12 @@ modules:
   - type: regional
     titre: Un projet d’électrification? L’équipe de {centre} en parle avec vous.
     texte: Que vous prépariez l’achat d’un premier véhicule électrique ou la rénovation de vos locaux, l’équipe du centre d’affaires de {centre} vous aide à voir clair dans vos options.
+  - type: formulaire
+    titre: Parlons de votre projet d’électrification
+    texte: Laissez-nous vos coordonnées et l’équipe du centre d’affaires de Vaughan communiquera avec vous.
+    campagne: vaughan-transition-electrique
+    champs: [prenom, nom, entreprise, telephone, message]
+    obligatoires: [prenom, nom]
   - type: infolettre
     titre: Restez à l’affût
     texte: Recevez par courriel des conseils d’affaires, des articles et des outils pour faire croître votre entreprise. Vous pouvez retirer votre consentement en tout temps.

@@ -1,0 +1,93 @@
+---
+/**
+ * Assistant du site : bouton flottant qui ouvre un panneau de questions-réponses.
+ * Réponses de Claude tirées du contenu publié (API /api/assistant, ADR 0019).
+ * Accessibilité : bouton avec aria-expanded, panneau non modal (Échap ferme et rend le focus),
+ * étiquette visible, historique annoncé aux lecteurs d'écran (role="log").
+ */
+import type { Langue } from '../i18n/ui';
+interface Props { langue: Langue }
+const { langue } = Astro.props;
+const T = {
+  fr: {
+    ouvrir: 'Une question?', titre: 'Assistant du site', fermer: 'Fermer l\'assistant',
+    accueil: 'Bonjour! Posez votre question sur BDC et ses services. Je réponds à partir du contenu de ce site.',
+    etiquette: 'Votre question', envoyer: 'Envoyer', attente: 'L\'assistant prépare sa réponse…',
+    avis: 'Réponses générées par IA (Claude), à vérifier. N\'inscrivez aucun renseignement personnel.',
+    sources: 'Sources', vous: 'Vous', assistant: 'Assistant', erreur: 'L\'assistant n\'est pas disponible pour le moment. Appelez-nous au 1-888-463-6232.',
+    trop_long: 'Votre question est trop longue (600 caractères au maximum).',
+  },
+  en: {
+    ouvrir: 'Have a question?', titre: 'Site assistant', fermer: 'Close the assistant',
+    accueil: 'Hello! Ask your question about BDC and its services. I answer using the content of this site.',
+    etiquette: 'Your question', envoyer: 'Send', attente: 'The assistant is preparing its answer…',
+    avis: 'AI-generated answers (Claude), please verify. Do not enter any personal information.',
+    sources: 'Sources', vous: 'You', assistant: 'Assistant', erreur: 'The assistant is not available right now. Call us at 1-888-463-6232.',
+    trop_long: 'Your question is too long (600 characters maximum).',
+  },
+}[langue];
+---
+<div class="assistant" data-assistant data-langue={langue} data-textes={JSON.stringify(T)}>
+  <section class="assistant__panneau" id="assistant-panneau" aria-labelledby="assistant-titre" hidden>
+    <header class="assistant__entete">
+      <h2 id="assistant-titre" class="assistant__titre">{T.titre}</h2>
+      <button type="button" class="assistant__fermer" data-fermer aria-label={T.fermer}>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+      </button>
+    </header>
+    <div class="assistant__fil" role="log" aria-live="polite" aria-relevant="additions" data-fil>
+      <p class="assistant__message assistant__message--assistant">{T.accueil}</p>
+    </div>
+    <form class="assistant__formulaire" data-formulaire>
+      <label for="assistant-question" class="assistant__etiquette">{T.etiquette}</label>
+      <div class="assistant__saisie">
+        <textarea id="assistant-question" name="question" rows="2" maxlength="600" required aria-describedby="assistant-avis"></textarea>
+        <button type="submit" class="bouton bouton--primaire assistant__envoyer">{T.envoyer}</button>
+      </div>
+      <p id="assistant-avis" class="assistant__avis">{T.avis}</p>
+    </form>
+  </section>
+  <button type="button" class="assistant__ouvrir" data-ouvrir aria-expanded="false" aria-controls="assistant-panneau">
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22"><path d="M4 5h16v10H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg>
+    <span>{T.ouvrir}</span>
+  </button>
+</div>
+
+<script>
+  import '../scripts/assistant.ts';
+</script>
+
+<style>
+  .assistant { position: fixed; right: var(--esp-4); bottom: var(--esp-4); z-index: 50; display: flex; flex-direction: column; align-items: flex-end; gap: var(--esp-2); font-size: var(--taille-s); }
+  .assistant [hidden] { display: none !important; }
+  .assistant__ouvrir {
+    display: inline-flex; align-items: center; gap: var(--esp-2); min-height: 48px; padding: var(--esp-2) var(--esp-4);
+    border: 2px solid var(--poc-color-bg-fill); border-radius: var(--poc-border-radius-button);
+    background: var(--poc-color-bg-fill); color: var(--poc-color-text-on-bg-fill); font: inherit; font-weight: var(--poc-font-weight-450); cursor: pointer;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.2);
+  }
+  .assistant__ouvrir:hover { background: var(--poc-color-bg-fill-neutral); border-color: var(--poc-color-bg-fill-neutral); }
+  .assistant__ouvrir:focus-visible, .assistant__fermer:focus-visible, .assistant textarea:focus-visible { outline: 3px solid var(--poc-color-border-focus); outline-offset: 2px; }
+  .assistant__panneau {
+    display: flex; flex-direction: column; width: min(24rem, calc(100vw - 2 * var(--esp-4))); max-height: min(36rem, calc(100vh - 7rem));
+    background: var(--poc-color-bg); color: var(--poc-color-text); border: 1px solid var(--poc-color-border-secondary);
+    box-shadow: 0 4px 16px rgb(0 0 0 / 0.2);
+  }
+  .assistant__entete { display: flex; align-items: center; justify-content: space-between; padding: var(--esp-2) var(--esp-2) var(--esp-2) var(--esp-4); background: var(--poc-color-bg-surface-inverse); color: var(--poc-color-text-inverse); }
+  .assistant__titre { margin: 0; font-size: var(--taille-m); color: inherit; }
+  .assistant__fermer { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 0; background: transparent; color: inherit; cursor: pointer; }
+  .assistant__fil { flex: 1; overflow-y: auto; padding: var(--esp-3) var(--esp-4); display: flex; flex-direction: column; gap: var(--esp-3); }
+  .assistant__message { margin: 0; padding: var(--esp-2) var(--esp-3); line-height: 1.45; white-space: pre-line; }
+  .assistant__message--assistant { background: var(--poc-color-bg-subtle); align-self: flex-start; }
+  .assistant__message--vous { background: var(--poc-color-bg-surface-info); border: 1px solid var(--poc-color-border-secondary); align-self: flex-end; }
+  .assistant__message--attente { color: var(--poc-color-text-secondary); background: transparent; }
+  .assistant__sources { margin: var(--esp-2) 0 0; padding: 0; list-style: none; font-size: var(--taille-xs); }
+  .assistant__sources a { color: var(--poc-color-text-link); text-decoration: underline; }
+  .assistant__formulaire { padding: var(--esp-3) var(--esp-4); border-top: 1px solid var(--poc-color-border-secondary); }
+  .assistant__etiquette { display: block; margin-bottom: var(--esp-1); font-weight: var(--poc-font-weight-450); }
+  .assistant__saisie { display: flex; gap: var(--esp-2); align-items: flex-end; }
+  .assistant textarea { flex: 1; min-height: 44px; padding: var(--esp-2); font: inherit; color: inherit; border: 1px solid var(--poc-color-input-border); resize: vertical; }
+  .assistant__envoyer { min-height: 44px; }
+  .assistant__avis { margin: var(--esp-2) 0 0; font-size: var(--taille-xs); color: var(--poc-color-text-secondary); }
+  @media print { .assistant { display: none; } }
+</style>

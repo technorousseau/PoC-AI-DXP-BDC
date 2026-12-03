@@ -235,3 +235,5 @@ function demarrer(racine: HTMLElement) {
     try { await chargerCompte(); await rafraichir(); } catch (e) { erreur((e as { code?: string }).code); }
   })();
 }
+
+export {};

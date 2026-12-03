@@ -3,13 +3,24 @@
  * - chaque page a sa langue, un titre, une description et la balise noindex;
  * - chaque page FR/EN pointe vers une version dans l'autre langue qui existe (langues officielles);
  * - GTM est présent avec le mode de consentement « denied » par défaut, avant le chargeur;
- * - aucun texte de remplissage (lorem ipsum, TODO, XXX) n'est publié.
+ * - aucun texte de remplissage (lorem ipsum, TODO, XXX) n'est publié;
+ * - normes de contenu BDC.ca (docs/normes-contenu.md) : images avec alt, titres sans saut de
+ *   niveau, pas de <b>, ponctuation FR/EN. D'autres écarts sont signalés comme avertissements.
  */
 import { readFile, access } from 'node:fs/promises';
 import { join } from 'node:path';
 import { listerPages } from './pages.mjs';
 
 const erreurs = [];
+const avertissements = [];
+const MOIS_JOURS_EN = /\b(january|february|march|april|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/;
+const NOMBRES_EN_LETTRES = { fr: /\b(deux|trois|quatre|cinq|six|sept|huit|neuf|dix|douze|quinze|vingt|cent|mille)\s+\p{L}{3,}/iu, en: /\b(two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|hundred|thousand)\s+\p{L}{3,}/iu };
+
+/** Texte visible du contenu principal (sans scripts, styles ni balises). */
+function texteVisible(html) {
+  const main = html.match(/<main[\s\S]*<\/main>/)?.[0] ?? '';
+  return main.replace(/<(script|style|noscript)[\s\S]*?<\/\1>/g, ' ').replace(/<\/?(a|span|strong|sup|em|abbr)\b[^>]*>/g, '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#xA0;/g, '\u00A0');
+}
 const pages = (await listerPages()).filter((p) => p !== '/' && !p.endsWith('.html'));
 
 for (const page of pages) {
@@ -24,11 +35,33 @@ for (const page of pages) {
   if (iConsent < 0 || iGtm < 0 || iConsent > iGtm) err('GTM ou consentement par défaut absent ou mal ordonné');
   if (!html.includes('GTM-NJNQQWKJ')) err('conteneur GTM-NJNQQWKJ absent');
   if (/lorem ipsum|\bTODO\b|\bXXX\b/i.test(html)) err('texte de remplissage publié');
+  // Normes de contenu BDC.ca
+  const langue = html.match(/<html lang="(fr|en)/)?.[1];
+  const avert = (m) => avertissements.push(`${page} : ${m}`);
+  for (const img of html.match(/<img\b[^>]*>/g) ?? []) if (!/\balt="/.test(img)) err(`image sans texte alternatif (${img.slice(0, 60)}…)`);
+  if (/<b>|<b\s/.test(html)) err('balise <b> : utiliser <strong>');
+  const niveaux = [...(html.match(/<main[\s\S]*<\/main>/)?.[0] ?? '').matchAll(/<h([1-6])\b/g)].map((m) => Number(m[1]));
+  niveaux.forEach((n, i) => { if (i && n > niveaux[i - 1] + 1) err(`saut de niveau de titre (h${niveaux[i - 1]} puis h${n})`); });
+  const texte = texteVisible(html);
+  if (langue === 'fr' && /\S[ \u00A0\u202F]+[:;!?»]|«[ \u00A0\u202F]/.test(texte)) err('espace avant la ponctuation ou dans les guillemets (norme FR)');
+  if (langue === 'en' && /\d[ \u00A0]+%/.test(texte)) err('espace avant % (norme EN : 100%)');
+  if (langue === 'en' && MOIS_JOURS_EN.test(texte)) avert('mois ou jour sans majuscule (norme EN)');
+  if (NOMBRES_EN_LETTRES[langue]?.test(texte)) avert('nombre écrit en lettres : l’écrire en chiffres (ex. 10 entreprises)');
+  for (const m of texte.matchAll(/(?<![\d-])(\(?\d{3}\)?[ .]\d{3}[ .-]\d{4}|1[ .]\d{3}[ .]\d{3}[ .-]\d{4})(?!\d)/g)) avert(`numéro de téléphone « ${m[1]} » : format attendu 1-888-463-6232`);
+  for (const m of (html.match(/<main[\s\S]*<\/main>/)?.[0] ?? '').matchAll(/<h[12][^>]*>([\s\S]*?)<\/h[12]>/g)) {
+    const t = m[1].replace(/<[^>]+>/g, '').trim();
+    if (t.includes(':')) avert(`titre avec deux-points (à éviter) : « ${t} »`);
+    const mots = t.split(/\s+/).slice(1).filter((w) => w.length > 3);
+    if (langue === 'en' && mots.length >= 3 && mots.filter((w) => /^\p{Lu}\p{Ll}/u.test(w)).length / mots.length > 0.6) avert(`titre en « Title Case » (norme : majuscule au premier mot seulement) : « ${t} »`);
+  }
+  if (/<(em|i)>/.test(html.match(/<main[\s\S]*<\/main>/)?.[0] ?? '')) avert('italique dans le contenu (à éviter)');
+
   const alt = html.match(/<link rel="alternate" hreflang="[^"]+" href="https?:\/\/[^/]+(\/[^"]*)"/);
   if (!alt) err('lien vers l’autre langue manquant');
   else await access(join('dist', alt[1], 'index.html')).catch(() => err(`version dans l'autre langue introuvable (${alt[1]})`));
 }
 
+if (avertissements.length) console.warn(`⚠ ${avertissements.length} avertissement(s) de normes de contenu :\n- ` + avertissements.join('\n- '));
 if (erreurs.length) {
   console.error(`✗ ${erreurs.length} problème(s) de contenu :\n- ` + erreurs.join('\n- '));
   process.exit(1);

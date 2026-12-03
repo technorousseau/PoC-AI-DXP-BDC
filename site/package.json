@@ -9,7 +9,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "test:a11y": "node tests/a11y.mjs",
-    "test:content": "node tests/content.mjs"
+    "test:content": "node tests/content.mjs && node --test tests/typographie.test.mjs"
   },
   "dependencies": {
     "astro": "^7.4.14",
@@ -20,6 +20,8 @@
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
     "playwright": "^1.65.2",
-    "typescript": "^6.0.3"
+    "rehype": "^13.0.2",
+    "typescript": "^6.0.3",
+    "unist-util-visit-parents": "^6.1.0"
   }
 }

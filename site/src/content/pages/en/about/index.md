@@ -60,7 +60,7 @@ modules:
     titreNational: A challenge or an opportunity? Let’s talk, close to you.
     texteNational: Choose your business centre to meet the team that can support you.
   - type: certification
-    titre: BDC Achieves PAIR Phase 1 Certification from CCIB
+    titre: BDC achieves PAIR Phase 1 certification from CCIB
     texte: BDC has earned Partnership Accreditation in Indigenous Relations (PAIR), Phase 1, from the Canadian Council for Indigenous Business.
     liens:
       - { libelle: Learn more about PAIR, url: https://www.ccib.ca/pair/ }

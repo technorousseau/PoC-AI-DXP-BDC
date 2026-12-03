@@ -27,6 +27,9 @@ description: Créer ou mettre à jour une page du site en français et en anglai
 4. **Rédiger les deux langues.** Ton BDC : direct, concret, centré sur l'entrepreneur.
    Écriture inclusive en français comme sur bdc.ca (« entrepreneur.es »). Description
    ≤ 160 caractères. Chaque statistique a `source` et `date`.
+   Applique les [normes de contenu](../../../docs/normes-contenu.md) : titres en minuscules
+   sauf le premier mot (même en anglais) et sans deux-points, nombres en chiffres, montants
+   « 100 000,99 $ » / « $100,000.99 », pas d'italique, `alt` sur les images.
 5. **Vérifier.** `cd site && npx astro check && npm run build && npm run test:content`.
 6. **Ouvrir la PR** sur une branche `ti-joe/<cle>-<date>` avec : résumé, liens d'aperçu
    FR/EN, points à faire valider (traduction, chiffres), et « Compétence : publier-page ».

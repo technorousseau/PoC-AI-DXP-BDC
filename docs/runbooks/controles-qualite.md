@@ -12,6 +12,7 @@ Workflow `.github/workflows/qualite.yml`, sur chaque PR et chaque fusion dans `m
 | Liens internes | lychee (hors ligne, sauf `/api/` servi par la Lambda) | aucun lien brisé |
 | Liens externes | lychee | informatif seulement |
 | Infrastructure | `terraform fmt` + `validate` | réussi |
+| API de l'Espace Ti-Joe | `node --test infra/lambda/espace-ti-joe/test.mjs` (jeton Cognito, suivi de Ti-Joe, contrôles) | réussi |
 | Fonction CloudFront | pas de `await` dans les arguments d'un appel (refusé par le moteur cloudfront-js-2.0, erreur 503) | réussi |
 
 Mesure du 2 décembre 2026 sur `/fr/a-propos/` : performance 100, accessibilité 100,

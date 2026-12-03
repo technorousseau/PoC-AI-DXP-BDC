@@ -28,6 +28,7 @@ export const ui = {
       mentions: 'Prototype interne non officiel. Contenu reproduit de bdc.ca à des fins de démonstration seulement.',
       temoins: 'Paramètres des témoins',
       propulse: 'Site géré par Ti-Joe Connaissant, propulsé par Claude',
+      espace: 'Espace Ti-Joe',
     },
     infolettre: { courriel: 'Adresse courriel', bouton: "S'inscrire" },
     regional: {
@@ -67,6 +68,7 @@ export const ui = {
       mentions: 'Unofficial internal prototype. Content reproduced from bdc.ca for demonstration purposes only.',
       temoins: 'Cookie settings',
       propulse: 'Site managed by Ti-Joe Connaissant, powered by Claude',
+      espace: 'Ti-Joe space',
     },
     infolettre: { courriel: 'Email address', bouton: 'Subscribe' },
     regional: {

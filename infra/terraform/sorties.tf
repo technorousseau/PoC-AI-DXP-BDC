@@ -13,6 +13,8 @@ output "variables_github" {
     AWS_ROLE_ARN               = aws_iam_role.publication.arn
     SITE_BUCKET                = aws_s3_bucket.site.bucket
     CLOUDFRONT_DISTRIBUTION_ID = aws_cloudfront_distribution.site.id
+    APERCU_ROLE_ARN            = aws_iam_role.apercu.arn
+    APERCU_BUCKET              = aws_s3_bucket.apercus.bucket
   }
 }
 
@@ -20,5 +22,6 @@ output "cognito_espace_ti_joe" {
   value = {
     user_pool_id = aws_cognito_user_pool.espace_ti_joe.id
     client_id    = aws_cognito_user_pool_client.espace_ti_joe.id
+    domaine      = "${aws_cognito_user_pool_domain.espace_ti_joe.domain}.auth.${var.region}.amazoncognito.com"
   }
 }

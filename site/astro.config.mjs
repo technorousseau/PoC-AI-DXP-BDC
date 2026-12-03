@@ -9,4 +9,6 @@ export default defineConfig({
   image: { responsiveStyles: true },
   // Pas de prefetch ni de JavaScript client par défaut : meilleur INP/LCP.
   prefetch: false,
+  // Adresse courte à partager : /ti-joe/ mène à l'Espace Ti-Joe en français.
+  redirects: { '/ti-joe': '/fr/ti-joe/' },
 });

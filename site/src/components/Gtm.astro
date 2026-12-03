@@ -7,8 +7,10 @@
 interface Props { position: 'head' | 'body' }
 const { position } = Astro.props;
 const GTM_ID = 'GTM-NJNQQWKJ';
+// Aperçus des PR (workflow Aperçu) : aucune balise, pour ne pas fausser GA4 et Clarity.
+const apercu = import.meta.env.PUBLIC_APERCU === '1';
 ---
-{position === 'head' ? (
+{apercu ? null : position === 'head' ? (
   <>
     <script is:inline>
       window.dataLayer = window.dataLayer || [];

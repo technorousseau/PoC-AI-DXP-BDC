@@ -81,3 +81,14 @@ jobs:
             echo "::error::« await » dans des arguments : assigner d'abord à une variable."
             exit 1
           fi
+
+  api:
+    name: API (tests des Lambda)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Espace Ti-Joe (jeton Cognito, suivi de Ti-Joe, contrôles)
+        run: node --test infra/lambda/espace-ti-joe/test.mjs

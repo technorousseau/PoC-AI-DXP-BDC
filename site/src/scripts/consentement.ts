@@ -5,6 +5,7 @@
  */
 import 'vanilla-cookieconsent/dist/cookieconsent.css';
 import * as CookieConsent from 'vanilla-cookieconsent';
+import { activerSondages } from './sondages';
 
 declare global {
   interface Window { dataLayer: unknown[]; gtag: (...args: unknown[]) => void }
@@ -21,6 +22,7 @@ function majConsentement() {
     ad_personalization: 'denied',
   });
   window.dataLayer.push({ event: 'consentement_maj', consent_analytique: analytique, consent_interets: interets });
+  if (analytique) activerSondages(langue);
   if (!interets) {
     // Retire le témoin d'intérêts si le consentement est retiré.
     document.cookie = 'bdc_interets=; Max-Age=0; Path=/; Secure; SameSite=Lax';
@@ -63,7 +65,7 @@ CookieConsent.run({
           closeIconLabel: 'Fermer',
           sections: [
             { title: 'Témoins nécessaires', description: 'Indispensables au fonctionnement du site (langue, centre choisi, vos choix de consentement).', linkedCategory: 'necessaire' },
-            { title: 'Mesure d’audience', description: 'Google Analytics 4 et Microsoft Clarity, pour comprendre comment le site est utilisé et l’améliorer.', linkedCategory: 'analytique' },
+            { title: 'Mesure d’audience', description: 'Google Analytics 4, Microsoft Clarity et de courts sondages Formbricks, pour comprendre comment le site est utilisé et l’améliorer.', linkedCategory: 'analytique' },
             { title: 'Intérêts', description: 'Retient les sujets que vous consultez pour vous proposer du contenu pertinent (témoin bdc_interets).', linkedCategory: 'interets' },
           ],
         },
@@ -85,7 +87,7 @@ CookieConsent.run({
           closeIconLabel: 'Close',
           sections: [
             { title: 'Necessary cookies', description: 'Required for the site to work (language, chosen centre, your consent choices).', linkedCategory: 'necessaire' },
-            { title: 'Audience measurement', description: 'Google Analytics 4 and Microsoft Clarity, to understand how the site is used and improve it.', linkedCategory: 'analytique' },
+            { title: 'Audience measurement', description: 'Google Analytics 4, Microsoft Clarity and short Formbricks surveys, to understand how the site is used and improve it.', linkedCategory: 'analytique' },
             { title: 'Interests', description: 'Remembers the topics you view to suggest relevant content (bdc_interets cookie).', linkedCategory: 'interets' },
           ],
         },

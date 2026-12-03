@@ -12,6 +12,7 @@
     "test:content": "node tests/content.mjs"
   },
   "dependencies": {
+    "@formbricks/js": "^5.3.0",
     "astro": "^7.4.14",
     "pagefind": "^1.6.0",
     "vanilla-cookieconsent": "^3.3.0"

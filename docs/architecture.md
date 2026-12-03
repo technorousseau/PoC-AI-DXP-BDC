@@ -134,7 +134,7 @@ avec la police du système.
 | Cartes de chaleur | Microsoft Clarity (via GTM, après consentement) | [0006](adr/0006-mesure-ga4-gtm-clarity.md) |
 | CRM et automatisation (Salesforce, Eloqua) | HubSpot gratuit | [0007](adr/0007-crm-hubspot.md) |
 | Courriel de remerciement | Amazon SES | [0008](adr/0008-courriel-ses-sondages-formbricks.md) |
-| Sondages (Qualtrics) | Formbricks (gratuit) | [0008](adr/0008-courriel-ses-sondages-formbricks.md) |
+| Sondages (Qualtrics) | Formbricks (gratuit, après consentement) | [0008](adr/0008-courriel-ses-sondages-formbricks.md) |
 | DAM (Digizuite) | Dossier Git + métadonnées YAML | [0009](adr/0009-recherche-et-medias.md) |
 | Recherche | Pagefind (index statique) | [0009](adr/0009-recherche-et-medias.md) |
 | Suivi des appels | Événements GA4 sur clic-pour-appeler | [0010](adr/0010-suivi-appels-ga4.md) |

@@ -52,7 +52,7 @@
   --poc-color-text-link-hover: #18303f;
   --poc-color-text-on-bg-fill: #ffffff;
   --poc-color-text-on-bg-fill-hover: #18303f;
-  --poc-color-text-secondary: #697983;
+  --poc-color-text-secondary: #5f6f79; /* assombri : contraste ≥ 4,5:1 sur fond blanc et gris pâle (WCAG 1.4.3) */
   --poc-color-text-secondary-on-bg-fill: #18303f;
   --poc-color-text-secondary-on-bg-fill-hover: #ffffff;
   --poc-font-family-circular: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;

@@ -4,6 +4,7 @@ Tenue à jour par Ti-Joe Connaissant (Claude) dans la même PR que chaque change
 
 - [Architecture](architecture.md) : vue d'ensemble, substituts aux outils DXP, hébergement, plan
 - [Décisions (ADR)](adr/README.md) : une décision par fichier
+- [Accessibilité](accessibilite.md) : niveau visé, contrôles automatiques, audit manuel
 - [Accès et informations en attente](acces-en-attente.md)
 - Guides pratiques :
   - [Démarrer en local](runbooks/demarrer-en-local.md)

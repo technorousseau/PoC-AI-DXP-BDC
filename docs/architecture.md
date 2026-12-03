@@ -135,6 +135,7 @@ avec la police du système.
 | CRM et automatisation (Salesforce, Eloqua) | HubSpot gratuit | [0007](adr/0007-crm-hubspot.md) |
 | Courriel de remerciement | Amazon SES | [0008](adr/0008-courriel-ses-sondages-formbricks.md) |
 | Sondages (Qualtrics) | Formbricks (gratuit, après consentement) | [0008](adr/0008-courriel-ses-sondages-formbricks.md) |
+| Autodiagnostics (Alchemer) | À choisir : Formbricks (logique, variables) ou module natif relié à HubSpot | à venir ([en attente](acces-en-attente.md)) |
 | DAM (Digizuite) | Dossier Git + métadonnées YAML | [0009](adr/0009-recherche-et-medias.md) |
 | Recherche | Pagefind (index statique) | [0009](adr/0009-recherche-et-medias.md) |
 | Suivi des appels | Événements GA4 sur clic-pour-appeler | [0010](adr/0010-suivi-appels-ga4.md) |

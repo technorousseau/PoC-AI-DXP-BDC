@@ -1,5 +1,6 @@
 /**
- * Accessibilité (WCAG 2.1 AA) avec axe-core sur toutes les pages générées.
+ * Accessibilité (cible WCAG 2.1 AA, règles 2.2 AA en plus) avec axe-core sur toutes les pages générées.
+ * Le bandeau des témoins est affiché pendant le test (il fait partie de ce que voit chaque visiteur).
  * Bloquant en CI : toute violation « serious » ou « critical » fait échouer la PR.
  */
 import { chromium } from 'playwright';
@@ -16,9 +17,17 @@ for (const chemin of pages) {
   const contexte = await navigateur.newContext();
   const page = await contexte.newPage();
   // Bloque GTM pendant les tests : on teste notre code, pas celui de Google.
-  await page.route(/googletagmanager\.com/, (r) => r.abort());
+  await page.route(/googletagmanager\.com|formbricks\.com/, (r) => r.abort());
+  // CookieConsent masque son bandeau aux robots : on le force pour l'auditer aussi.
+  await page.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false }));
   await page.goto(serveur.url + chemin);
-  const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  // Attend la fin de l'apparition en fondu du bandeau, sinon axe mesure des couleurs à demi transparentes.
+  await page.waitForFunction(() => {
+    const b = document.querySelector('#cc-main .cm');
+    return b && getComputedStyle(b).opacity === '1' && getComputedStyle(b.querySelector('#cm__title') ?? b).opacity === '1';
+  }, null, { timeout: 3000 }).catch(() => {});
+  await page.waitForTimeout(400);
+  const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
   const graves = r.violations.filter((v) => ['serious', 'critical'].includes(v.impact ?? ''));
   for (const v of graves) {
     total++;

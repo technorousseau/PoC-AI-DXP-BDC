@@ -7,7 +7,7 @@ Workflow `.github/workflows/qualite.yml`, sur chaque PR et chaque fusion dans `m
 | Types et schéma du contenu | `astro check` + schéma Zod | aucune erreur |
 | Build | Astro + Pagefind | réussi |
 | Langues officielles, noindex, GTM, consentement, texte de remplissage | `tests/content.mjs` | aucun problème |
-| Accessibilité WCAG 2.1 AA | axe-core (`tests/a11y.mjs`) | aucune violation grave ou critique |
+| Accessibilité WCAG 2.1 AA (+ règles 2.2 AA), bandeau des témoins compris | axe-core (`tests/a11y.mjs`) | aucune violation grave ou critique ([détail](../accessibilite.md)) |
 | Core Web Vitals (laboratoire) | Lighthouse CI (`lighthouserc.json`) | perf ≥ 90, a11y ≥ 95, LCP ≤ 2,5 s, CLS ≤ 0,1, TBT ≤ 200 ms |
 | Liens internes | lychee (hors ligne, sauf `/api/` servi par la Lambda) | aucun lien brisé |
 | Liens externes | lychee | informatif seulement |

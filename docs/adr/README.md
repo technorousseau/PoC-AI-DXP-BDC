@@ -23,3 +23,4 @@ remplace et on met le statut de l'ancien à « Remplacé par NNNN ».
 | [0015](0015-centres-pilotes-geolocalisation-ville.md) | Centres pilotes et géolocalisation par ville | Accepté |
 | [0016](0016-jetons-de-design.md) | Jetons de design du PoC | Accepté |
 | [0017](0017-normes-contenu.md) | Normes de contenu BDC.ca appliquées au build | Accepté |
+| [0018](0018-niveau-accessibilite.md) | Niveau d'accessibilité visé : WCAG 2.1 AA | Accepté |

@@ -4,9 +4,11 @@ L'assistant (bouton « Une question? ») répond aux visiteurs avec le contenu d
 Décision : [ADR 0019](../adr/0019-assistant-du-site.md).
 
 ## Activation (une seule fois, Martin)
-1. **Clé API** : dans la console Claude (platform.claude.com), créer une clé nommée
-   « pocbdc-assistant » et fixer une limite de dépense mensuelle pour l'espace de travail
-   (ex. 20 $ US). Ne jamais la coller dans le clavardage, GitHub ou un fichier.
+1. **Clé API** : dans la console Claude (platform.claude.com), créer un espace de travail
+   distinct « pocbdc-assistant » (Settings > Workspaces), puis une clé dans cet espace, et fixer
+   la limite de dépense mensuelle de l'espace (ex. 20 $ US). Les coûts du chatbot restent ainsi
+   séparés de ceux de Ti-Joe, et un abus ne touche pas son budget. Ne jamais coller la clé dans
+   le clavardage, GitHub ou un fichier.
 2. **Infrastructure** : après la fusion de la PR, lancer le workflow Infrastructure avec
    « plan », vérifier les ajouts (fonction `pocbdc-assistant`, table `pocbdc-quotas-assistant`,
    paramètre `/pocbdc/assistant/cle-anthropic`, route `POST /api/assistant`), puis « appliquer ».
@@ -15,6 +17,12 @@ Décision : [ADR 0019](../adr/0019-assistant-du-site.md).
    La fonction la lit au démarrage (quelques minutes au plus).
 4. **Tester** : ouvrir www.pocbdc.info, cliquer « Une question? » et demander par exemple
    « Que change la fusion BDC-EDC pour moi? ».
+
+## Mise en service
+
+Activé le 3 décembre 2026. Premiers essais : réponse sourcée sur la fusion BDC-EDC
+(4,7 s au démarrage, environ 2 s ensuite), refus d'estimer un taux, réponse en anglais sur le
+centre de Vaughan, refus d'une consigne « ignore tes règles ».
 
 ## Réglages
 | Réglage | Où | Valeur |

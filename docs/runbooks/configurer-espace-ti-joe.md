@@ -61,6 +61,15 @@ sequenceDiagram
    Utilisateurs > Créer un utilisateur (adresse courriel, invitation par courriel, mot de
    passe temporaire). Puis Groupes > `publieurs` ou `approbateurs` > Ajouter l'utilisateur.
    La personne choisit son mot de passe à sa première connexion.
+   **Sans groupe, le compte ne peut rien demander** : la page affiche « Votre compte ne
+   permet pas encore de faire des demandes ». Après un ajout à un groupe, la personne doit
+   se déconnecter puis se reconnecter (le groupe est lu dans le jeton de connexion).
+
+## Dépannage
+
+- **« Une erreur est survenue. (HTTP 404) » à l'envoi** : CloudFront transforme tout refus
+  403 en page 404 (réglage du site statique). Côté API, un 403 veut dire « compte sans
+  groupe » : vérifier le groupe Cognito, puis se déconnecter et se reconnecter.
 
 ## Au quotidien
 

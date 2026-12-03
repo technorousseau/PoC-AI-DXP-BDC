@@ -18,7 +18,7 @@ Aucune clé secrète : l'API de soumission de HubSpot n'utilise que des identifi
 | Variable Terraform | Valeur | Où la trouver |
 |---|---|---|
 | `hubspot_portail` | Hub ID (`343968409`) | HubSpot > menu du profil, en haut à droite |
-| `hubspot_formulaires` | `{ infolettre = "ffa85ad8-…" }` (« Infolettre PoC »), plus `campagne` quand le formulaire « Campagne PoC » existe | code d'intégration (`formId`) ou lien de partage |
+| `hubspot_formulaires` | `{ infolettre = "ffa85ad8-…", campagne = "514b9b73-…" }` (« Infolettre PoC », « Campagne PoC », créé le 3 décembre 2026) | code d'intégration (`formId`) ou lien de partage |
 | `hubspot_api_hote` | `api.hsforms.com` | à changer seulement si les journaux montrent des refus (compte hébergé en `na3`) |
 
 Un type sans GUID n'est pas relayé (il reste dans DynamoDB).

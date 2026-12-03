@@ -64,7 +64,7 @@ variable "hubspot_formulaires" {
   type        = map(string)
   default = {
     infolettre = "ffa85ad8-d36b-4789-ba9a-2f8d213ce98d" # « Infolettre PoC »
-    # campagne = "<GUID>" # « Campagne PoC » : à ajouter quand le formulaire HubSpot existe (docs/runbooks/configurer-hubspot.md)
+    campagne   = "514b9b73-5c26-43d5-a9b8-703b37caa610" # « Campagne PoC » (docs/runbooks/configurer-hubspot.md)
   }
 }
 

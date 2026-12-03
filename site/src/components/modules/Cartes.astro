@@ -1,14 +1,17 @@
 ---
-interface Carte { titre: string; texte?: string; lien?: { libelle: string; url: string } }
-interface Props { titre: string; colonnes?: number; cartes: Carte[]; variante?: 'cartes' | 'tuiles' }
-const { titre, colonnes = 3, cartes, variante = 'cartes' } = Astro.props;
+import Media from '../Media.astro';
+import type { Langue } from '../../i18n/ui';
+interface Carte { titre: string; texte?: string; lien?: { libelle: string; url: string }; image?: string }
+interface Props { titre: string; colonnes?: number; cartes: Carte[]; variante?: 'cartes' | 'tuiles'; langue: Langue }
+const { titre, colonnes = 3, cartes, variante = 'cartes', langue } = Astro.props;
 ---
 <section class:list={['section', { 'section--alt': variante === 'cartes' }]}>
   <div class="conteneur">
     <h2>{titre}</h2>
     <ul class:list={['grille', variante]} style={`--colonnes:${colonnes}`}>
       {cartes.map((c) => (
-        <li class="carte">
+        <li class:list={['carte', { 'carte--image': c.image }]}>
+          {c.image && <Media id={c.image} langue={langue} ratio="16/9" sizes="(min-width: 60rem) 33vw, 100vw" class="carte__image" />}
           <h3>{c.lien && variante === 'tuiles' ? <a href={c.lien.url}>{c.titre}</a> : c.titre}</h3>
           {c.texte && <p>{c.texte}</p>}
           {c.lien && variante === 'cartes' && <a href={c.lien.url}>{c.lien.libelle}<span class="visuellement-cache"> : {c.titre}</span></a>}
@@ -22,6 +25,8 @@ const { titre, colonnes = 3, cartes, variante = 'cartes' } = Astro.props;
   @media (min-width: 60rem) { .grille.cartes { grid-template-columns: repeat(var(--colonnes), 1fr); } }
   .carte { background: var(--couleur-fond); border: 1px solid var(--couleur-bordure); border-radius: var(--poc-border-radius-card); padding: var(--esp-6); box-shadow: var(--ombre); }
   .carte h3 { font-size: var(--taille-m); }
+  .carte--image { padding-top: 0; overflow: hidden; }
+  .carte--image :global(.carte__image) { margin: 0 calc(-1 * var(--esp-6)) var(--esp-4); width: calc(100% + 2 * var(--esp-6)); max-width: none; }
   .tuiles .carte { border-top: 4px solid var(--couleur-accent); }
   .tuiles .carte a { text-decoration: none; }
   .tuiles .carte a::after { content: ' →'; }

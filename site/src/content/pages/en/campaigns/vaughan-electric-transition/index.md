@@ -40,6 +40,10 @@ modules:
       - titre: Upgrade equipment and buildings
         texte: "More efficient equipment, energy-efficient retrofits: plan investments that pay off."
         lien: { libelle: Learn more, url: https://www.bdc.ca/en/consulting }
+  - type: image
+    image: usine-fabrication
+    legende: "More efficient equipment, retrofitted buildings: every step of your transition can be financed."
+    format: 21/9
   - type: regional
     titre: An electrification project? Talk it through with the {centre} team.
     texte: Whether you’re planning your first electric vehicle or a retrofit of your premises, the {centre} business centre team helps you see your options clearly.

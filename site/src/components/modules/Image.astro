@@ -1,0 +1,17 @@
+---
+/** Module image : une image de la Médiathèque, recadrée selon son point focal, avec légende facultative. */
+import Media from '../Media.astro';
+import type { Langue } from '../../i18n/ui';
+interface Props { image: string; legende?: string; format: '16/9' | '21/9' | '4/3' | '1/1'; langue: Langue }
+const { image, legende, format, langue } = Astro.props;
+---
+<section class="section">
+  <figure class="conteneur module-image">
+    <Media id={image} langue={langue} ratio={format} sizes="(min-width: 75rem) 72rem, 100vw" />
+    {legende && <figcaption>{legende}</figcaption>}
+  </figure>
+</section>
+<style>
+  .module-image { margin-block: 0; }
+  .module-image figcaption { margin-top: var(--esp-2); font-size: var(--taille-s); color: var(--poc-color-text-secondary); max-width: 70ch; }
+</style>

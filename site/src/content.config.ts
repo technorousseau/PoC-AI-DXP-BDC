@@ -14,8 +14,9 @@ const carte = z.object({
   titre: z.string(),
   texte: z.string().optional(),
   lien: lien.optional(),
+  /** Identifiant d'une image de la Médiathèque (src/assets/medias/<id>.yml), ex. « usine-fabrication ». */
   image: z.string().optional(),
-  alt: z.string().optional(),
+  alt: z.string().optional(), // ignoré : le texte alternatif vient de la fiche de la Médiathèque
 });
 
 /** Un chiffre d'impact doit toujours citer sa source et sa date (aucun chiffre inventé). */
@@ -63,6 +64,13 @@ const module = z.discriminatedUnion('type', [
   }),
   /** Bandeau d'alerte (ex. annonce gouvernementale) : une phrase et un lien vers la page détaillée. */
   z.object({ type: z.literal('alerte'), texte: z.string(), lien: lien }),
+  /** Image de la Médiathèque avec légende facultative (le texte alternatif vient de sa fiche). */
+  z.object({
+    type: z.literal('image'),
+    image: z.string(),
+    legende: z.string().optional(),
+    format: z.enum(['16/9', '21/9', '4/3', '1/1']).default('16/9'),
+  }),
   z.object({ type: z.literal('contenu') }), // insère le corps Markdown de la page
 ]);
 

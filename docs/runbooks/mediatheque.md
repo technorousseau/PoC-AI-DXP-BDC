@@ -21,4 +21,20 @@ Décision : [ADR 0020](../adr/0020-mediatheque.md). Page : www.pocbdc.info/fr/me
 3. Le build vérifie la fiche, convertit l'image en AVIF et WebP et l'ajoute à la Médiathèque.
 
 ## Utiliser une image dans une page
-Dans l'en-tête de la page, module `heros` : `image: identifiant-de-l-image`.
+
+L'identifiant d'une image est affiché sous son titre dans la page Médiathèque
+(ex. `usine-fabrication`). Trois façons de l'utiliser :
+
+| Où | Dans l'en-tête de la page | Dans Notion (modèle « Nouvelle campagne ») |
+|---|---|---|
+| Image du héros | module `heros` : `image: usine-fabrication` | Héros > Image |
+| Image d'une carte | dans `cartes` : `image: usine-fabrication` sur la carte | Cartes > « image : » sur la ligne |
+| Image avec légende, n'importe où | `{ type: image, image: usine-fabrication, legende: "…", format: 21/9 }` (16/9, 21/9, 4/3 ou 1/1) | Section « Image avec légende » |
+
+Le plus simple : bouton **Utiliser cette image** dans la Médiathèque. Il ouvre l'Espace
+Ti-Joe avec une demande déjà remplie; il suffit d'indiquer la page et l'endroit. Ti-Joe
+ajoute l'image en français et en anglais dans une PR.
+
+Le texte alternatif vient toujours de la fiche (FR ou EN selon la page), jamais de la page.
+Un identifiant inconnu fait échouer le build (rien n'est publié); une image expirée est
+masquée et signalée.

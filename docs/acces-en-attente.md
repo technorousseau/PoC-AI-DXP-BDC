@@ -12,7 +12,7 @@ Mis à jour le 3 décembre 2026.
 | Espace Notion + connecteur Notion dans Claude | Rédaction dans le wiki | Martin | fait (2026-12-02) |
 | Clé API Anthropic (crédits prépayés) dans le secret `ANTHROPIC_API_KEY` | Déclencheur `@ti-joe` | Martin | reçu (2 décembre 2026) |
 | Choix des 3 à 5 centres pilotes et de leurs BCM | Étape 3 | Réseau des centres | reçu (Martin, 2 décembre 2026) : Burnaby, Kitchener-Waterloo, Mississauga, Vaughan |
-| Validation des villes associées à chaque centre et accord des BCM (nom affiché, photo) | Géolocalisation, bloc régional | BCM des centres pilotes | à valider |
+| Validation des villes associées à chaque centre et accord des BCM (nom affiché, photo) | Géolocalisation, bloc régional | BCM des centres pilotes | accepté pour le PoC par Martin le 3 décembre 2026 (données recopiées de bdc.ca le 2 décembre, avatars dessinés, aucune photo) |
 | Valeur moyenne d'une demande et taux de transformation | Rapport en dollars (étape 4) | Ventes et Finance | en attente |
 | Adresse courriel des alertes (budget, erreurs) | Terraform `courriel_alertes` | Martin | reçu (secret `COURRIEL_ALERTES`) |
 | Sortie du bac à sable SES | Courriels de remerciement à tous les visiteurs | Martin (console AWS) | accordée le 2 décembre 2026 ([procédure](runbooks/configurer-ses.md)) |

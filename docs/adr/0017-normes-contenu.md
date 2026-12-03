@@ -21,6 +21,9 @@ par page.
   titre, `<b>`, ponctuation) et signale les autres en avertissement (titres en « Title Case »
   ou avec deux-points, nombres en lettres, téléphones mal formatés, italique).
 
+Martin a confirmé le 3 décembre 2026 que la règle française sans espace avant `: ; ! ?` ni
+dans les guillemets est voulue (norme BDC.ca).
+
 ## Conséquences
 - Les personnes qui rédigent (Notion, Espace Ti-Joe) n'ont pas à saisir d'insécables :
   le site est conforme même si la source ne l'est pas.

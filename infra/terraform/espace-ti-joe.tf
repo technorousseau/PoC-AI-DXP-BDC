@@ -195,6 +195,7 @@ resource "aws_apigatewayv2_route" "espace_ti_joe" {
     "GET /api/ti-joe/moi",
     "GET /api/ti-joe/demandes",
     "POST /api/ti-joe/demandes",
+    "POST /api/ti-joe/demandes/{numero}/repondre",
     "POST /api/ti-joe/demandes/{numero}/approuver",
   ])
   api_id    = aws_apigatewayv2_api.formulaires.id

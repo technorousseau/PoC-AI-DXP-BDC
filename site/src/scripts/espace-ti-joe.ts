@@ -12,6 +12,7 @@ interface Demande {
 interface Textes {
   connecte: string; restantes: string; aucune: string; chargement: string; approuver: string; confirmer: string;
   apercu: string; pr: string; par: string; vous: string; envoi: string; envoyee: string; publiee: string;
+  repondre: string; etiquetteReponse: string; envoyerReponse: string; reponseEnvoyee: string;
   etats: Record<Etat, string>; controles: Record<'ok' | 'en_cours' | 'echec', string>; erreurs: Record<string, string>;
 }
 
@@ -139,7 +140,36 @@ function demarrer(racine: HTMLElement) {
       actions.append(b);
     }
     if (actions.childElementCount) li.append(actions);
+    // Ti-Joe a posé une question (ou a échoué) : la personne répond dans la même conversation.
+    if (['repondu', 'echec'].includes(d.etat) && (d.demandeur === 'vous' || peutApprouver)) li.append(formulaireReponse(d));
     return li;
+  }
+
+  function formulaireReponse(d: Demande) {
+    const details = element('details', undefined, 'espace__reponse-bloc');
+    details.append(element('summary', T.repondre));
+    const f = element('form', undefined, 'espace__reponse');
+    const id = `reponse-${d.numero}`;
+    const etiquette = element('label', T.etiquetteReponse) as HTMLLabelElement;
+    etiquette.htmlFor = id;
+    const champ = element('textarea') as HTMLTextAreaElement;
+    champ.id = id; champ.rows = 4; champ.required = true; champ.minLength = 2; champ.maxLength = 2000;
+    const bouton = element('button', T.envoyerReponse, 'bouton') as HTMLButtonElement;
+    bouton.type = 'submit';
+    f.append(etiquette, champ, bouton);
+    f.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      bouton.disabled = true;
+      dire(T.envoi);
+      try {
+        await api(`demandes/${d.numero}/repondre`, { method: 'POST', body: JSON.stringify({ texte: champ.value, langue }) });
+        dire(T.reponseEnvoyee);
+        await chargerCompte();
+        await rafraichir();
+      } catch (e) { const x = e as { code?: string; http?: number }; erreur(x.code, x.http); bouton.disabled = false; }
+    });
+    details.append(f);
+    return details;
   }
 
   async function rafraichir() {

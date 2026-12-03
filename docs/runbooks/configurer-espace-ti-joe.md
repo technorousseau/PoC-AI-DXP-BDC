@@ -67,6 +67,10 @@ sequenceDiagram
 
 ## Dépannage
 
+- **Ti-Joe pose une question** : la carte affiche « Ti-Joe a répondu » et un bouton
+  « Répondre à Ti-Joe ». Répondre là plutôt que de faire une nouvelle demande : une
+  nouvelle demande repart sans le contexte de la première.
+
 - **« Une erreur est survenue. (HTTP 404) » à l'envoi** : CloudFront transforme tout refus
   403 en page 404 (réglage du site statique). Côté API, un 403 veut dire « compte sans
   groupe » : vérifier le groupe Cognito, puis se déconnecter et se reconnecter.

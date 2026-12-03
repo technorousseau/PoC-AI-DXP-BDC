@@ -53,3 +53,11 @@ Conséquences :
   `CLAUDE.md`). Chaque chiffre trouvé garde sa `source` (URL) et sa `date`, et la PR le
   signale à valider par une personne.
 - Coût : quelques recherches de plus par tâche, sous le même plafond (2 $ US, 5 $ avec Opus).
+
+## Mise à jour du 3 décembre 2026 : répondre à Ti-Joe
+
+- Quand Ti-Joe pose une question (ou échoue), la carte de la demande affiche
+  « Répondre à Ti-Joe ». La réponse devient un commentaire `@ti-joe` dans le même ticket :
+  Ti-Joe garde le contexte de la demande initiale (route `POST /api/ti-joe/demandes/{n}/repondre`).
+- Seuls la personne qui a fait la demande et les approbateurs peuvent répondre.
+  Chaque réponse relance Ti-Joe et compte donc dans le quota quotidien.

@@ -92,3 +92,7 @@ jobs:
           node-version: 22
       - name: Espace Ti-Joe (jeton Cognito, suivi de Ti-Joe, contrôles)
         run: node --test infra/lambda/espace-ti-joe/test.mjs
+      - name: Assistant du site (validation, corpus, sources citées)
+        run: |
+          npm ci --omit=dev --no-audit --no-fund --prefix infra/lambda/assistant
+          node --test infra/lambda/assistant/test.mjs

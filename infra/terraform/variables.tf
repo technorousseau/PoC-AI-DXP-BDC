@@ -84,3 +84,21 @@ variable "quota_ti_joe_global" {
   type        = number
   default     = 30
 }
+
+variable "quota_assistant_visiteur" {
+  description = "Questions par visiteur (IP hachée) et par jour à l'assistant du site (ADR 0019)."
+  type        = number
+  default     = 30
+}
+
+variable "quota_assistant_global" {
+  description = "Questions par jour à l'assistant du site, tous visiteurs confondus (plafond de coûts)."
+  type        = number
+  default     = 400
+}
+
+variable "assistant_concurrence" {
+  description = "Appels simultanés maximum de la fonction de l'assistant."
+  type        = number
+  default     = 5
+}

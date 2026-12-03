@@ -25,3 +25,4 @@ Mis à jour le 3 décembre 2026.
 | Variables analytiques des normes BDC.ca (type de section et de page, contexte : sujet, secteur, province) | Classer les pages dans GA4 comme sur BDC.ca ([normes](normes-contenu.md#analytique)) | Équipe analytique | à confirmer |
 | Audit manuel d'accessibilité (clavier, NVDA, VoiceOver, zoom 200 %) | Déclarer la conformité WCAG 2.1 AA ([détail](accessibilite.md)) | Martin / équipe accessibilité de BDC | à planifier |
 | Autodiagnostics (assessments), aujourd'hui dans Alchemer | Remplacer Alchemer : questionnaire avec pointage et résultat personnalisé, réponses dans HubSpot. Pistes : Formbricks (logique et variables) ou module natif du site relié à HubSpot | Martin (fournir 1 autodiagnostic existant comme modèle) | à choisir |
+| Clé API Anthropic de l'assistant, collée dans AWS Systems Manager | Assistant du site (chatbot) | Martin | à faire après la PR ([procédure](runbooks/configurer-assistant.md)) |

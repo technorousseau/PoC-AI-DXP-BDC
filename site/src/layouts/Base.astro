@@ -4,6 +4,7 @@ import Gtm from '../components/Gtm.astro';
 import EnTete from '../components/EnTete.astro';
 import PiedDePage from '../components/PiedDePage.astro';
 import FilAriane from '../components/FilAriane.astro';
+import Assistant from '../components/Assistant.astro';
 import type { Langue } from '../i18n/ui';
 
 interface Props {
@@ -44,6 +45,7 @@ const autre = langue === 'fr' ? 'en' : 'fr';
       <slot />
     </main>
     <PiedDePage langue={langue} />
+    <Assistant langue={langue} />
     <script>
       import '../scripts/consentement.ts';
     </script>

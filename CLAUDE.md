@@ -38,7 +38,7 @@ tu réponds en anglais si on t'écrit en anglais.
 | Modules visuels | `site/src/components/modules/` |
 | Jetons de design (couleurs, espacements, tailles) | `site/src/styles/jetons.css` |
 | Infrastructure AWS | `infra/terraform/` (ne jamais appliquer toi-même) |
-| API de l'Espace Ti-Joe et des formulaires | `infra/lambda/` |
+| API de l'Espace Ti-Joe, des formulaires et de l'assistant du site | `infra/lambda/` |
 | Compétences | `.claude/skills/*/SKILL.md` |
 | Documentation | `docs/` |
 

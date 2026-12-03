@@ -30,6 +30,7 @@ const textes = {
     pr: 'Voir la PR',
     par: 'Demandé par',
     vous: 'vous',
+    envoi: 'Envoi en cours…',
     envoyee: 'Demande envoyée. Ti-Joe s’y met dans moins d’une minute.',
     publiee: 'Publié. Le site est mis à jour dans environ 2 minutes.',
     etats: {
@@ -77,6 +78,7 @@ const textes = {
     pr: 'See the PR',
     par: 'Requested by',
     vous: 'you',
+    envoi: 'Sending…',
     envoyee: 'Request sent. Ti-Joe will start in less than a minute.',
     publiee: 'Published. The site updates in about 2 minutes.',
     etats: {
@@ -128,6 +130,7 @@ const textes = {
         </div>
       </div>
       <button class="bouton" type="submit">{textes.envoyer}</button>
+      <p class="espace__statut espace__statut--formulaire" aria-hidden="true" data-statut></p>
     </form>
     <p class="espace__aide" data-lecture-seule hidden>{textes.lectureSeule}</p>
 
@@ -143,6 +146,8 @@ const textes = {
 <style>
   .espace { max-width: 52rem; }
   .espace__intro { font-size: var(--poc-text-body-lg-font-size, 1.125rem); }
+  .espace__statut:empty { display: none; }
+  .espace__statut--formulaire { font-weight: var(--poc-font-weight-700); margin: 0; }
   .espace__aide { color: var(--poc-color-text-secondary, var(--poc-color-text)); font-size: var(--taille-s); margin: 0; }
   .espace__compte { display: flex; flex-wrap: wrap; align-items: center; gap: var(--poc-space-200); }
   .espace__petit { padding: var(--poc-space-050) var(--poc-space-200); }

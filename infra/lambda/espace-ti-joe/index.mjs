@@ -350,7 +350,8 @@ export async function handler(event) {
     if (methode === 'POST' && m) return await approuver(u, Number(m[1]));
     return reponse(404, { erreur: 'route' });
   } catch (e) {
-    console.error(e);
+    // Journal CloudWatch : cause précise (ex. « GitHub 403 … Resource not accessible »), sans jeton.
+    console.error(e.message, e.donnees?.message ?? '');
     return reponse(502, { erreur: 'service' });
   }
 }

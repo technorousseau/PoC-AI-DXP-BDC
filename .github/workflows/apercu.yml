@@ -60,4 +60,5 @@ jobs:
             -f body="Aperçu : https://${PR}.apercu.pocbdc.info/ (même mot de passe que le site; mis à jour à chaque envoi sur la branche)."
       - name: Résumé
         if: github.event.action != 'closed'
-        run: echo "Aperçu publié : https://${PR}.apercu.pocbdc.info/" >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          echo "Aperçu publié : https://${PR}.apercu.pocbdc.info/" >> "$GITHUB_STEP_SUMMARY"

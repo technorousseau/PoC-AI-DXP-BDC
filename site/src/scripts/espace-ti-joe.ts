@@ -11,7 +11,7 @@ interface Demande {
 }
 interface Textes {
   connecte: string; restantes: string; aucune: string; chargement: string; approuver: string; confirmer: string;
-  apercu: string; pr: string; par: string; vous: string; envoyee: string; publiee: string;
+  apercu: string; pr: string; par: string; vous: string; envoi: string; envoyee: string; publiee: string;
   etats: Record<Etat, string>; controles: Record<'ok' | 'en_cours' | 'echec', string>; erreurs: Record<string, string>;
 }
 
@@ -22,7 +22,7 @@ function demarrer(racine: HTMLElement) {
   const T = JSON.parse(racine.dataset.textes ?? '{}') as Textes;
   const langue = racine.dataset.langue === 'en' ? 'en' : 'fr';
   const $ = <E extends Element>(s: string) => racine.querySelector<E>(s)!;
-  const statut = $<HTMLElement>('[data-statut]');
+  const statuts = racine.querySelectorAll<HTMLElement>('[data-statut]');
   const liste = $<HTMLUListElement>('[data-liste]');
   const formulaire = $<HTMLFormElement>('[data-formulaire]');
   const retour = location.origin + location.pathname;
@@ -31,8 +31,10 @@ function demarrer(racine: HTMLElement) {
   let minuterie: number | undefined;
   let peutApprouver = false;
 
-  const dire = (m: string) => { statut.textContent = m; };
-  const erreur = (code?: string) => dire(T.erreurs[code ?? ''] ?? T.erreurs.inconnue);
+  // Le message s'affiche en haut de la page (annoncé aux lecteurs d'écran) et sous le bouton.
+  const dire = (m: string) => { statuts.forEach((e) => { e.textContent = m; }); };
+  const erreur = (code?: string, http?: number) =>
+    dire(`${T.erreurs[code ?? ''] ?? T.erreurs.inconnue}${http ? ` (HTTP ${http})` : ''}`);
   const jeton = () => {
     try {
       const j = JSON.parse(sessionStorage.getItem(CLE) ?? 'null');
@@ -52,7 +54,10 @@ function demarrer(racine: HTMLElement) {
     });
     const corps = await r.json().catch(() => ({}));
     if (r.status === 401) { sessionStorage.removeItem(CLE); afficher('deconnecte'); }
-    if (!r.ok) throw Object.assign(new Error(corps.erreur ?? 'inconnue'), { code: corps.erreur ?? 'inconnue' });
+    if (!r.ok) {
+      console.error(`Espace Ti-Joe : ${options.method ?? 'GET'} ${chemin} -> HTTP ${r.status}`, corps);
+      throw Object.assign(new Error(corps.erreur ?? 'inconnue'), { code: corps.erreur ?? 'inconnue', http: r.status });
+    }
     return corps;
   }
 
@@ -154,13 +159,14 @@ function demarrer(racine: HTMLElement) {
     const champ = formulaire.elements.namedItem('texte') as HTMLTextAreaElement;
     const bouton = formulaire.querySelector('button')!;
     bouton.disabled = true;
+    dire(T.envoi);
     try {
       await api('demandes', { method: 'POST', body: JSON.stringify({ texte: champ.value, langue }) });
       champ.value = '';
       dire(T.envoyee);
       await chargerCompte();
       await rafraichir();
-    } catch (e) { erreur((e as { code?: string }).code); }
+    } catch (e) { const x = e as { code?: string; http?: number }; erreur(x.code, x.http); }
     bouton.disabled = false;
   });
 

@@ -18,5 +18,8 @@ Mis à jour le 3 décembre 2026.
 | Sortie du bac à sable SES | Courriels de remerciement à tous les visiteurs | Martin (console AWS) | accordée le 2 décembre 2026 ([procédure](runbooks/configurer-ses.md)) |
 | Projet Microsoft Clarity | Cartes de chaleur et sessions | Martin | reçu (`zmt6hxzw6v`) |
 | Formulaire HubSpot « Infolettre PoC » | Relais des inscriptions | Martin | reçu, relais en fonction |
-| Jeton GitHub à permissions fines de l'Espace Ti-Joe, collé dans AWS Systems Manager | Espace Ti-Joe : tickets, PR, publication | Martin | en attente ([procédure](runbooks/configurer-espace-ti-joe.md)) |
-| Liste des invités et de leur rôle (publieur ou approbateur) | Comptes Cognito de l'Espace Ti-Joe | Martin | en attente |
+| Jeton GitHub à permissions fines de l'Espace Ti-Joe, collé dans AWS Systems Manager | Espace Ti-Joe : tickets, PR, publication | Martin | fait le 3 décembre 2026 ([procédure](runbooks/configurer-espace-ti-joe.md)) |
+| Liste des invités et de leur rôle (publieur ou approbateur) | Comptes Cognito de l'Espace Ti-Joe | Martin | compte de Martin créé (approbateurs); autres invités en attente |
+| Compte Formbricks | Sondages sur le site | Martin | reçu le 3 décembre 2026 (essai Pro de 14 jours, puis forfait gratuit) |
+| Premier sondage créé dans Formbricks | « Cette page vous a-t-elle été utile? » | Martin | à faire ([procédure](runbooks/sondages-formbricks.md)) |
+| Variables analytiques des normes BDC.ca (type de section et de page, contexte : sujet, secteur, province) | Classer les pages dans GA4 comme sur BDC.ca ([normes](normes-contenu.md#analytique)) | Équipe analytique | à confirmer |

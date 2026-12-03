@@ -1,5 +1,5 @@
 ---
-titre: "Projet de fusion BDC-EDC : ce que l'annonce change pour vous"
+titre: "Ce que le projet de fusion BDC-EDC change pour vous"
 description: "Le budget fédéral 2026 annonce l'intention de réunir BDC et EDC. Rien ne change aujourd'hui pour les clients de BDC : voici ce qu'il faut savoir."
 langue: fr
 cleTraduction: fusion-bdc-edc
@@ -21,7 +21,7 @@ Dans son budget 2026, le gouvernement du Canada a annoncé son intention d'engag
 
 ## La fusion a-t-elle déjà eu lieu?
 
-Non. BDC et EDC restent deux sociétés distinctes. BDC demeure pleinement en activité et poursuit son mandat actuel, en vertu de la Loi sur la Banque de développement du Canada.
+Non. BDC et EDC restent 2 sociétés distinctes. BDC demeure pleinement en activité et poursuit son mandat actuel, en vertu de la Loi sur la Banque de développement du Canada.
 
 ## Ce qui ne change pas pour vous
 

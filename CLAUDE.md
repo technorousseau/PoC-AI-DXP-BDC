@@ -22,6 +22,11 @@ tu réponds en anglais si on t'écrit en anglais.
 6. **Coûts.** Travaille efficacement : lis seulement les fichiers utiles, évite les builds
    inutiles. Sonnet par défaut; une tâche lourde (migration de section) peut demander Opus.
 7. **Jamais de secret** dans le dépôt, les PR ou les commentaires.
+8. **Normes de contenu.** Respecte [`docs/normes-contenu.md`](docs/normes-contenu.md) :
+   titres avec majuscule au premier mot seulement et sans deux-points, nombres en chiffres
+   (« 10 entreprises »), montants « 100 000,99 $ » / « $100,000.99 », pas d'italique, `alt`
+   sur chaque image, titres sans saut de niveau. Les espaces insécables, la ponctuation
+   française (« Exemple: suite », «guillemets») et les liens externes sont corrigés au build.
 
 ## Où sont les choses
 

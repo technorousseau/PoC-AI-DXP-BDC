@@ -1,5 +1,5 @@
 ---
-titre: "Proposed BDC-EDC merger: what the announcement means for you"
+titre: "What the proposed BDC-EDC merger means for you"
 description: "Budget 2026 announces the intention to bring BDC and EDC together. Nothing changes today for BDC clients: here is what you need to know."
 langue: en
 cleTraduction: fusion-bdc-edc
@@ -21,7 +21,7 @@ In Budget 2026, the Government of Canada announced its intention to begin a proc
 
 ## Have BDC and EDC already merged?
 
-No. BDC and EDC remain two separate organizations. BDC remains fully operational and continues to carry out its current mandate under the Business Development Bank of Canada Act.
+No. BDC and EDC remain 2 separate organizations. BDC remains fully operational and continues to carry out its current mandate under the Business Development Bank of Canada Act.
 
 ## What doesn't change for you
 

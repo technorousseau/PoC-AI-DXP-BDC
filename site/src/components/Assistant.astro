@@ -57,7 +57,8 @@ const T = {
   import '../scripts/assistant.ts';
 </script>
 
-<style>
+<!-- Styles globaux : les messages sont créés par le script (assistant.ts), hors de la portée des styles Astro. Toutes les classes commencent par « assistant ». -->
+<style is:global>
   .assistant { position: fixed; right: var(--esp-4); bottom: var(--esp-4); z-index: 50; display: flex; flex-direction: column; align-items: flex-end; gap: var(--esp-2); font-size: var(--taille-s); }
   .assistant [hidden] { display: none !important; }
   .assistant__ouvrir {

@@ -165,8 +165,9 @@ ton, règles) et par 13 compétences dans `.claude/skills/` :
 **Où travaille Ti-Joe** : dans un projet Claude « Ti-Joe Connaissant », dans GitHub (mention
 `@ti-joe` dans un ticket ou une PR, workflow `.github/workflows/ti-joe.yml`) et, pour les
 invités de la démo, dans l'**Espace Ti-Joe** (`/ti-joe` sur le site protégé, comptes
-personnels Cognito, bouton « Approuver et publier » réservé aux approbateurs). Voir
-[ADR 0012](adr/0012-agent-ti-joe.md).
+personnels Cognito, aperçu de chaque PR à `pr-<numéro>.apercu.pocbdc.info`, bouton
+« Approuver et publier » réservé aux approbateurs). Voir [ADR 0012](adr/0012-agent-ti-joe.md)
+et le [runbook](runbooks/configurer-espace-ti-joe.md).
 
 **Garde-fous** : CODEOWNERS (une BCM n'approuve que son centre), journal complet (chaque
 action est un commit), bouton d'arrêt (variable `PUBLICATION_ACTIVE`), aucun chiffre
@@ -207,7 +208,8 @@ de l'accès AWS et du DNS.
 | DNS et certificat | Route 53 + ACM | `dns.tf` | 1 |
 | Formulaires | API Gateway HTTP + Lambda Node 22 arm64 + DynamoDB | `formulaires.tf` | ≈ 0 |
 | Courriels | SES (DKIM, SPF, DMARC) | `formulaires.tf` | < 1 |
-| Espace Ti-Joe | Cognito + DynamoDB (journal et quotas) | `espace-ti-joe.tf` | ≈ 0 |
+| Espace Ti-Joe | Cognito + Lambda + DynamoDB (journal et quotas) + paramètre SSM | `espace-ti-joe.tf` | ≈ 0 |
+| Aperçus des PR | S3 + CloudFront (`*.apercu.pocbdc.info`) + rôle OIDC des PR | `apercu.tf` | ≈ 0 |
 | Publication | Rôle IAM par OIDC GitHub (aucune clé stockée) | `github.tf` | 0 |
 | Surveillance et budget | Budgets (alerte 80 % / 100 %), CloudWatch, SNS | `surveillance.tf` | ≈ 1 |
 | **Total** | | | **≈ 15** |

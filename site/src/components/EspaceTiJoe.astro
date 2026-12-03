@@ -1,0 +1,166 @@
+---
+/**
+ * Espace Ti-Joe (ADR 0012) : les invités connectés (Cognito) demandent un changement
+ * à Ti-Joe, suivent son travail, voient l'aperçu; les approbateurs publient.
+ * Toute la logique est dans src/scripts/espace-ti-joe.ts (API /api/ti-joe/*).
+ */
+import type { Langue } from '../i18n/ui';
+interface Props { langue: Langue }
+const { langue } = Astro.props;
+
+const textes = {
+  fr: {
+    titre: 'Espace Ti-Joe',
+    intro: 'Demandez à Ti-Joe Connaissant (propulsé par Claude) de créer ou de modifier une page du site, en français et en anglais. Il prépare les changements, vous voyez un aperçu, puis une personne approbatrice les met en ligne.',
+    connexion: 'Se connecter',
+    connexionAide: 'Un compte personnel est nécessaire pour faire une demande. Pour en obtenir un, écrivez au responsable du PoC.',
+    deconnexion: 'Se déconnecter',
+    etiquette: 'Votre demande à Ti-Joe',
+    aide: 'Exemple : « Lance une campagne pour le centre de Vaughan sur la transition vers l’électrique, avec un bloc de statistiques sourcées. » 10 à 2 000 caractères.',
+    envoyer: 'Envoyer à Ti-Joe',
+    demandes: 'Demandes récentes',
+    aucune: 'Aucune demande pour le moment.',
+    chargement: 'Chargement…',
+    connecte: 'Connecté',
+    restantes: 'demande(s) restante(s) aujourd’hui',
+    lectureSeule: 'Votre compte ne permet pas encore de faire des demandes.',
+    approuver: 'Approuver et publier',
+    confirmer: 'Publier ces changements sur le site maintenant?',
+    apercu: 'Voir l’aperçu',
+    pr: 'Voir la PR',
+    par: 'Demandé par',
+    vous: 'vous',
+    envoyee: 'Demande envoyée. Ti-Joe s’y met dans moins d’une minute.',
+    publiee: 'Publié. Le site est mis à jour dans environ 2 minutes.',
+    etats: {
+      en_file: 'En attente de Ti-Joe',
+      en_cours: 'Ti-Joe travaille',
+      termine: 'Terminé',
+      repondu: 'Ti-Joe a répondu',
+      pret: 'Prêt à approuver',
+      publie: 'Publié',
+      refuse: 'Refusé',
+      echec: 'Erreur',
+      inconnu: 'État inconnu',
+    },
+    controles: { en_cours: 'Contrôles automatiques en cours', echec: 'Des contrôles automatiques ont échoué', ok: 'Contrôles automatiques réussis' },
+    erreurs: {
+      connexion: 'Votre session a expiré. Reconnectez-vous.',
+      droits: 'Votre compte n’a pas ce droit.',
+      longueur: 'La demande doit compter de 10 à 2 000 caractères.',
+      quota: 'Vous avez atteint votre limite de demandes pour aujourd’hui.',
+      quota_global: 'La limite quotidienne de l’Espace est atteinte. Réessayez demain.',
+      controles: 'Les contrôles automatiques ne sont pas encore tous réussis.',
+      pas_pret: 'Cette demande n’est pas prête à publier.',
+      service: 'Service indisponible. Réessayez dans un instant.',
+      inconnue: 'Une erreur est survenue.',
+    },
+  },
+  en: {
+    titre: 'Ti-Joe space',
+    intro: 'Ask Ti-Joe Connaissant (powered by Claude) to create or update a page of the site, in English and French. He prepares the changes, you see a preview, then an approver publishes them.',
+    connexion: 'Sign in',
+    connexionAide: 'You need a personal account to make a request. To get one, write to the PoC lead.',
+    deconnexion: 'Sign out',
+    etiquette: 'Your request to Ti-Joe',
+    aide: 'Example: “Launch a campaign for the Vaughan business centre on the transition to electric vehicles, with a block of sourced statistics.” 10 to 2,000 characters.',
+    envoyer: 'Send to Ti-Joe',
+    demandes: 'Recent requests',
+    aucune: 'No requests yet.',
+    chargement: 'Loading…',
+    connecte: 'Signed in',
+    restantes: 'request(s) left today',
+    lectureSeule: 'Your account cannot make requests yet.',
+    approuver: 'Approve and publish',
+    confirmer: 'Publish these changes to the site now?',
+    apercu: 'See the preview',
+    pr: 'See the PR',
+    par: 'Requested by',
+    vous: 'you',
+    envoyee: 'Request sent. Ti-Joe will start in less than a minute.',
+    publiee: 'Published. The site updates in about 2 minutes.',
+    etats: {
+      en_file: 'Waiting for Ti-Joe',
+      en_cours: 'Ti-Joe is working',
+      termine: 'Done',
+      repondu: 'Ti-Joe replied',
+      pret: 'Ready to approve',
+      publie: 'Published',
+      refuse: 'Declined',
+      echec: 'Error',
+      inconnu: 'Unknown status',
+    },
+    controles: { en_cours: 'Automated checks running', echec: 'Some automated checks failed', ok: 'Automated checks passed' },
+    erreurs: {
+      connexion: 'Your session has expired. Please sign in again.',
+      droits: 'Your account does not have this permission.',
+      longueur: 'The request must be 10 to 2,000 characters long.',
+      quota: 'You have reached your request limit for today.',
+      quota_global: 'The daily limit of the space has been reached. Please try again tomorrow.',
+      controles: 'Not all automated checks have passed yet.',
+      pas_pret: 'This request is not ready to publish.',
+      service: 'Service unavailable. Please try again shortly.',
+      inconnue: 'Something went wrong.',
+    },
+  },
+}[langue];
+---
+<section class="section conteneur espace" data-espace-ti-joe data-langue={langue} data-textes={JSON.stringify(textes)}>
+  <h1>{textes.titre}</h1>
+  <p class="espace__intro">{textes.intro}</p>
+
+  <p class="espace__statut" role="status" aria-live="polite" data-statut></p>
+
+  <div data-bloc="deconnecte" hidden>
+    <button type="button" class="bouton" data-action="connexion">{textes.connexion}</button>
+    <p class="espace__aide">{textes.connexionAide}</p>
+  </div>
+
+  <div data-bloc="connecte" hidden>
+    <p class="espace__compte"><span data-compte></span> <button type="button" class="bouton bouton--outline espace__petit" data-action="deconnexion">{textes.deconnexion}</button></p>
+
+    <form data-formulaire hidden>
+      <div class="champ">
+        <label class="champ__libelle" for={`demande-${langue}`}>{textes.etiquette}</label>
+        <p class="espace__aide" id={`aide-${langue}`}>{textes.aide}</p>
+        <div class="champ__groupe">
+          <textarea class="champ__saisie" id={`demande-${langue}`} name="texte" rows="5" minlength="10" maxlength="2000" required aria-describedby={`aide-${langue}`}></textarea>
+        </div>
+      </div>
+      <button class="bouton" type="submit">{textes.envoyer}</button>
+    </form>
+    <p class="espace__aide" data-lecture-seule hidden>{textes.lectureSeule}</p>
+
+    <h2>{textes.demandes}</h2>
+    <ul class="espace__liste" data-liste></ul>
+  </div>
+</section>
+
+<script>
+  import '../scripts/espace-ti-joe.ts';
+</script>
+
+<style>
+  .espace { max-width: 52rem; }
+  .espace__intro { font-size: var(--poc-text-body-lg-font-size, 1.125rem); }
+  .espace__aide { color: var(--poc-color-text-secondary, var(--poc-color-text)); font-size: var(--taille-s); margin: 0; }
+  .espace__compte { display: flex; flex-wrap: wrap; align-items: center; gap: var(--poc-space-200); }
+  .espace__petit { padding: var(--poc-space-050) var(--poc-space-200); }
+  .espace form { display: grid; gap: var(--poc-space-200); justify-items: start; margin-block: var(--poc-space-300); }
+  .espace .champ { display: flex; flex-direction: column; gap: var(--poc-space-050); width: 100%; color: var(--poc-color-text); }
+  .espace .champ__libelle { font-size: var(--poc-text-body-md-font-size); font-weight: var(--poc-font-weight-450); }
+  .espace .champ__groupe {
+    box-sizing: border-box; display: flex; width: 100%; padding: var(--poc-space-200);
+    border: var(--poc-border-width-input) solid var(--poc-color-input-border); border-radius: var(--poc-border-radius-075);
+    background: var(--poc-color-input-bg-surface);
+  }
+  .espace .champ__groupe:focus-within { outline: var(--poc-border-width-025) solid var(--poc-color-border-focus); outline-offset: var(--poc-space-012); border-color: var(--poc-color-input-border-active); }
+  .espace .champ__saisie { width: 100%; border: none; background: transparent; outline: none; resize: vertical; color: var(--poc-color-text); font: inherit; line-height: 150%; }
+  .espace__liste { list-style: none; padding: 0; display: grid; gap: var(--poc-space-300); }
+  .espace__liste :global(li) { border: var(--poc-border-width-012) solid var(--poc-color-border-secondary); border-radius: var(--poc-border-radius-card, 0.5rem); padding: var(--poc-space-300); }
+  .espace__liste :global(.espace__etat) { font-weight: var(--poc-font-weight-700); margin: 0 0 var(--poc-space-100); }
+  .espace__liste :global(.espace__texte) { white-space: pre-wrap; margin: 0 0 var(--poc-space-150); }
+  .espace__liste :global(.espace__message) { white-space: pre-wrap; background: var(--poc-color-bg-surface-tertiary, #f5f5f5); padding: var(--poc-space-200); border-radius: var(--poc-border-radius-075); margin: 0 0 var(--poc-space-150); max-height: 18rem; overflow: auto; }
+  .espace__liste :global(.espace__actions) { display: flex; flex-wrap: wrap; gap: var(--poc-space-200); align-items: center; }
+  .espace__liste :global(.espace__meta) { font-size: var(--taille-s); margin: 0 0 var(--poc-space-100); }
+</style>

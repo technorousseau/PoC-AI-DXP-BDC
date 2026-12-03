@@ -17,6 +17,29 @@
 - Ti-Joe ne fusionne jamais : un humain approuve chaque PR.
 
 ## Conséquences
-- Le groupe d'utilisateurs Cognito et la table de journal/quota sont dans Terraform;
-  l'interface `/ti-joe` et son API vers Claude Managed Agents viennent à une étape suivante.
 - Martin choisit qui publie et qui approuve.
+
+## Mise à jour du 3 décembre 2026 : réalisation de l'Espace Ti-Joe
+
+Contexte : l'ADR prévoyait une API vers Claude Managed Agents. Le moteur Ti-Joe de GitHub
+(`ti-joe.yml`) fonctionne déjà avec ses plafonds de coût, son journal des coûts et les
+règles de `CLAUDE.md`.
+
+Décision :
+- L'Espace réutilise ce moteur : une demande devient un ticket GitHub qui mentionne
+  `@ti-joe` (étiquette `espace-ti-joe`). Pas de deuxième agent à configurer ni à payer.
+- Une Lambda (`infra/lambda/espace-ti-joe`) vérifie le jeton Cognito, applique les quotas,
+  crée le ticket, ouvre la PR quand Ti-Joe a fini et montre l'état, le message de Ti-Joe
+  et le lien d'aperçu. Elle agit dans GitHub avec un jeton à permissions fines conservé
+  dans AWS Systems Manager, jamais dans Git.
+- Chaque PR a un aperçu à `https://pr-<numéro>.apercu.pocbdc.info` (workflow « Aperçu »,
+  compartiment séparé, même mot de passe).
+- « Approuver et publier » est réservé au groupe `approbateurs` et refusé tant qu'un
+  contrôle automatique n'est pas vert. Le clic d'un humain approbateur vaut approbation
+  de la PR; il est consigné (personne, heure) dans DynamoDB. Ti-Joe ne fusionne toujours
+  jamais lui-même.
+
+Conséquences :
+- Le dépôt est public : les demandes y sont visibles (texte seulement, sans nom ni courriel).
+- Coût : environ 0,05 à 2 $ US de Claude par demande, AWS ≈ 0 $.
+- Mise en service et gestion des comptes : [runbook](../runbooks/configurer-espace-ti-joe.md).

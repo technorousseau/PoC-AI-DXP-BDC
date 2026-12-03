@@ -11,6 +11,7 @@ Tenue à jour par Ti-Joe Connaissant (Claude) dans la même PR que chaque change
   - [Contrôles qualité](runbooks/controles-qualite.md)
   - [Déployer l'infrastructure AWS](runbooks/deployer-infrastructure.md)
   - [Configurer Ti-Joe et ses coûts](runbooks/configurer-ti-joe.md)
+  - [Configurer l'Espace Ti-Joe](runbooks/configurer-espace-ti-joe.md)
   - [Configurer Google Tag Manager](runbooks/configurer-gtm.md)
   - [Configurer le relais vers HubSpot](runbooks/configurer-hubspot.md)
   - [Configurer les courriels de remerciement (SES)](runbooks/configurer-ses.md)

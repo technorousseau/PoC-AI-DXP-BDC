@@ -72,3 +72,15 @@ variable "hubspot_api_hote" {
   type        = string
   default     = "api.hsforms.com"
 }
+
+variable "quota_ti_joe_personne" {
+  description = "Demandes par personne et par jour dans l'Espace Ti-Joe (ADR 0013)."
+  type        = number
+  default     = 10
+}
+
+variable "quota_ti_joe_global" {
+  description = "Demandes par jour, toutes personnes confondues, dans l'Espace Ti-Joe."
+  type        = number
+  default     = 30
+}

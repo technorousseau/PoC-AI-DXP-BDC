@@ -1,0 +1,63 @@
+# Aperçu de chaque PR : le site de la branche est publié à https://pr-<numéro>.apercu.pocbdc.info
+# (même mot de passe que le site, version nationale des pages, sans balises de mesure).
+# L'Espace Ti-Joe affiche ce lien avant le bouton « Approuver et publier ».
+# Inactif tant que les variables APERCU_ROLE_ARN et APERCU_BUCKET ne sont pas définies
+# (sorties Terraform « variables_github »). Les PR venant d'une copie du dépôt sont ignorées.
+name: Aperçu
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+
+permissions:
+  contents: read
+  id-token: write
+  pull-requests: write
+
+concurrency:
+  group: apercu-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  apercu:
+    if: >-
+      vars.APERCU_ROLE_ARN != '' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    env:
+      PR: pr-${{ github.event.pull_request.number }}
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.APERCU_ROLE_ARN }}
+          aws-region: ca-central-1
+      - name: Retirer l'aperçu (PR fermée)
+        if: github.event.action == 'closed'
+        run: aws s3 rm "s3://${{ vars.APERCU_BUCKET }}/${PR}/" --recursive --only-show-errors
+      - uses: actions/checkout@v4
+        if: github.event.action != 'closed'
+      - uses: actions/setup-node@v4
+        if: github.event.action != 'closed'
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Construire le site de la branche
+        if: github.event.action != 'closed'
+        working-directory: site
+        env:
+          PUBLIC_APERCU: '1'
+        run: npm ci && npm run build
+      - name: Publier l'aperçu
+        if: github.event.action != 'closed'
+        run: aws s3 sync site/dist "s3://${{ vars.APERCU_BUCKET }}/${PR}/" --delete --only-show-errors
+      - name: Lien d'aperçu dans la PR
+        if: github.event.action == 'opened' || github.event.action == 'reopened'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/comments" \
+            -f body="Aperçu : https://${PR}.apercu.pocbdc.info/ (même mot de passe que le site; mis à jour à chaque envoi sur la branche)."
+      - name: Résumé
+        if: github.event.action != 'closed'
+        run: echo "Aperçu publié : https://${PR}.apercu.pocbdc.info/" >> "$GITHUB_STEP_SUMMARY"

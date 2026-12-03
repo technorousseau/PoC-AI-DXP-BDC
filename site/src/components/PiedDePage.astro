@@ -18,6 +18,7 @@ const pages = (await getCollection('pages', (p) => p.data.langue === langue && p
       <ul>
         <li><a href={`tel:${ui.pied.telephone.replaceAll('-', '')}`} data-centre="national">{ui.pied.telephone}</a></li>
         <li><button type="button" class="pied__lien" data-ouvrir-temoins>{ui.pied.temoins}</button></li>
+        <li><a href={`/${langue}/ti-joe/`}>{ui.pied.espace}</a></li>
       </ul>
     </div>
   </div>

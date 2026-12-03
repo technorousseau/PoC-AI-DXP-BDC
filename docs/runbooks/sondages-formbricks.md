@@ -31,6 +31,11 @@ une vingtaine de secondes, répondre, puis voir la réponse dans **Surveys > Res
 
 ## Bon à savoir
 
+- **Le sondage ne s'affiche pas en anglais** : le site demande la langue `en`. Si l'anglais
+  n'existe pas dans l'espace (Configuration > Survey languages, code `en`), n'est pas activé
+  dans le sondage ou si une question ou un choix n'a pas de texte anglais, Formbricks
+  n'affiche rien. Corriger, republier, puis tester dans une nouvelle fenêtre privée.
+
 - Offre gratuite : environ 250 réponses par mois. Vérifier le forfait à la fin de l'essai Pro.
 - Ne demander aucun renseignement personnel dans un sondage (le PoC n'en a pas besoin).
 - Pour retirer un sondage : le mettre en pause dans Formbricks.

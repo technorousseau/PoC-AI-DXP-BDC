@@ -30,7 +30,8 @@ Console AWS, région **Canada (Centre) ca-central-1** > **Amazon SES** >
 | Langue de contact | English (langue de réponse du soutien AWS; seul choix avec le japonais) |
 | Description du cas d'usage | texte ci-dessous |
 
-Texte soumis le 2 décembre 2026 (AWS lit les demandes en anglais) :
+Le formulaire de la console ne demande plus de description du cas d'usage (décembre 2026).
+Si AWS en demande une par courriel, répondre avec ce texte (AWS lit les demandes en anglais) :
 
 > Prototype website for a marketing proof of concept (www.pocbdc.info, password-protected,
 > not indexed). SES sends a single transactional thank-you email (FR or EN) from
@@ -41,7 +42,7 @@ Texte soumis le 2 décembre 2026 (AWS lit les demandes en anglais) :
 > complaints are handled by the SES account-level suppression list, and we monitor the
 > reputation metrics in the SES dashboard and CloudWatch.
 
-**Statut : accès à la production accordé par AWS le 2 décembre 2026.** Le site envoie
+**Statut : accès à la production accordé par AWS le 2 décembre 2026 (dossier de soutien 179623467100027), région ca-central-1.** Le site envoie
 donc le courriel de remerciement à toute adresse saisie dans un formulaire.
 
 AWS répond en général en 24 heures. Si la demande est refusée ou que des précisions sont

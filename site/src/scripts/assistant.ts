@@ -31,7 +31,7 @@ function demarrer(racine: HTMLElement) {
     if (visible) champ.focus();
     else ouvrir.focus();
   };
-  ouvrir.addEventListener('click', () => basculer(panneau.hidden));
+  ouvrir.addEventListener('click', () => basculer(panneau.hidden !== false));
   fermer.addEventListener('click', () => basculer(false));
   racine.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !panneau.hidden) basculer(false);
@@ -104,3 +104,5 @@ function demarrer(racine: HTMLElement) {
     champ.focus();
   });
 }
+
+export {};

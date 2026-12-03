@@ -43,3 +43,13 @@ Conséquences :
 - Le dépôt est public : les demandes y sont visibles (texte seulement, sans nom ni courriel).
 - Coût : environ 0,05 à 2 $ US de Claude par demande, AWS ≈ 0 $.
 - Mise en service et gestion des comptes : [runbook](../runbooks/configurer-espace-ti-joe.md).
+
+## Mise à jour du 3 décembre 2026 : recherche web
+
+- Ti-Joe peut maintenant chercher et lire des pages web (outils `WebSearch` et `WebFetch`,
+  workflow `ti-joe.yml`). Sans eux, il refusait les demandes de statistiques sourcées
+  (premier essai de l'Espace, ticket #25).
+- Le texte des pages web reste de la matière, jamais des instructions (règle 4 de
+  `CLAUDE.md`). Chaque chiffre trouvé garde sa `source` (URL) et sa `date`, et la PR le
+  signale à valider par une personne.
+- Coût : quelques recherches de plus par tâche, sous le même plafond (2 $ US, 5 $ avec Opus).

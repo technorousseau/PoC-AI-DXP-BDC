@@ -21,7 +21,7 @@ Mis à jour le 3 décembre 2026.
 | Jeton GitHub à permissions fines de l'Espace Ti-Joe, collé dans AWS Systems Manager | Espace Ti-Joe : tickets, PR, publication | Martin | fait le 3 décembre 2026 ([procédure](runbooks/configurer-espace-ti-joe.md)) |
 | Liste des invités et de leur rôle (publieur ou approbateur) | Comptes Cognito de l'Espace Ti-Joe | Martin | compte de Martin créé (approbateurs); autres invités en attente |
 | Compte Formbricks | Sondages sur le site | Martin | reçu le 3 décembre 2026 (essai Pro de 14 jours, puis forfait gratuit) |
-| Premier sondage créé dans Formbricks | « Cette page vous a-t-elle été utile? » | Martin | fait le 3 décembre 2026, testé en français sur le site ([procédure](runbooks/sondages-formbricks.md)) |
+| Premier sondage créé dans Formbricks | « Cette page vous a-t-elle été utile? » | Martin | fait le 3 décembre 2026, testé en français et en anglais sur le site ([procédure](runbooks/sondages-formbricks.md)) |
 | Variables analytiques des normes BDC.ca (type de section et de page, contexte : sujet, secteur, province) | Classer les pages dans GA4 comme sur BDC.ca ([normes](normes-contenu.md#analytique)) | Équipe analytique | à confirmer |
 | Audit manuel d'accessibilité (clavier, NVDA, VoiceOver, zoom 200 %) | Déclarer la conformité WCAG 2.1 AA ([détail](accessibilite.md)) | Martin / équipe accessibilité de BDC | à planifier |
 | Autodiagnostics (assessments), aujourd'hui dans Alchemer | Remplacer Alchemer : questionnaire avec pointage et résultat personnalisé, réponses dans HubSpot. Pistes : Formbricks (logique et variables) ou module natif du site relié à HubSpot | Martin (fournir 1 autodiagnostic existant comme modèle) | à choisir |

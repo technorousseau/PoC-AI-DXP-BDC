@@ -116,6 +116,27 @@ export function corpsTicket({ texte, langue, ref }) {
   ].join('\n');
 }
 
+/** Réponse de l'invité à une question de Ti-Joe, dans le même ticket. */
+export function corpsReponse({ texte, langue, ref }) {
+  const cite = texte.split('\n').map((l) => `> ${l}`).join('\n');
+  return [
+    '@ti-joe',
+    '',
+    `Réponse reçue dans l'Espace Ti-Joe (réf. ${ref}, langue de l'invité : ${langue}), à la suite de ton dernier commentaire.`,
+    '',
+    cite,
+    '',
+    'Reprends la demande initiale de ce ticket avec ces précisions, selon les mêmes consignes.',
+    'Termine ton commentaire par un court résumé pour la personne qui a fait la demande.',
+  ].join('\n');
+}
+
+/** Ti-Joe n'a pas encore pris la dernière réponse (commentaire @ti-joe d'une personne après son suivi). */
+export function reponseEnAttente(commentaires) {
+  const dernier = commentaires.findLastIndex(estTiJoe);
+  return commentaires.slice(dernier + 1).some((c) => !estTiJoe(c) && /@ti-joe/.test(c.body ?? ''));
+}
+
 /** Branche de travail de Ti-Joe, lue dans son commentaire de suivi. */
 export function extraireBranche(corps) {
   const m = /\/tree\/(claude\/issue-\d+-[\w.-]+)/.exec(corps ?? '');
@@ -170,7 +191,7 @@ export function etatControles(runs) {
 async function suiviDemande(numero, { creerPR = true } = {}) {
   const commentaires = await github(`/repos/${DEPOT}/issues/${numero}/comments?per_page=50`);
   const suivi = commentaires.filter(estTiJoe).at(-1)?.body;
-  const etat = etatSuivi(suivi);
+  const etat = reponseEnAttente(commentaires) ? 'en_file' : etatSuivi(suivi);
   const info = { numero, etat, message: resume(suivi) };
   if (etat !== 'termine') return info;
 
@@ -209,9 +230,9 @@ async function compterDemandes(utilisateur) {
   const r = await dynamo('QueryCommand', {
     TableName: TABLE,
     KeyConditionExpression: 'utilisateur = :u AND begins_with(horodatage, :j)',
-    FilterExpression: '#t = :d',
+    FilterExpression: '#t IN (:d, :r)',
     ExpressionAttributeNames: { '#t': 'type' },
-    ExpressionAttributeValues: { ':u': { S: utilisateur }, ':j': { S: aujourdhui() }, ':d': { S: 'demande' } },
+    ExpressionAttributeValues: { ':u': { S: utilisateur }, ':j': { S: aujourdhui() }, ':d': { S: 'demande' }, ':r': { S: 'reponse' } },
     Select: 'COUNT',
   });
   return r.Count ?? 0;
@@ -247,9 +268,9 @@ async function demandesRecentes({ utilisateur } = {}) {
 async function compterDemandesGlobal() {
   const r = await dynamo('ScanCommand', {
     TableName: TABLE,
-    FilterExpression: '#t = :d AND begins_with(horodatage, :j)',
+    FilterExpression: '#t IN (:d, :r) AND begins_with(horodatage, :j)',
     ExpressionAttributeNames: { '#t': 'type' },
-    ExpressionAttributeValues: { ':d': { S: 'demande' }, ':j': { S: aujourdhui() } },
+    ExpressionAttributeValues: { ':d': { S: 'demande' }, ':r': { S: 'reponse' }, ':j': { S: aujourdhui() } },
     Select: 'COUNT',
   });
   return r.Count ?? 0;
@@ -310,6 +331,30 @@ async function creer(u, corps) {
   return reponse(201, { numero: ticket.number, etat: 'en_file' });
 }
 
+// Répondre à une question de Ti-Joe : nouveau commentaire @ti-joe dans le même ticket.
+// Compte dans le quota (chaque réponse relance Ti-Joe).
+async function repondre(u, numero, corps) {
+  if (!peutDemander(u)) return reponse(403, { erreur: 'droits' });
+  const texte = String(corps.texte ?? '').trim();
+  const langue = corps.langue === 'en' ? 'en' : 'fr';
+  if (texte.length < 2 || texte.length > 2000) return reponse(400, { erreur: 'longueur' });
+  const demande = (await demandesRecentes()).find((d) => d.numero === numero);
+  if (!demande) return reponse(404, { erreur: 'introuvable' });
+  if (demande.utilisateur !== u.sub && !peutApprouver(u)) return reponse(403, { erreur: 'droits' });
+  const suivi = await suiviDemande(numero, { creerPR: false });
+  if (!['repondu', 'echec'].includes(suivi.etat)) return reponse(409, { erreur: 'pas_question', etat: suivi.etat });
+  if ((await compterDemandes(u.sub)) >= QUOTA_PERSONNE) return reponse(429, { erreur: 'quota' });
+  if ((await compterDemandesGlobal()) >= QUOTA_GLOBAL) return reponse(429, { erreur: 'quota_global' });
+
+  const ref = randomUUID().slice(0, 8);
+  await github(`/repos/${DEPOT}/issues/${numero}/comments`, {
+    method: 'POST',
+    body: JSON.stringify({ body: corpsReponse({ texte, langue, ref }) }),
+  });
+  await consigner({ utilisateur: u.sub, horodatage: new Date().toISOString(), type: 'reponse', numero, texte, courriel: u.courriel, langue, ref });
+  return reponse(201, { numero, etat: 'en_file' });
+}
+
 async function approuver(u, numero) {
   if (!peutApprouver(u)) return reponse(403, { erreur: 'droits' });
   const ticket = await github(`/repos/${DEPOT}/issues/${numero}`);
@@ -345,6 +390,12 @@ export async function handler(event) {
       let corps = {};
       try { corps = JSON.parse(event.isBase64Encoded ? Buffer.from(event.body, 'base64').toString() : event.body || '{}'); } catch { return reponse(400, { erreur: 'json' }); }
       return await creer(u, corps);
+    }
+    const r = /^\/api\/ti-joe\/demandes\/(\d+)\/repondre$/.exec(chemin);
+    if (methode === 'POST' && r) {
+      let corps = {};
+      try { corps = JSON.parse(event.isBase64Encoded ? Buffer.from(event.body, 'base64').toString() : event.body || '{}'); } catch { return reponse(400, { erreur: 'json' }); }
+      return await repondre(u, Number(r[1]), corps);
     }
     const m = /^\/api\/ti-joe\/demandes\/(\d+)\/approuver$/.exec(chemin);
     if (methode === 'POST' && m) return await approuver(u, Number(m[1]));

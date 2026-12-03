@@ -43,3 +43,11 @@ Conséquences :
 - Le dépôt est public : les demandes y sont visibles (texte seulement, sans nom ni courriel).
 - Coût : environ 0,05 à 2 $ US de Claude par demande, AWS ≈ 0 $.
 - Mise en service et gestion des comptes : [runbook](../runbooks/configurer-espace-ti-joe.md).
+
+## Mise à jour du 3 décembre 2026 : répondre à Ti-Joe
+
+- Quand Ti-Joe pose une question (ou échoue), la carte de la demande affiche
+  « Répondre à Ti-Joe ». La réponse devient un commentaire `@ti-joe` dans le même ticket :
+  Ti-Joe garde le contexte de la demande initiale (route `POST /api/ti-joe/demandes/{n}/repondre`).
+- Seuls la personne qui a fait la demande et les approbateurs peuvent répondre.
+  Chaque réponse relance Ti-Joe et compte donc dans le quota quotidien.

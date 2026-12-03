@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { generateKeyPairSync, createSign } from 'node:crypto';
 import {
-  verifierJeton, extraireBranche, extrairePropositionPR, etatSuivi, resume, etatControles, corpsTicket,
+  verifierJeton, extraireBranche, extrairePropositionPR, etatSuivi, resume, etatControles, corpsTicket, corpsReponse, reponseEnAttente,
 } from './index.mjs';
 
 // Commentaire réel de Ti-Joe (ticket #2), avec sa branche et son lien « Create PR ».
@@ -67,4 +67,16 @@ test('vérification du jeton Cognito', async () => {
   assert.equal(await verifierJeton(`${h}.${falsifie}.${s}`, opts), null, 'charge modifiée');
   assert.equal(await verifierJeton('n.importe.quoi', opts), null);
   assert.equal(await verifierJeton(undefined, opts), null);
+});
+
+test('la réponse de l\'invité relance Ti-Joe dans le même ticket', () => {
+  const c = corpsReponse({ texte: 'Cherche dans Statistique Canada.\nAngle : flottes.', langue: 'fr', ref: 'abc' });
+  assert.ok(c.startsWith('@ti-joe'));
+  assert.ok(c.includes('> Angle : flottes.'));
+  assert.ok(!/@[\w.-]+\.\w+/.test(c));
+  const bot = { user: { type: 'Bot', login: 'claude[bot]' }, body: 'Claude finished' };
+  const invite = { user: { type: 'User', login: 'technorousseau' }, body: c };
+  assert.equal(reponseEnAttente([invite, bot]), false, 'ticket initial puis suivi');
+  assert.equal(reponseEnAttente([bot, invite]), true, 'réponse pas encore prise');
+  assert.equal(reponseEnAttente([bot, invite, bot]), false, 'Ti-Joe a repris');
 });

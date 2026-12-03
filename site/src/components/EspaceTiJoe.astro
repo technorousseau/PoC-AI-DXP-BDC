@@ -33,6 +33,10 @@ const textes = {
     envoi: 'Envoi en cours…',
     envoyee: 'Demande envoyée. Ti-Joe s’y met dans moins d’une minute.',
     publiee: 'Publié. Le site est mis à jour dans environ 2 minutes.',
+    repondre: 'Répondre à Ti-Joe',
+    etiquetteReponse: 'Votre réponse à Ti-Joe',
+    envoyerReponse: 'Envoyer la réponse',
+    reponseEnvoyee: 'Réponse envoyée. Ti-Joe reprend la demande dans moins d’une minute.',
     etats: {
       en_file: 'En attente de Ti-Joe',
       en_cours: 'Ti-Joe travaille',
@@ -53,6 +57,8 @@ const textes = {
       quota_global: 'La limite quotidienne de l’Espace est atteinte. Réessayez demain.',
       controles: 'Les contrôles automatiques ne sont pas encore tous réussis.',
       pas_pret: 'Cette demande n’est pas prête à publier.',
+      pas_question: 'Ti-Joe n’attend pas de réponse pour cette demande.',
+      introuvable: 'Demande introuvable.',
       service: 'Service indisponible. Réessayez dans un instant.',
       inconnue: 'Une erreur est survenue.',
     },
@@ -81,6 +87,10 @@ const textes = {
     envoi: 'Sending…',
     envoyee: 'Request sent. Ti-Joe will start in less than a minute.',
     publiee: 'Published. The site updates in about 2 minutes.',
+    repondre: 'Reply to Ti-Joe',
+    etiquetteReponse: 'Your reply to Ti-Joe',
+    envoyerReponse: 'Send reply',
+    reponseEnvoyee: 'Reply sent. Ti-Joe will pick up the request in less than a minute.',
     etats: {
       en_file: 'Waiting for Ti-Joe',
       en_cours: 'Ti-Joe is working',
@@ -101,6 +111,8 @@ const textes = {
       quota_global: 'The daily limit of the space has been reached. Please try again tomorrow.',
       controles: 'Not all automated checks have passed yet.',
       pas_pret: 'This request is not ready to publish.',
+      pas_question: 'Ti-Joe is not waiting for a reply on this request.',
+      introuvable: 'Request not found.',
       service: 'Service unavailable. Please try again shortly.',
       inconnue: 'Something went wrong.',
     },
@@ -169,5 +181,7 @@ const textes = {
   .espace__liste :global(.espace__texte) { white-space: pre-wrap; margin: 0 0 var(--poc-space-150); }
   .espace__liste :global(.espace__message) { white-space: pre-wrap; background: var(--poc-color-bg-surface-tertiary, #f5f5f5); padding: var(--poc-space-200); border-radius: var(--poc-border-radius-075); margin: 0 0 var(--poc-space-150); max-height: 18rem; overflow: auto; }
   .espace__liste :global(.espace__actions) { display: flex; flex-wrap: wrap; gap: var(--poc-space-200); align-items: center; }
+  .espace__liste :global(.espace__reponse) { display: grid; gap: var(--poc-space-150); justify-items: start; margin-top: var(--poc-space-200); width: 100%; }
+  .espace__liste :global(.espace__reponse textarea) { box-sizing: border-box; width: 100%; padding: var(--poc-space-200); border: var(--poc-border-width-input) solid var(--poc-color-input-border); border-radius: var(--poc-border-radius-075); background: var(--poc-color-input-bg-surface); color: var(--poc-color-text); font: inherit; line-height: 150%; resize: vertical; }
   .espace__liste :global(.espace__meta) { font-size: var(--taille-s); margin: 0 0 var(--poc-space-100); }
 </style>

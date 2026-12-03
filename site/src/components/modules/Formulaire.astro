@@ -1,0 +1,66 @@
+---
+/**
+ * Formulaire de campagne (ADR 0007). Envoyé à l'API de formulaires (type « campagne ») :
+ * DynamoDB, courriel de remerciement (SES) et relais vers HubSpot avec le nom de la
+ * campagne, la langue et le centre, pour segmenter les contacts dans HubSpot.
+ * Fonctionne sans JavaScript (formulaire HTML classique).
+ */
+import { t, type Langue } from '../../i18n/ui';
+import '../../styles/champs.css';
+
+type Champ = 'prenom' | 'nom' | 'entreprise' | 'telephone' | 'message';
+interface Props {
+  titre: string; texte?: string; campagne: string; champs: Champ[]; obligatoires: Champ[];
+  bouton?: string; langue: Langue; region: string;
+}
+const { titre, texte, campagne, champs, obligatoires, bouton, langue, region } = Astro.props;
+const ui = t(langue).formulaire;
+const autocomplete: Record<Champ | 'courriel', string> = {
+  prenom: 'given-name', nom: 'family-name', courriel: 'email', entreprise: 'organization', telephone: 'tel', message: 'off',
+};
+const types: Partial<Record<Champ | 'courriel', 'email' | 'tel'>> = { courriel: 'email', telephone: 'tel' };
+// Ordre d'affichage fixe, peu importe l'ordre dans l'en-tête de la page.
+const ordre: (Champ | 'courriel')[] = ['prenom', 'nom', 'courriel', 'entreprise', 'telephone', 'message'];
+const affiches = ordre.filter((c) => c === 'courriel' || champs.includes(c));
+const requis = (c: Champ | 'courriel') => c === 'courriel' || obligatoires.includes(c as Champ);
+const id = (c: string) => `${campagne}-${c}-${langue}`;
+---
+<section class="section section--alt" id={`formulaire-${campagne}`}>
+  <div class="conteneur formulaire">
+    <h2>{titre}</h2>
+    {texte && <p>{texte}</p>}
+    <form method="post" action="/api/formulaires/campagne" data-formulaire="campagne" data-campagne={campagne}>
+      <input type="hidden" name="langue" value={langue} />
+      <input type="hidden" name="page" value={Astro.url.pathname} />
+      <input type="hidden" name="campagne" value={campagne} />
+      <input type="hidden" name="centre" value={region} />
+      <div class="formulaire__grille">
+        {affiches.map((c) => (
+          <div class:list={['champ', { 'champ--large': c === 'message' }]}>
+            <label class="champ__libelle" for={id(c)}>
+              {ui.champs[c]}{!requis(c) && <span class="champ__facultatif"> ({ui.facultatif})</span>}
+            </label>
+            <div class="champ__groupe">
+              <div class="champ__enveloppe">
+                {c === 'message'
+                  ? <textarea class="champ__saisie" id={id(c)} name={c} maxlength="2000" required={requis(c)}></textarea>
+                  : <input class="champ__saisie" id={id(c)} name={c} type={types[c] ?? 'text'} autocomplete={autocomplete[c]} maxlength={c === 'courriel' ? 254 : 100} required={requis(c)} />}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="formulaire__consentement">{ui.consentement}</p>
+      <button class="bouton" type="submit">{bouton ?? ui.bouton}</button>
+    </form>
+    <p class="formulaire-merci" role="status" tabindex="-1" data-merci="campagne" hidden>{ui.merci}</p>
+  </div>
+</section>
+<script>
+  import '../../scripts/merci.ts';
+</script>
+<style>
+  .formulaire__grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--poc-space-200); max-width: 48rem; }
+  .champ--large { grid-column: 1 / -1; }
+  .formulaire__consentement { margin-top: var(--poc-space-200); font-size: var(--poc-text-body-sm-font-size); color: var(--poc-color-text-secondary); }
+</style>

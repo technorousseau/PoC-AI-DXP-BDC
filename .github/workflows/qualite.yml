@@ -90,6 +90,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Formulaires (validation, champs relayés à HubSpot)
+        run: node --test infra/lambda/formulaires/test.mjs
       - name: Espace Ti-Joe (jeton Cognito, suivi de Ti-Joe, contrôles)
         run: node --test infra/lambda/espace-ti-joe/test.mjs
       - name: Assistant du site (validation, corpus, sources citées)

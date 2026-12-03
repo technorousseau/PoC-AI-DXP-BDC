@@ -6,13 +6,12 @@
 import { DynamoDBClient, PutItemCommand } from '@aws-sdk/client-dynamodb';
 import { SESv2Client, SendEmailCommand } from '@aws-sdk/client-sesv2';
 import { randomUUID } from 'node:crypto';
+import { valider, champsHubspot } from './champs.mjs';
 
 const ddb = new DynamoDBClient({});
 const ses = new SESv2Client({});
 const TABLE = process.env.TABLE;
 const EXPEDITEUR = process.env.EXPEDITEUR;
-const TYPES = new Set(['infolettre', 'demande']);
-const COURRIEL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const SITE_URL = process.env.SITE_URL ?? '';
 const HUBSPOT_PORTAIL = process.env.HUBSPOT_PORTAIL ?? '';
 const HUBSPOT_FORMULAIRES = JSON.parse(process.env.HUBSPOT_FORMULAIRES || '{}');
@@ -36,17 +35,17 @@ function lireTemoin(event, nom) {
 }
 
 // Envoie le contact au formulaire HubSpot correspondant (s'il est configuré).
-export async function relayerHubspot({ type, courriel, page, hutk }) {
+export async function relayerHubspot({ type, valeurs, hutk }) {
   const formulaire = HUBSPOT_FORMULAIRES[type];
   if (!HUBSPOT_PORTAIL || !formulaire) return 'non-configure';
   const url = `https://${HUBSPOT_API_HOTE}/submissions/v3/integration/submit/${HUBSPOT_PORTAIL}/${formulaire}`;
-  const contexte = { pageUri: SITE_URL + page };
+  const contexte = { pageUri: SITE_URL + valeurs.page };
   if (hutk) contexte.hutk = hutk;
   try {
     const r = await fetch(url, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ fields: [{ objectTypeId: '0-1', name: 'email', value: courriel }], context: contexte }),
+      body: JSON.stringify({ fields: champsHubspot(type, valeurs), context: contexte }),
       signal: AbortSignal.timeout(3000),
     });
     if (!r.ok) { console.error('HubSpot', r.status, (await r.text()).slice(0, 300)); return 'echec'; }
@@ -66,31 +65,25 @@ function lireCorps(event) {
 
 export async function handler(event) {
   const type = event.pathParameters?.type;
-  if (!TYPES.has(type)) return reponse(404, { erreur: 'formulaire inconnu' });
 
   let donnees;
   try { donnees = lireCorps(event); } catch { return reponse(400, { erreur: 'corps invalide' }); }
-  const courriel = String(donnees.courriel ?? '').trim().toLowerCase();
-  const langue = donnees.langue === 'en' ? 'en' : 'fr';
-  if (!COURRIEL.test(courriel) || courriel.length > 254) return reponse(400, { erreur: 'courriel invalide' });
+  const { erreur, code, valeurs } = valider(type, donnees);
+  if (erreur) return reponse(code, { erreur });
+  const { courriel, langue } = valeurs;
 
   const id = randomUUID();
-  await ddb.send(new PutItemCommand({
-    TableName: TABLE,
-    Item: {
-      pk: { S: `${type}#${id}` },
-      type: { S: type },
-      courriel: { S: courriel },
-      langue: { S: langue },
-      centre: { S: String(donnees.centre ?? 'national').slice(0, 64) },
-      page: { S: String(donnees.page ?? '').slice(0, 512) },
-      recuLe: { S: new Date().toISOString() },
-    },
-  }));
+  const item = {
+    pk: { S: `${type}#${id}` },
+    type: { S: type },
+    recuLe: { S: new Date().toISOString() },
+  };
+  for (const [cle, v] of Object.entries(valeurs)) item[cle] = { S: v };
+  await ddb.send(new PutItemCommand({ TableName: TABLE, Item: item }));
 
-  const page = String(donnees.page ?? '').slice(0, 512);
-  const hubspot = await relayerHubspot({ type, courriel, page, hutk: lireTemoin(event, 'hubspotutk') });
-  console.log(JSON.stringify({ evenement: 'soumission', type, hubspot }));
+  const hubspot = await relayerHubspot({ type, valeurs, hutk: lireTemoin(event, 'hubspotutk') });
+  // Journal sans donnée personnelle : type, campagne et résultat du relais seulement.
+  console.log(JSON.stringify({ evenement: 'soumission', type, campagne: valeurs.campagne, hubspot }));
 
   if (EXPEDITEUR) {
     const m = MERCI[langue];
@@ -103,8 +96,9 @@ export async function handler(event) {
 
   // Formulaire HTML classique : retour vers la page d'origine avec confirmation.
   if (!String(event.headers?.['content-type'] ?? '').includes('application/json')) {
-    const retour = String(donnees.page || (langue === 'fr' ? '/fr/a-propos/' : '/en/about/'));
-    return { statusCode: 303, headers: { location: retour.startsWith('/') ? `${retour}?merci=1` : '/' } };
+    const retour = valeurs.page || (langue === 'fr' ? '/fr/a-propos/' : '/en/about/');
+    const ancre = type === 'campagne' ? `#formulaire-${valeurs.campagne}` : '';
+    return { statusCode: 303, headers: { location: retour.startsWith('/') && !retour.startsWith('//') ? `${retour}?merci=${type}${ancre}` : '/' } };
   }
   return reponse(201, { id });
 }

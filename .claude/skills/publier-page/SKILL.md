@@ -24,6 +24,13 @@ description: Créer ou mettre à jour une page du site en français et en anglai
    `region: <id du centre>` (ex. `burnaby`) : la page affiche directement ce centre dans
    le bloc régional, sans choix de centre ni variantes. Chemins : `campagnes/<cle>` (FR)
    et `campaigns/<cle>` (EN).
+   Si la campagne doit recueillir des contacts (propriété Notion « Formulaire » ou section
+   `## Formulaire`), ajoute le module `formulaire` avant l'infolettre, en FR et en EN, avec
+   la **même** `campagne` (la `cleTraduction`) et les champs demandés :
+   `{ type: formulaire, titre: …, texte: …, campagne: <cle>, champs: [prenom, nom, entreprise, telephone, message], obligatoires: [prenom, nom] }`.
+   Champs possibles : `prenom`, `nom`, `entreprise`, `telephone`, `message` (le courriel
+   est toujours demandé). Ne demande que ce qui est utile à la campagne (Loi 25). HubSpot
+   reçoit la campagne, la langue et le centre (`docs/runbooks/configurer-hubspot.md`).
 4. **Rédiger les deux langues.** Ton BDC : direct, concret, centré sur l'entrepreneur.
    Écriture inclusive en français comme sur bdc.ca (« entrepreneur.es »). Description
    ≤ 160 caractères. Chaque statistique a `source` et `date`.

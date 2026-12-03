@@ -43,6 +43,12 @@ modules:
   - type: regional
     titre: An electrification project? Talk it through with the {centre} team.
     texte: Whether you’re planning your first electric vehicle or a retrofit of your premises, the {centre} business centre team helps you see your options clearly.
+  - type: formulaire
+    titre: Let’s talk about your electrification project
+    texte: Leave us your contact information and the Vaughan business centre team will get in touch.
+    campagne: vaughan-transition-electrique
+    champs: [prenom, nom, entreprise, telephone, message]
+    obligatoires: [prenom, nom]
   - type: infolettre
     titre: Stay informed
     texte: Get business advice, articles and tools to grow your business, by email. You can withdraw your consent at any time.

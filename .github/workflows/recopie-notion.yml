@@ -42,14 +42,15 @@ jobs:
             echo "numero=$NUMERO"
             echo "url=$(jq -r .html_url pr.json)"
             echo "branche=$(jq -r .head.ref pr.json)"
-            echo "commit=$(jq -r .merge_commit_sha pr.json)"
           } >> "$GITHUB_OUTPUT"
           gh api "repos/${{ github.repository }}/pulls/$NUMERO/files?per_page=100" \
             --jq '.[] | select(.status != "removed") | .filename' > fichiers.txt
           cat fichiers.txt
+      # État actuel de main : le script de recopie et la version en ligne des pages
+      # (une ancienne PR relancée à la main ne contient pas forcément le script).
       - uses: actions/checkout@v4
         with:
-          ref: ${{ steps.pr.outputs.commit }}
+          ref: main
           path: depot
       - uses: actions/setup-node@v4
         with:
@@ -64,6 +65,7 @@ jobs:
           PR_URL: ${{ steps.pr.outputs.url }}
           PR_BRANCHE: ${{ steps.pr.outputs.branche }}
         run: |
+          set -o pipefail
           export FICHIERS="$(cat fichiers.txt)"
           node depot/site/scripts/recopie-notion.mjs | tee resultat.txt
           { echo "### Recopie Notion (PR $PR_NUMERO)"; echo; sed 's/^/- /' resultat.txt; } >> "$GITHUB_STEP_SUMMARY"

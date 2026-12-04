@@ -93,6 +93,9 @@ l'Espace Ti-Joe.
 5. Vérifier : Actions › **Recopie Notion** › **Run workflow**, numéro d'une PR déjà
    fusionnée (ex. 38). Le résumé de l'exécution liste les lignes créées ou mises à jour.
 
+La recopie prend toujours la version actuelle de la page sur `main` (la version en ligne),
+même quand on relance une ancienne PR.
+
 La source de données Contenus est inscrite par défaut dans le workflow; la variable de
 dépôt `NOTION_SOURCE_CONTENUS` permet d'en changer.
 

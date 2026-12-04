@@ -38,8 +38,11 @@ d'une PR venue de Notion, il fallait aussi repasser la ligne à « Publié » à
 - Plus de recopie manuelle; la base « Contenus » reflète tout ce qui est en ligne.
 - L'étape « Ti-Joe passe la ligne à Publié » du parcours Notion devient automatique.
 - Aucun coût : API Notion gratuite, aucun appel à Claude.
-- Le texte recopié est une copie de lecture : images (identifiants de la Médiathèque),
-  formulaires et tests A/B y sont résumés en une ligne.
+- Le texte recopié est une copie de lecture : formulaires et tests A/B y sont résumés en une
+  ligne. Les images de la Médiathèque (héros, cartes, image avec légende) apparaissent avec
+  leur nom, leur légende et un **aperçu** (mise à jour du 2026-12-03, demande de Martin).
+  L'aperçu est lu dans le dépôt GitHub public (`raw.githubusercontent.com`), car le site est
+  protégé par mot de passe; les images de la Médiathèque sont libres de droits pour le PoC.
 - Tests automatisés avec une API Notion simulée (`site/tests/recopie-notion.test.mjs`,
   dans `npm run test:content`).
 

@@ -101,3 +101,16 @@ test('menu fusionné : les lignes Approuvé passent à Publié avec le lien de l
   assert.equal(majs[0].corps.properties.Statut.status.name, 'Publié');
   assert.equal(majs[0].corps.properties['Lien de la PR'].url, 'https://github.com/x/y/pull/60');
 });
+
+test("images de la Médiathèque : aperçu dans Notion depuis le dépôt public", async () => {
+  const { urlApercu } = await import('../scripts/recopie-notion.mjs');
+  assert.equal(urlApercu('usine-fabrication'), 'https://raw.githubusercontent.com/technorousseau/PoC-AI-DXP-BDC/main/site/src/assets/medias/usine-fabrication.jpg');
+  assert.equal(urlApercu('inexistante'), null);
+  assert.equal(urlApercu('../secret'), null);
+  const blocs = blocsModule({ type: 'image', image: 'usine-fabrication', legende: 'Légende', format: '21/9' });
+  const image = blocs.find((b) => b.type === 'image');
+  assert.equal(image.image.external.url, urlApercu('usine-fabrication'));
+  assert.equal(image.image.caption[0].text.content, 'Légende');
+  const cartes = blocsModule({ type: 'cartes', titre: 'T', cartes: [{ titre: 'A', image: 'bureau-conseil' }, { titre: 'B' }] });
+  assert.equal(cartes.filter((b) => b.type === 'image').length, 1);
+});

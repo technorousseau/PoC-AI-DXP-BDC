@@ -96,8 +96,9 @@ Les pages publiées depuis l'Espace Ti-Joe, par `@ti-joe` dans un ticket ou par 
 manuelle sont recopiées dans la base **Contenus** à la fusion de la PR (workflow GitHub
 « Recopie Notion », [ADR 0021](../adr/0021-recopie-notion.md)) :
 
-- page absente de Notion : nouvelle ligne au statut **Publié**, avec le texte des modules
-  et une citation en tête qui indique d'où vient la page;
+- page absente de Notion : nouvelle ligne au statut **Publié**, avec le texte des modules,
+  un aperçu de chaque image de la Médiathèque utilisée, et une citation en tête qui indique
+  d'où vient la page;
 - page déjà dans Notion : la ligne passe à **Publié**; si le texte a été modifié ailleurs
   qu'en Notion, un commentaire Notion le signale (le texte Notion n'est jamais réécrit).
 

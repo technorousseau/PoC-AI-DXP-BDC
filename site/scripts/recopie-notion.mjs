@@ -89,13 +89,27 @@ const titre2 = (t) => bloc('heading_2', [seg(t)]);
 const puce = (...r) => bloc('bulleted_list_item', r);
 const lienSeg = (l) => seg(l.libelle, { url: l.url });
 
+/** Adresse publique d'une image de la Médiathèque (dépôt GitHub public; le site est protégé). */
+const DEPOT = process.env.GITHUB_REPOSITORY || 'technorousseau/PoC-AI-DXP-BDC';
+export function urlApercu(id) {
+  const fiche = join(RACINE, 'site/src/assets/medias', `${id}.yml`);
+  if (!/^[a-z0-9-]+$/.test(id) || !existsSync(fiche)) return null;
+  const fichier = /^fichier:\s*\.?\/?(\S+)/m.exec(readFileSync(fiche, 'utf8'))?.[1];
+  return fichier ? `https://raw.githubusercontent.com/${DEPOT}/main/site/src/assets/medias/${fichier}` : null;
+}
+/** Bloc image Notion (aperçu) pour une image de la Médiathèque, ou rien si elle est introuvable. */
+const apercu = (id, legende) => {
+  const url = urlApercu(id);
+  return url ? [{ object: 'block', type: 'image', image: { type: 'external', external: { url }, caption: [seg(legende ?? `Aperçu de l'image ${id} (Médiathèque)`)] } }] : [];
+};
+
 function cartes(liste) {
   return liste.map((c) => {
     const r = [seg(c.titre, { gras: true })];
     if (c.texte) r.push(seg(` : ${c.texte}`));
     if (c.image) r.push(seg(` (image : ${c.image})`));
-    return puce(...r);
-  });
+    return [puce(...r), ...(c.image ? apercu(c.image) : [])];
+  }).flat();
 }
 
 /** Un ou plusieurs blocs par module, dans le même esprit que le modèle « Nouvelle campagne ». */
@@ -106,7 +120,7 @@ export function blocsModule(m) {
         bloc('heading_1', [seg(m.titre)]),
         para(seg(m.accroche, { gras: true })),
         ...(m.intro ? [para(seg(m.intro))] : []),
-        ...(m.image ? [para(seg('Image : '), seg(m.image))] : []),
+        ...(m.image ? [para(seg('Image : '), seg(m.image)), ...apercu(m.image)] : []),
       ];
     case 'liens-rapides':
       return [titre2(m.titre), ...m.liens.map((l) => puce(lienSeg(l)))];
@@ -144,7 +158,12 @@ export function blocsModule(m) {
     case 'alerte':
       return [bloc('callout', [seg(m.texte), seg(' '), lienSeg(m.lien)])];
     case 'image':
-      return [para(seg('Image : ', { gras: true }), seg(m.image), ...(m.legende ? [seg(` (légende : ${m.legende})`)] : []))];
+      return [
+        titre2('Image avec légende'),
+        para(seg('Image : ', { gras: true }), seg(`${m.image} (Médiathèque) · format ${m.format ?? '16/9'}`)),
+        ...(m.legende ? [para(seg('Légende : ', { gras: true }), seg(m.legende))] : []),
+        ...apercu(m.image, m.legende),
+      ];
     default:
       return [];
   }

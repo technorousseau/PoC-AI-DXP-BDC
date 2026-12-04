@@ -12,7 +12,7 @@ interface Demande {
 interface Textes {
   connecte: string; restantes: string; aucune: string; chargement: string; approuver: string; confirmer: string;
   apercu: string; pr: string; par: string; vous: string; envoi: string; envoyee: string; publiee: string;
-  publication: string; publieeA: string; enLigneVers: string;
+  publication: string; publicationDetail: string; publieeA: string; enLigneVers: string;
   repondre: string; etiquetteReponse: string; envoyerReponse: string; reponseEnvoyee: string;
   etats: Record<Etat, string>; controles: Record<'ok' | 'en_cours' | 'echec', string>; erreurs: Record<string, string>;
 }
@@ -142,9 +142,16 @@ function demarrer(racine: HTMLElement) {
       b.addEventListener('click', async () => {
         if (!confirm(T.confirmer)) return;
         b.disabled = true;
+        window.clearTimeout(minuterie); // pas de rafraîchissement qui effacerait l'indicateur
         b.textContent = T.publication;
         b.setAttribute('aria-busy', 'true');
         dire(T.publication);
+        // Indicateur bien visible dans la carte même, dès le clic.
+        const suivi = element('p', undefined, 'espace__progression');
+        suivi.setAttribute('role', 'status');
+        suivi.append(element('span', undefined, 'espace__roue'), element('span', T.publicationDetail));
+        li.querySelector('.espace__progression')?.remove();
+        actions.before(suivi);
         try {
           await api(`demandes/${d.numero}/approuver`, { method: 'POST' });
           memoriserPublication(d.numero);
@@ -155,7 +162,10 @@ function demarrer(racine: HTMLElement) {
           avis?.scrollIntoView({ behavior: 'smooth', block: 'center' });
           avis?.focus({ preventScroll: true });
         } catch (e) {
-          erreur((e as { code?: string }).code);
+          const code = (e as { code?: string }).code;
+          erreur(code);
+          suivi.className = 'espace__progression espace__progression--erreur';
+          suivi.replaceChildren(element('span', `✗ ${T.erreurs[code ?? ''] ?? T.erreurs.inconnue}`));
           b.textContent = T.approuver; b.removeAttribute('aria-busy'); b.disabled = false;
         }
       });

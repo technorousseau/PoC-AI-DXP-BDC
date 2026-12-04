@@ -20,9 +20,17 @@ au menu et créer des sous-menus, par une simple demande.
   et rend le focus au bouton; un clic ailleurs ou le départ du focus le ferme. Sur mobile,
   la liste s'ouvre sous l'entrée plutôt qu'en surimpression. L'entrée est soulignée quand
   la page courante est dans son sous-menu. Aucune violation axe, sous-menu ouvert.
-- **Modification** : par une demande à Ti-Joe (Espace Ti-Joe, `@ti-joe` ou note dans une
-  page Notion), compétence `publier-page`, toujours par PR approuvée.
+- **Modification** : dans la base Notion « Menu du site » (voir plus bas), ou par une demande
+  à Ti-Joe (Espace Ti-Joe, `@ti-joe` ou note dans une page Notion), toujours par PR approuvée.
 - Premier sous-menu : **Campagnes** (Burnaby, Vaughan).
+- **Gestion dans Notion** (mise à jour du 2026-12-03, demande de Martin) : base **Menu du
+  site** sous la page de rédaction, une ligne par lien (libellés FR et EN, liens FR et EN,
+  « Sous-menu de », ordre, statut Brouillon › Approuvé › Publié, ou Retiré). La vérification
+  horaire de Ti-Joe (jours ouvrables, 8 h à 18 h) repère les lignes « Approuvé », régénère
+  `menu.json` avec `site/scripts/menu-depuis-notion.mjs` (qui refuse un parent absent, un
+  sous-menu de moins de 2 liens, un lien dans la mauvaise langue) et ouvre une PR. À la
+  fusion, le workflow « Recopie Notion » passe les lignes à « Publié ». Notion est la source
+  du menu : une modification directe de `menu.json` doit être reportée dans la base.
 
 ## Conséquences
 - Ajouter une page au menu ne demande aucun code : une ligne en FR, une en EN.

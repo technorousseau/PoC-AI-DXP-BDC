@@ -11,6 +11,9 @@
  *    que le texte du site a changé ailleurs. On ne réécrit jamais le texte d'une page Notion :
  *    il appartient aux rédacteurs.
  *
+ * Si la PR modifie le menu (site/src/data/menu.json), les lignes « Approuvé » de la base
+ * « Menu du site » passent à « Publié » (ADR 0022).
+ *
  * Sens unique : GitHub → Notion. Git reste la source publiée (ADR 0003).
  *
  * Variables : NOTION_TOKEN (secret, intégration interne), NOTION_SOURCE (identifiant de la
@@ -239,6 +242,18 @@ export async function recopier(fichier, { source, prNumero, prUrl, branche }) {
   return `mise à jour (Publié) : ${p.chemin} (${langue})`;
 }
 
+/** Menu fusionné : les lignes « Approuvé » de la base « Menu du site » passent à « Publié ». */
+export async function publierMenu({ source, prUrl }) {
+  const { results } = await notion(`/data_sources/${source}/query`, {
+    filter: { property: 'Statut', status: { equals: 'Approuvé' } },
+    page_size: 100,
+  });
+  for (const ligne of results) {
+    await notion(`/pages/${ligne.id}`, { properties: { Statut: { status: { name: 'Publié' } }, 'Lien de la PR': { url: prUrl } } }, 'PATCH');
+  }
+  return `menu : ${results.length} ligne(s) passée(s) à Publié`;
+}
+
 /* ---------- Point d'entrée ---------- */
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -247,9 +262,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.log('NOTION_TOKEN absent : recopie dans Notion désactivée (voir docs/runbooks/configurer-notion.md).');
     process.exit(0);
   }
-  const pages = pagesModifiees(FICHIERS.split('\n').map((f) => f.trim()).filter(Boolean)).filter((f) => existsSync(join(RACINE, f)));
-  if (pages.length === 0) {
-    console.log('Aucune page FR/EN modifiée : rien à recopier.');
+  const liste = FICHIERS.split('\n').map((f) => f.trim()).filter(Boolean);
+  const pages = pagesModifiees(liste).filter((f) => existsSync(join(RACINE, f)));
+  const menuModifie = liste.includes('site/src/data/menu.json') && Boolean(process.env.NOTION_SOURCE_MENU);
+  if (pages.length === 0 && !menuModifie) {
+    console.log('Aucune page FR/EN ni menu modifié : rien à recopier.');
     process.exit(0);
   }
   let erreurs = 0;
@@ -259,6 +276,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     } catch (e) {
       erreurs++;
       console.log(`::error file=${f}::${e.message}`);
+    }
+  }
+  if (menuModifie) {
+    try {
+      console.log(await publierMenu({ source: process.env.NOTION_SOURCE_MENU, prUrl: PR_URL }));
+    } catch (e) {
+      erreurs++;
+      console.log(`::error file=site/src/data/menu.json::${e.message}`);
     }
   }
   process.exit(erreurs ? 1 : 0);

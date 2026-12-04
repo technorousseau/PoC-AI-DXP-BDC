@@ -34,8 +34,9 @@ précédent est republié. Les versions S3 sont aussi conservées 30 jours.
 
 ## Ajouter une page au menu ou créer un sous-menu
 
-Le menu du haut est dans `site/src/data/menu.json` ([ADR 0022](../adr/0022-menu-et-sous-menus.md)).
-Demandez-le à Ti-Joe, dans l'Espace Ti-Joe ou dans « Notes pour Ti-Joe » d'une page Notion :
+Le menu du haut se gère dans la base Notion **Menu du site** ([mode d'emploi](configurer-notion.md#gérer-le-menu-du-site),
+[ADR 0022](../adr/0022-menu-et-sous-menus.md)). On peut aussi le demander à Ti-Joe, dans
+l'Espace Ti-Joe ou dans « Notes pour Ti-Joe » d'une page Notion :
 
 - « Ajoute la page À propos de la fusion au menu, après À propos. »
 - « Crée un sous-menu Annonces avec la page de la fusion et celle des campagnes. »

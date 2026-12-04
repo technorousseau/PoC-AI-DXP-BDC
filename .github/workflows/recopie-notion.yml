@@ -1,5 +1,6 @@
 # Recopie dans Notion (base « Contenus ») des pages publiées hors Notion :
-# Espace Ti-Joe, @ti-joe dans un ticket, PR manuelle (ADR 0021).
+# Espace Ti-Joe, @ti-joe dans un ticket, PR manuelle (ADR 0021), et passage à « Publié »
+# des lignes approuvées de la base « Menu du site » quand le menu change (ADR 0022).
 # Sens unique GitHub → Notion; Git reste la source publiée (ADR 0003).
 #
 # Inactif tant que le secret NOTION_TOKEN (intégration interne Notion) n'existe pas.
@@ -10,7 +11,7 @@ on:
   pull_request:
     types: [closed]
     branches: [main]
-    paths: ['site/src/content/pages/**']
+    paths: ['site/src/content/pages/**', 'site/src/data/menu.json']
   workflow_dispatch:
     inputs:
       pr:
@@ -61,6 +62,7 @@ jobs:
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           NOTION_SOURCE: ${{ vars.NOTION_SOURCE_CONTENUS || '42a6bc73-041a-8177-801d-000b628dfadb' }}
+          NOTION_SOURCE_MENU: ${{ vars.NOTION_SOURCE_MENU || '42c6bc73-041a-8198-a7ea-000bda5d8efe' }}
           PR_NUMERO: ${{ steps.pr.outputs.numero }}
           PR_URL: ${{ steps.pr.outputs.url }}
           PR_BRANCHE: ${{ steps.pr.outputs.branche }}

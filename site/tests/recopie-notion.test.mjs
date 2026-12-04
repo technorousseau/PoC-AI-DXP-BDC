@@ -90,3 +90,14 @@ test('page Notion sans lien de PR modifiée ailleurs : lien rempli et commentair
   assert.equal(maj.corps.properties['Lien de la PR'].url, 'https://github.com/x/y/pull/51');
   assert.ok(appels.some((a) => a.url.endsWith('/comments')));
 });
+
+test('menu fusionné : les lignes Approuvé passent à Publié avec le lien de la PR', async () => {
+  const { publierMenu } = await import('../scripts/recopie-notion.mjs');
+  const appels = simulerNotion([{ id: 'm1' }, { id: 'm2' }]);
+  const r = await publierMenu({ source: 'menu', prUrl: 'https://github.com/x/y/pull/60' });
+  assert.match(r, /2 ligne/);
+  const majs = appels.filter((a) => a.methode === 'PATCH');
+  assert.equal(majs.length, 2);
+  assert.equal(majs[0].corps.properties.Statut.status.name, 'Publié');
+  assert.equal(majs[0].corps.properties['Lien de la PR'].url, 'https://github.com/x/y/pull/60');
+});

@@ -50,3 +50,13 @@ province, il est aussi associé à `geo:CA-QC` : tout visiteur situé au Québec
 variante Montréal (Montréal, Laval, Longueuil, Brossard et Beloeil sont aussi déclarées par
 ville). Le nom et le titre du responsable sont ceux fournis par Martin pour l'essai. Après
 la fusion : **Infrastructure** > **appliquer**.
+
+## Addenda (2026-12-04) : centre de Québec
+Martin a demandé un 6e centre, Québec (1035, avenue Wilfrid-Pelletier, bureau 300, adresse
+publique de bdc.ca; numéro sans frais du Centre de solutions aux entreprises, comme pour
+Montréal). Il n'est associé qu'à des villes (Québec, Lévis, Sainte-Foy, Charlesbourg,
+Beauport, L'Ancienne-Lorette, Saint-Augustin-de-Desmaures) : la clé de ville prime sur
+`geo:CA-QC`, donc un visiteur de la région de Québec voit la variante Québec et le reste de
+la province garde Montréal. Le nom et le titre du responsable sont ceux fournis par Martin
+pour l'essai; avatar neutre en attendant son choix. Après la fusion : **Infrastructure** >
+**appliquer**.

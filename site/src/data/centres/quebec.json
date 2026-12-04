@@ -1,0 +1,10 @@
+{
+  "nom": { "fr": "Québec", "en": "Québec City" },
+  "province": "QC",
+  "adresse": {"fr": "1035, avenue Wilfrid-Pelletier, bureau 300, Québec (Québec)  G1W 0C5", "en": "1035 Wilfrid-Pelletier Ave., Suite 300, Québec, Quebec G1W 0C5"},
+  "telephone": "1-888-463-6232",
+  "bcm": { "nom": "Alain Cadorette", "titre": { "fr": "Spécialiste du monde gouvernemental", "en": "Government sector specialist" }, "avatar": "neutre" },
+  "geo": { "villes": ["CA-QC:quebec", "CA-QC:quebec-city", "CA-QC:levis", "CA-QC:sainte-foy", "CA-QC:charlesbourg", "CA-QC:beauport", "CA-QC:l-ancienne-lorette", "CA-QC:saint-augustin-de-desmaures"] },
+  "source": "https://www.bdc.ca/fr/centres-affaires/quebec/quebec",
+  "dateSource": "2026-12-04"
+}

@@ -9,7 +9,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "test:a11y": "node tests/a11y.mjs",
-    "test:content": "node tests/content.mjs && node --test tests/typographie.test.mjs tests/recopie-notion.test.mjs tests/menu-depuis-notion.test.mjs"
+    "test:content": "node tests/content.mjs && node --test tests/typographie.test.mjs tests/recopie-notion.test.mjs tests/menu-depuis-notion.test.mjs tests/medias-vers-notion.test.mjs"
   },
   "dependencies": {
     "@formbricks/js": "^5.3.0",

@@ -19,6 +19,8 @@ Décision : [ADR 0020](../adr/0020-mediatheque.md). Page : www.pocbdc.info/fr/me
    l'image (JPEG ou PNG, 2 000 px de large ou plus) et sa fiche YAML du même nom (modèle dans
    `LISEZMOI.md` du dossier). Ou demander à Ti-Joe d'ajouter la fiche dans une PR.
 3. Le build vérifie la fiche, convertit l'image en AVIF et WebP et l'ajoute à la Médiathèque.
+4. Après la fusion, le workflow « Médiathèque vers Notion » l'ajoute à la base Notion
+   « Médiathèque » (aperçu compris).
 
 ## Utiliser une image dans une page
 
@@ -31,7 +33,11 @@ L'identifiant d'une image est affiché sous son titre dans la page Médiathèque
 | Image d'une carte | dans `cartes` : `image: usine-fabrication` sur la carte | Cartes > « image : » sur la ligne |
 | Image avec légende, n'importe où | `{ type: image, image: usine-fabrication, legende: "…", format: 21/9 }` (16/9, 21/9, 4/3 ou 1/1) | Section « Image avec légende » |
 
-Le plus simple : bouton **Utiliser cette image** dans la Médiathèque. Il ouvre l'Espace
+Dans Notion, pas besoin de recopier l'identifiant : tapez `@` puis le nom de l'image à
+l'endroit voulu, elle vient de la base Notion « Médiathèque » (voir
+[configurer-notion.md](configurer-notion.md#choisir-une-image-de-la-médiathèque-dans-notion)).
+
+Le plus simple depuis le site : bouton **Utiliser cette image** dans la Médiathèque. Il ouvre l'Espace
 Ti-Joe avec une demande déjà remplie; il suffit d'indiquer la page et l'endroit. Ti-Joe
 ajoute l'image en français et en anglais dans une PR.
 

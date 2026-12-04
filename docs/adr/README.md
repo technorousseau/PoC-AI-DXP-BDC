@@ -26,3 +26,4 @@ remplace et on met le statut de l'ancien à « Remplacé par NNNN ».
 | [0018](0018-niveau-accessibilite.md) | Niveau d'accessibilité visé : WCAG 2.1 AA | Accepté |
 | [0019](0019-assistant-du-site.md) | Assistant du site (chatbot) propulsé par Claude | Accepté |
 | [0020](0020-mediatheque.md) | Médiathèque du site : DAM léger avec point focal | Accepté |
+| [0021](0021-recopie-notion.md) | Recopie automatique dans Notion des pages publiées hors Notion | Accepté |

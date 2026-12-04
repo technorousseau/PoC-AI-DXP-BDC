@@ -44,7 +44,8 @@ gras (**Titre :**, **Texte :**). La description SEO est en citation en haut de l
 4. Ti-Joe (compétence `publier-page`) lit la page avec le connecteur Notion, met à jour
    `site/src/content/pages/{fr,en}/…`, lance les contrôles et ouvre la PR. Il inscrit le
    lien dans **Lien de la PR**.
-5. Une personne approuve et fusionne la PR. Ti-Joe passe la ligne à **Publié**.
+5. Une personne approuve et fusionne la PR. La ligne passe à **Publié** automatiquement
+   (workflow « Recopie Notion », voir plus bas).
 
 ## Créer une campagne
 
@@ -63,8 +64,40 @@ Partagez la page « PoC bdc.ca : rédaction avec Ti-Joe » (bouton **Share**) en
 qu'invité. Le forfait gratuit accepte des invités; un forfait payant devient utile si
 beaucoup de personnes rédigent (ADR 0003).
 
-## Limite connue
+## Recopie automatique des pages publiées hors Notion
+
+Les pages publiées depuis l'Espace Ti-Joe, par `@ti-joe` dans un ticket ou par une PR
+manuelle sont recopiées dans la base **Contenus** à la fusion de la PR (workflow GitHub
+« Recopie Notion », [ADR 0021](../adr/0021-recopie-notion.md)) :
+
+- page absente de Notion : nouvelle ligne au statut **Publié**, avec le texte des modules
+  et une citation en tête qui indique d'où vient la page;
+- page déjà dans Notion : la ligne passe à **Publié**; si le texte a été modifié ailleurs
+  qu'en Notion, un commentaire Notion le signale (le texte Notion n'est jamais réécrit).
+
+C'est une copie de lecture, dans un seul sens (GitHub → Notion). Pour changer une page
+recopiée, modifiez-la dans Notion et passez-la à **Approuvé**, ou faites la demande dans
+l'Espace Ti-Joe.
+
+### Activation (une fois, par Martin)
+
+1. Sur <https://www.notion.so/profile/integrations>, **New integration** : nom
+   « Ti-Joe recopie », espace de travail du PoC, type **Internal**.
+2. Onglet **Capabilities** : cocher *Read content*, *Update content*, *Insert content*,
+   *Read comments* et *Insert comments*; *No user information*. Enregistrer.
+3. Onglet **Access** (ou, dans Notion, menu `•••` de la base **Contenus** › **Connections**) :
+   donner accès à la base **Contenus** seulement.
+4. Copier le jeton (*Internal Integration Secret*) et le coller directement dans GitHub :
+   dépôt › Settings › Secrets and variables › Actions › **New repository secret**, nom
+   `NOTION_TOKEN`. Ne jamais le coller dans une conversation ni dans un ticket.
+5. Vérifier : Actions › **Recopie Notion** › **Run workflow**, numéro d'une PR déjà
+   fusionnée (ex. 38). Le résumé de l'exécution liste les lignes créées ou mises à jour.
+
+La source de données Contenus est inscrite par défaut dans le workflow; la variable de
+dépôt `NOTION_SOURCE_CONTENUS` permet d'en changer.
+
+## Connecteur Notion et GitHub Actions
 
 Le connecteur Notion fonctionne dans le projet Claude. Ti-Joe dans GitHub Actions
-(`@ti-joe` dans un ticket) n'y a pas accès : il faudrait une intégration Notion interne
-et un secret `NOTION_TOKEN`, à ajouter seulement si le besoin se confirme.
+(`@ti-joe` dans un ticket) n'y a pas accès : il ne lit pas Notion. Seul le workflow de
+recopie écrit dans Notion, avec le jeton `NOTION_TOKEN`.

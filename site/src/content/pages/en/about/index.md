@@ -24,6 +24,10 @@ modules:
       - { libelle: Sustainability, url: https://www.bdc.ca/en/about/sustainability }
       - { libelle: Media room, url: https://www.bdc.ca/en/about/mediaroom }
       - { libelle: Corporate governance, url: https://www.bdc.ca/en/about/corporate-governance }
+  - type: image
+    image: bureau-conseil
+    legende: "Our teams advise entrepreneurs at every stage of their growth"
+    format: 21/9
   - type: cartes
     titre: What we can do for your business
     colonnes: 3

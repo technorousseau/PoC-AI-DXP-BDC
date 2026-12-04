@@ -31,3 +31,16 @@ bloque toute publication. Remettre `true` (ou supprimer) pour reprendre.
 
 Annulez la PR fautive (« Revert » dans GitHub) et fusionnez l'annulation : le site
 précédent est republié. Les versions S3 sont aussi conservées 30 jours.
+
+## Ajouter une page au menu ou créer un sous-menu
+
+Le menu du haut est dans `site/src/data/menu.json` ([ADR 0022](../adr/0022-menu-et-sous-menus.md)).
+Demandez-le à Ti-Joe, dans l'Espace Ti-Joe ou dans « Notes pour Ti-Joe » d'une page Notion :
+
+- « Ajoute la page À propos de la fusion au menu, après À propos. »
+- « Crée un sous-menu Annonces avec la page de la fusion et celle des campagnes. »
+- « Ajoute la campagne de Mississauga au sous-menu Campagnes. »
+
+Ti-Joe modifie le menu en français et en anglais et ouvre une PR avec un aperçu. Un
+sous-menu contient de 2 à 8 liens; un seul niveau de sous-menu.
+

@@ -12,15 +12,6 @@ export const ui = {
     menu: 'Menu',
     filAriane: "Fil d'Ariane",
     accueil: 'Accueil',
-    // Hors portée du PoC : les sections autres que « À propos » renvoient vers bdc.ca.
-    nav: [
-      { libelle: 'Financement', url: 'https://www.bdc.ca/fr/financement' },
-      { libelle: 'Consultation', url: 'https://www.bdc.ca/fr/consultation' },
-      { libelle: 'Industries', url: 'https://www.bdc.ca/fr/industries' },
-      { libelle: 'À propos', url: '/fr/a-propos/' },
-      { libelle: 'Carrières', url: 'https://www.bdc.ca/fr/carrieres' },
-      { libelle: 'Nous joindre', url: 'https://www.bdc.ca/fr/nous-joindre' },
-    ],
     pied: {
       apprendre: 'En apprendre plus',
       joindre: 'Nous joindre',
@@ -61,14 +52,6 @@ export const ui = {
     menu: 'Menu',
     filAriane: 'Breadcrumb',
     accueil: 'Home',
-    nav: [
-      { libelle: 'Financing', url: 'https://www.bdc.ca/en/financing' },
-      { libelle: 'Consulting', url: 'https://www.bdc.ca/en/consulting' },
-      { libelle: 'Industries', url: 'https://www.bdc.ca/en/industries' },
-      { libelle: 'About', url: '/en/about/' },
-      { libelle: 'Careers', url: 'https://www.bdc.ca/en/careers' },
-      { libelle: 'Contact us', url: 'https://www.bdc.ca/en/contact-us' },
-    ],
     pied: {
       apprendre: 'Learn more',
       joindre: 'Contact us',

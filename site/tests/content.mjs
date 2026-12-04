@@ -3,6 +3,7 @@
  * - chaque page a sa langue, un titre, une description et la balise noindex;
  * - chaque page FR/EN pointe vers une version dans l'autre langue qui existe (langues officielles);
  * - GTM est présent avec le mode de consentement « denied » par défaut, avant le chargeur;
+ * - chaque lien interne du menu du haut mène à une page qui existe;
  * - aucun texte de remplissage (lorem ipsum, TODO, XXX) n'est publié;
  * - normes de contenu BDC.ca (docs/normes-contenu.md) : images avec alt, titres sans saut de
  *   niveau, pas de <b>, ponctuation FR/EN. D'autres écarts sont signalés comme avertissements.
@@ -75,6 +76,18 @@ for (const f of (await readdir('src/data/experiences').catch(() => [])).filter((
     if (!a.includes(`data-experience="${cle}" data-variante="a"`)) erreurs.push(`test A/B ${cle} : ${url} ne signale pas la variante A`);
     if (!b.includes(`data-experience="${cle}" data-variante="b"`)) erreurs.push(`test A/B ${cle} : la variante B de ${url} ne se signale pas`);
     if (texteVisible(a) === texteVisible(b)) erreurs.push(`test A/B ${cle} : les variantes A et B de ${url} sont identiques`);
+  }
+}
+
+// Menu du haut (ADR 0022) : chaque lien interne mène à une page qui existe.
+const menu = JSON.parse(await readFile('src/data/menu.json', 'utf8'));
+for (const l of ['fr', 'en']) {
+  for (const e of menu[l]) {
+    for (const x of e.sousMenu ?? [e]) {
+      if (x.url.startsWith('/') && !(await access(join('dist', x.url, 'index.html')).then(() => true, () => false))) {
+        erreurs.push(`menu ${l} : « ${x.libelle} » pointe vers ${x.url}, page introuvable`);
+      }
+    }
   }
 }
 

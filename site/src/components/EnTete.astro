@@ -1,9 +1,13 @@
 ---
 import { t, type Langue } from '../i18n/ui';
+import { menuDe } from '../lib/menu';
 interface Props { langue: Langue; urlAutreLangue: string }
 const { langue, urlAutreLangue } = Astro.props;
 const ui = t(langue);
 const actif = Astro.url.pathname;
+const menu = menuDe(langue);
+/** Page courante (ou une de ses variantes régionales/A/B, qui gardent la même fin d'adresse). */
+const estActif = (url: string) => url.startsWith('/') && (actif.startsWith(url) || actif.endsWith(url.slice(3)));
 ---
 <header class="entete">
   <div class="conteneur entete__haut">
@@ -16,13 +20,60 @@ const actif = Astro.url.pathname;
     </div>
   </div>
   <nav class="entete__nav" aria-label={ui.menu}>
-    <ul class="conteneur">
-      {ui.nav.map((l) => (
-        <li><a href={l.url} aria-current={l.url.startsWith('/') && actif.startsWith(l.url) ? 'page' : undefined}>{l.libelle}</a></li>
-      ))}
+    <ul class="conteneur entete__menu">
+      {menu.map((e, i) =>
+        'sousMenu' in e ? (
+          <li class="entete__groupe">
+            <button type="button" class:list={['entete__ouvrir', { 'entete__ouvrir--actif': e.sousMenu.some((x) => estActif(x.url)) }]} aria-expanded="false" aria-controls={`sous-menu-${i}`}>
+              {e.libelle}
+              <svg class="entete__chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+            </button>
+            <ul class="entete__sous-menu" id={`sous-menu-${i}`} hidden>
+              {e.sousMenu.map((x) => (
+                <li><a href={x.url} aria-current={estActif(x.url) ? 'page' : undefined}>{x.libelle}</a></li>
+              ))}
+            </ul>
+          </li>
+        ) : (
+          <li><a href={e.url} aria-current={estActif(e.url) ? 'page' : undefined}>{e.libelle}</a></li>
+        ),
+      )}
     </ul>
   </nav>
 </header>
+<script>
+  // Sous-menus en divulgation (motif « disclosure » de l'APG ARIA) : un bouton ouvre la liste,
+  // un seul sous-menu ouvert à la fois, Échap le ferme et rend le focus au bouton,
+  // un clic ailleurs ou le départ du focus le ferme.
+  const boutons = [...document.querySelectorAll<HTMLButtonElement>('.entete__ouvrir')];
+  const fermer = (b: HTMLButtonElement) => {
+    b.setAttribute('aria-expanded', 'false');
+    document.getElementById(b.getAttribute('aria-controls')!)!.hidden = true;
+  };
+  for (const b of boutons) {
+    const liste = document.getElementById(b.getAttribute('aria-controls')!)!;
+    b.addEventListener('click', () => {
+      const ouvrir = b.getAttribute('aria-expanded') !== 'true';
+      boutons.forEach(fermer);
+      if (ouvrir) {
+        b.setAttribute('aria-expanded', 'true');
+        liste.hidden = false;
+      }
+    });
+    b.parentElement!.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') {
+        fermer(b);
+        b.focus();
+      }
+    });
+    b.parentElement!.addEventListener('focusout', (e) => {
+      if (!b.parentElement!.contains(e.relatedTarget as Node | null)) fermer(b);
+    });
+  }
+  document.addEventListener('click', (e) => {
+    for (const b of boutons) if (!b.parentElement!.contains(e.target as Node)) fermer(b);
+  });
+</script>
 <style>
   .entete { background: var(--poc-color-bg); color: var(--poc-color-text); border-bottom: var(--poc-border-width-012) solid var(--poc-color-border-secondary); }
   .entete a { color: var(--poc-color-text); text-decoration: none; }
@@ -33,5 +84,18 @@ const actif = Astro.url.pathname;
   .entete__outils { display: flex; gap: var(--esp-6); font-size: var(--taille-s); }
   .entete__nav { background: var(--poc-color-bg); }
   .entete__nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: var(--esp-1) var(--esp-6); margin: 0 auto; padding-block: var(--esp-2); font-size: var(--taille-s); font-weight: var(--poc-font-weight-450); }
+  .entete__menu > li { position: relative; }
+  .entete__ouvrir { display: inline-flex; align-items: center; gap: var(--esp-1); padding: 0; border: 0; background: none; color: var(--poc-color-text); font: inherit; cursor: pointer; }
+  .entete__ouvrir:hover { text-decoration: underline; }
+  .entete__ouvrir:focus-visible { outline: var(--poc-border-width-025) solid var(--poc-color-text-brand); outline-offset: 4px; }
+  .entete__ouvrir[aria-expanded='true'] .entete__chevron { transform: rotate(180deg); }
+  .entete__ouvrir--actif { text-decoration: underline; text-decoration-color: var(--poc-color-text-brand); text-decoration-thickness: var(--poc-border-width-025); text-underline-offset: 6px; }
+  .entete__nav .entete__sous-menu { position: absolute; z-index: 20; top: calc(100% + var(--esp-2)); left: calc(-1 * var(--esp-3)); display: block; width: max-content; min-width: 14rem; max-width: 24rem; margin: 0; padding: var(--esp-2) 0; background: var(--poc-color-bg); border: var(--poc-border-width-012) solid var(--poc-color-border-secondary); box-shadow: 0 4px 12px rgb(0 0 0 / 0.12); }
+  .entete__nav .entete__sous-menu[hidden] { display: none; }
+  .entete__sous-menu a { display: block; padding: var(--esp-2) var(--esp-3); }
+  @media (max-width: 40rem) {
+    .entete__nav .entete__sous-menu { position: static; box-shadow: none; border: 0; border-left: var(--poc-border-width-025) solid var(--poc-color-border-secondary); margin-top: var(--esp-1); min-width: 0; }
+    .entete__groupe { flex-basis: 100%; }
+  }
   .entete__nav [aria-current='page'] { text-decoration: underline; text-decoration-color: var(--poc-color-text-brand); text-decoration-thickness: var(--poc-border-width-025); text-underline-offset: 6px; }
 </style>

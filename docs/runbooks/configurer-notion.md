@@ -40,7 +40,7 @@ gras (**Titre :**, **Texte :**). La description SEO est en citation en haut de l
    Ti-Joe vérifie la base toutes les heures et traite chaque page « Approuvé » dont le
    « Lien de la PR » est vide. Une page incomplète (chiffre sans source, section vide)
    reçoit un commentaire Notion et repasse à « À réviser ». Cette tâche planifiée
-   (« Ti-Joe : pages Notion approuvées → PR ») se gère dans le projet Claude.
+   (« Ti-Joe : Notion (pages, menu, commentaires) ») se gère dans le projet Claude.
 4. Ti-Joe (compétence `publier-page`) lit la page avec le connecteur Notion, met à jour
    `site/src/content/pages/{fr,en}/…`, lance les contrôles et ouvre la PR. Il inscrit le
    lien dans **Lien de la PR**.
@@ -63,6 +63,30 @@ les cartes ou la section « Image avec légende » ([Médiathèque](mediatheque.
 Partagez la page « PoC bdc.ca : rédaction avec Ti-Joe » (bouton **Share**) en tant
 qu'invité. Le forfait gratuit accepte des invités; un forfait payant devient utile si
 beaucoup de personnes rédigent (ADR 0003).
+
+## Appeler Ti-Joe dans Notion
+
+Sur une page de la base **Contenus**, écrivez un commentaire qui commence par
+**« Ti-Joe : »** (bouton Commentaire, ou sélectionnez un passage puis Commenter) :
+
+- « Ti-Joe : propose 3 accroches pour le héros. »
+- « Ti-Joe : traduis cette page en anglais dans la page EN. »
+- « Ti-Joe : trouve 2 chiffres sourcés et datés sur l'électrification des PME. »
+
+Sur la page « PoC bdc.ca : rédaction avec Ti-Joe », une demande de modèle crée un nouveau
+modèle dans la base Contenus : « Ti-Joe : crée un modèle pour une page d'événement. »
+
+Ti-Joe répond dans la même discussion par un commentaire qui commence par « 🤖 Ti-Joe : »
+et, si on le lui demande, écrit dans la page. Il ne change jamais le statut, ne passe rien
+à Approuvé et n'ouvre aucune PR : la publication passe toujours par **Approuvé**, puis la
+PR approuvée par une personne. Il refuse et signale toute demande hors de ce cadre. Résolvez
+la discussion quand la réponse vous convient.
+
+Délai : la demande est traitée à la vérification horaire (jours ouvrables, 8 h à 18 h,
+heure de Toronto). Pour une réponse immédiate, utilisez l'Espace Ti-Joe.
+
+Note : Notion AI est un autre assistant (payant), qui ne connaît ni les règles du PoC ni le
+site.
 
 ## Gérer le menu du site
 

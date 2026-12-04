@@ -20,6 +20,8 @@ description: Créer ou mettre à jour une page du site en français et en anglai
 3. **Choisir le gabarit et les modules.** `accueil-section` pour une page d'accueil de
    section (modules), `article` pour du texte long (module `contenu` + corps Markdown).
    N'utilise que les modules définis dans `site/src/content.config.ts`.
+   Les images viennent uniquement de la Médiathèque, par identifiant (héros, cartes,
+   module `image`) : voir la compétence `gerer-images`. Un champ « Image » Notion vide = pas d'image.
    Une campagne pour un seul centre (propriété Notion « Centre » = un centre) reçoit
    `region: <id du centre>` (ex. `burnaby`) : la page affiche directement ce centre dans
    le bloc régional, sans choix de centre ni variantes. Chemins : `campagnes/<cle>` (FR)

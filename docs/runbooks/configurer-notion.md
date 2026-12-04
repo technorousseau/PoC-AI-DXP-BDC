@@ -49,11 +49,13 @@ gras (**Titre :**, **Texte :**). La description SEO est en citation en haut de l
 ## Créer une campagne
 
 Dans la base Contenus : flèche à côté de **New** › modèle **Nouvelle campagne**. Le modèle
-contient les sections Héros, Cartes, Impact, Bloc régional, Formulaire (contacts envoyés à
+contient les sections Héros, Cartes, Impact, Image avec légende, Bloc régional, Formulaire (contacts envoyés à
 HubSpot avec la campagne, la langue et le centre) et Infolettre, à remplir ou à
 supprimer. Le gabarit Notion « campagne » correspond au gabarit `accueil-section` du site
 (page à modules), sous `fr/campagnes/<cle>` et `en/campaigns/<cle>`. Si seule la version
 FR existe, Ti-Joe rédige la version EN et la signale à faire valider dans la PR.
+Les images s'indiquent par leur nom dans la Médiathèque (/fr/mediatheque/), dans le héros,
+les cartes ou la section « Image avec légende » ([Médiathèque](mediatheque.md)).
 
 ## Ajouter des rédacteurs
 

@@ -31,6 +31,10 @@ modules:
       - titre: Moderniser équipements et bâtiments
         texte: "Équipements plus efficaces, rénovation écoénergétique : planifiez des investissements rentables."
         lien: { libelle: En savoir plus, url: https://www.bdc.ca/fr/consultation }
+  - type: image
+    image: usine-fabrication
+    legende: "Équipements plus efficaces, bâtiments rénovés : chaque étape de votre transition peut être financée."
+    format: 21/9
   - type: regional
     titre: Un projet d’électrification? L’équipe de {centre} en parle avec vous.
     texte: Que vous prépariez l’achat d’un premier véhicule électrique ou la rénovation de vos locaux, l’équipe du centre d’affaires de {centre} vous aide à voir clair dans vos options.

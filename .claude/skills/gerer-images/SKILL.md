@@ -16,7 +16,11 @@ image, une fiche YAML du même nom, validée au build (`src/content.config.ts`) 
    droits sont inconnus. Aucune photo de personne réelle sans autorisation écrite.
 3. Le texte alternatif décrit l'image utilement, dans les deux langues (10 caractères et plus).
 4. Pour afficher une image dans une page, mets son identifiant (nom de la fiche sans `.yml`)
-   dans le champ `image` du module `heros`. Le build produit l'AVIF et le WebP; ne convertis
+   dans le champ `image` du module `heros`, dans le champ `image` d'une carte (`cartes`,
+   `tuiles`), ou dans un module `{ type: image, image: <id>, legende: "…", format: 16/9 }`
+   (formats : 16/9, 21/9, 4/3, 1/1). Fais-le en FR et en EN dans la même PR. Une demande
+   « Ajouter l'image … » vient du bouton « Utiliser cette image » de la Médiathèque : si la
+   page ou l'endroit n'est pas précisé, demande-le au lieu de deviner. Le build produit l'AVIF et le WebP; ne convertis
    jamais une image à la main.
 5. Demande de point focal (« Médiathèque: mettre le point focal de l'image … à x: …, y: … ») :
    modifie seulement la ligne `point_focal` de la fiche indiquée, vérifie que x et y sont entre

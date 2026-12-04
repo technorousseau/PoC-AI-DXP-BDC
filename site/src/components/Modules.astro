@@ -10,6 +10,7 @@ import Impact from './modules/Impact.astro';
 import Certification from './modules/Certification.astro';
 import Infolettre from './modules/Infolettre.astro';
 import Formulaire from './modules/Formulaire.astro';
+import ModuleImage from './modules/Image.astro';
 import Regional from './modules/Regional.astro';
 import Alerte from './modules/Alerte.astro';
 
@@ -22,8 +23,8 @@ const langue = page.data.langue;
   switch (m.type) {
     case 'heros': return <Heros {...m} langue={langue} />;
     case 'liens-rapides': return <LiensRapides {...m} />;
-    case 'cartes': return <Cartes {...m} />;
-    case 'tuiles': return <Cartes titre={m.titre} cartes={m.tuiles} variante="tuiles" colonnes={4} />;
+    case 'cartes': return <Cartes {...m} langue={langue} />;
+    case 'tuiles': return <Cartes titre={m.titre} cartes={m.tuiles} variante="tuiles" colonnes={4} langue={langue} />;
     case 'mission': return <Mission {...m} />;
     case 'impact': return <Impact {...m} langue={langue} />;
     case 'certification': return <Certification {...m} />;
@@ -31,6 +32,7 @@ const langue = page.data.langue;
     case 'formulaire': return <Formulaire {...m} langue={langue} region={page.data.region} />;
     case 'regional': return <Regional {...m} langue={langue} centre={centre} fixe={page.data.region !== 'national'} />;
     case 'alerte': return <Alerte {...m} langue={langue} />;
+    case 'image': return <ModuleImage {...m} langue={langue} />;
     case 'contenu': return <div class="section conteneur prose"><Content /></div>;
   }
 })}

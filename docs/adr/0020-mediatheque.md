@@ -22,6 +22,10 @@ avait remplacé Digizuite par un dossier Git, sans interface ni recadrage.
 - **Enregistrement par Ti-Joe** : l'éditeur prépare la demande dans l'Espace Ti-Joe, qui
   ouvre une PR (compétence `gerer-images`). Rien ne change sans approbation.
 - **Expiration** : une image expirée n'est plus affichée sur le site.
+- **Utilisation dans les pages** (mise à jour du 2026-12-03, demande de Martin) : par
+  identifiant, dans le héros, dans les cartes et dans le module `image` (légende, format
+  16/9, 21/9, 4/3 ou 1/1). Bouton « Utiliser cette image » dans la Médiathèque vers une
+  demande préremplie à Ti-Joe; champ Image dans le modèle Notion de campagne.
 - Premier usage : image du héros de la campagne Burnaby (illustration générée pour le PoC,
   sans personne).
 

@@ -20,6 +20,8 @@ const T = fr
       x: 'Horizontal (%)', y: 'Vertical (%)', apercus: 'Aperçus des recadrages', large: 'Bannière 16:9', carre: 'Carré 1:1', portrait: 'Portrait 4:5',
       envoyer: 'Demander à Ti-Joe d’enregistrer', copier: 'Copier la ligne YAML', copie: 'Copié', fermer: 'Fermer', ajouter: 'Ajouter une image',
       ajouterTexte: 'Déposez l’image et sa fiche YAML dans le dossier site/src/assets/medias/ du dépôt GitHub (glisser-déposer), ou demandez à Ti-Joe dans une PR.',
+      utiliser: 'Utiliser cette image', utiliserAide: 'Ouvre une demande à Ti-Joe déjà remplie : précisez la page et l’endroit.',
+      demandeUtiliser: (id: string) => `Ajouter l’image « ${id} » de la Médiathèque à la page : [nom ou adresse de la page], comme [image du héros / image d’une carte / image avec légende : texte de la légende], en français et en anglais.`,
       demande: (id: string, x: number, y: number) => `Médiathèque: mettre le point focal de l’image « ${id} » à x: ${x}, y: ${y} (fichier site/src/assets/medias/${id}.yml).`,
     }
   : {
@@ -30,6 +32,8 @@ const T = fr
       x: 'Horizontal (%)', y: 'Vertical (%)', apercus: 'Crop previews', large: 'Banner 16:9', carre: 'Square 1:1', portrait: 'Portrait 4:5',
       envoyer: 'Ask Ti-Joe to save it', copier: 'Copy the YAML line', copie: 'Copied', fermer: 'Close', ajouter: 'Add an image',
       ajouterTexte: 'Drop the image and its YAML file into the site/src/assets/medias/ folder of the GitHub repository (drag and drop), or ask Ti-Joe in a PR.',
+      utiliser: 'Use this image', utiliserAide: 'Opens a prefilled request to Ti-Joe: say which page and where.',
+      demandeUtiliser: (id: string) => `Add the media library image "${id}" to the page: [page name or address], as [hero image / card image / image with caption: caption text], in English and French.`,
       demande: (id: string, x: number, y: number) => `Media library: set the focal point of image "${id}" to x: ${x}, y: ${y} (file site/src/assets/medias/${id}.yml).`,
     };
 
@@ -76,7 +80,10 @@ const exemples = Object.fromEntries(medias.map(({ m }) => [m.id, T.demande(m.id,
           </dl>
           {expiree && <p class="fiche__alerte fiche__alerte--expiree">{T.expiree}</p>}
           {bientot && <p class="fiche__alerte">{T.bientot}</p>}
-          <button type="button" class="bouton bouton--outline" data-modifier>{T.modifier}<span class="visuellement-cache"> : {m.data.titre}</span></button>
+          <div class="fiche__actions">
+            {!expiree && <a class="bouton bouton--primaire" href={`/${langue}/ti-joe/?demande=${encodeURIComponent(T.demandeUtiliser(m.id))}`} title={T.utiliserAide}>{T.utiliser}<span class="visuellement-cache"> : {m.data.titre}</span></a>}
+            <button type="button" class="bouton bouton--outline" data-modifier>{T.modifier}<span class="visuellement-cache"> : {m.data.titre}</span></button>
+          </div>
         </div>
       </li>
     ))}
@@ -145,7 +152,7 @@ const exemples = Object.fromEntries(medias.map(({ m }) => [m.id, T.demande(m.id,
   .fiche__meta dd { margin: 0; }
   .fiche__alerte { margin: 0; padding: var(--esp-1) var(--esp-2); background: var(--poc-color-bg-surface-info); font-size: var(--taille-s); }
   .fiche__alerte--expiree { background: var(--poc-color-bg-fill-brand-active); color: var(--poc-color-text-inverse); }
-  .fiche .bouton { margin-top: auto; align-self: flex-start; }
+  .fiche__actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: var(--esp-2); }
   .mediatheque__ajout { margin-top: var(--esp-12); max-width: 48rem; }
   .editeur { width: min(72rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: var(--esp-6); border: 1px solid var(--poc-color-border-secondary); color: var(--poc-color-text); }
   .editeur::backdrop { background: rgb(0 0 0 / 0.5); }

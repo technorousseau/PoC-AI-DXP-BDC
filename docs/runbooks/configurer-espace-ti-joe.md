@@ -30,6 +30,10 @@ sequenceDiagram
 
 - Le mot de passe partagé du site donne accès à la page. Faire une demande exige un
   compte personnel : groupe `publieurs` (demander) ou `approbateurs` (demander et publier).
+- Après le clic sur « Approuver et publier » (et la confirmation), le bouton affiche
+  « Publication en cours… », puis la carte de la demande montre un encadré « ✓ Approuvé et
+  publié à 12 h 52. Le site sera à jour vers 12 h 54. », mis en vue automatiquement. Cet
+  encadré reste 30 minutes dans le navigateur de la personne qui a publié.
 - Chaque demande et chaque approbation est consignée dans la table DynamoDB
   `pocbdc-demandes-ti-joe` (qui, quand, quoi). GitHub ne reçoit que le texte de la demande,
   parce que le dépôt est public.

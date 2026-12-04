@@ -12,6 +12,7 @@ interface Demande {
 interface Textes {
   connecte: string; restantes: string; aucune: string; chargement: string; approuver: string; confirmer: string;
   apercu: string; pr: string; par: string; vous: string; envoi: string; envoyee: string; publiee: string;
+  publication: string; publieeA: string; enLigneVers: string;
   repondre: string; etiquetteReponse: string; envoyerReponse: string; reponseEnvoyee: string;
   etats: Record<Etat, string>; controles: Record<'ok' | 'en_cours' | 'echec', string>; erreurs: Record<string, string>;
 }
@@ -128,6 +129,8 @@ function demarrer(racine: HTMLElement) {
     li.append(element('p', `${T.par} ${d.demandeur === 'vous' ? T.vous : d.demandeur} · ${date}`, 'espace__meta'));
     li.append(element('p', d.texte, 'espace__texte'));
     if (d.message) li.append(element('p', d.message, 'espace__message'));
+    const publieeA = d.etat === 'publie' ? publications()[d.numero] : undefined;
+    if (publieeA && Date.now() - publieeA < 30 * 60 * 1000) li.append(avisPublication(d.numero, publieeA));
     const actions = element('div', undefined, 'espace__actions');
     if (d.apercu && d.etat !== 'publie') actions.append(lien(d.apercu, T.apercu));
     if (d.lienPR) actions.append(lien(d.lienPR, T.pr));
@@ -139,8 +142,22 @@ function demarrer(racine: HTMLElement) {
       b.addEventListener('click', async () => {
         if (!confirm(T.confirmer)) return;
         b.disabled = true;
-        try { await api(`demandes/${d.numero}/approuver`, { method: 'POST' }); dire(T.publiee); await rafraichir(); }
-        catch (e) { erreur((e as { code?: string }).code); b.disabled = false; }
+        b.textContent = T.publication;
+        b.setAttribute('aria-busy', 'true');
+        dire(T.publication);
+        try {
+          await api(`demandes/${d.numero}/approuver`, { method: 'POST' });
+          memoriserPublication(d.numero);
+          dire(T.publiee);
+          await rafraichir();
+          // Amener la confirmation à l'écran : le message du haut de page peut être hors de vue.
+          const avis = liste.querySelector<HTMLElement>(`[data-publiee="${d.numero}"]`);
+          avis?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          avis?.focus({ preventScroll: true });
+        } catch (e) {
+          erreur((e as { code?: string }).code);
+          b.textContent = T.approuver; b.removeAttribute('aria-busy'); b.disabled = false;
+        }
       });
       actions.append(b);
     }
@@ -148,6 +165,23 @@ function demarrer(racine: HTMLElement) {
     // Ti-Joe a posé une question (ou a échoué) : la personne répond dans la même conversation.
     if (['repondu', 'echec'].includes(d.etat) && (d.demandeur === 'vous' || peutApprouver)) li.append(formulaireReponse(d));
     return li;
+  }
+
+  // Publications faites depuis ce navigateur (30 minutes) : confirmation visible dans la carte.
+  function publications(): Record<number, number> {
+    try { return JSON.parse(sessionStorage.getItem(`${CLE}-publiees`) ?? '{}'); } catch { return {}; }
+  }
+
+  function memoriserPublication(numero: number) {
+    try { sessionStorage.setItem(`${CLE}-publiees`, JSON.stringify({ ...publications(), [numero]: Date.now() })); } catch { /* stockage indisponible */ }
+  }
+
+  function avisPublication(numero: number, quand: number) {
+    const heure = (t: number) => new Date(t).toLocaleTimeString(langue === 'fr' ? 'fr-CA' : 'en-CA', { hour: 'numeric', minute: '2-digit' });
+    const avis = element('p', `✓ ${T.publieeA} ${heure(quand)}. ${T.enLigneVers} ${heure(quand + 2 * 60 * 1000)}.`, 'espace__publiee');
+    avis.dataset.publiee = String(numero);
+    avis.tabIndex = -1;
+    return avis;
   }
 
   function formulaireReponse(d: Demande) {

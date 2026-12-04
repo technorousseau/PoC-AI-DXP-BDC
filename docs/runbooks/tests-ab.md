@@ -5,12 +5,20 @@ Décision : [ADR 0004](../adr/0004-tests-ab-growthbook.md). La variante est choi
 
 ## Mise en place (une seule fois)
 
+État au 3 décembre 2026 : test `vaughan-accroche` actif au CDN, liaison BigQuery (projet
+`pocbdc-ab`) et balises GTM faites. Reste : compte de service et GrowthBook, après le premier
+export (l'ensemble `analytics_<numéro>` apparaît le lendemain de la liaison).
+
+Ordre conseillé : 1, 4 (GTM, pour que les événements entrent tout de suite), puis 2 et 3.
+
 ### 1. Export GA4 vers BigQuery (bac à sable gratuit)
 1. console.cloud.google.com, avec le compte qui gère GA4 : créer un projet (ex. `pocbdc-ab`).
    Aucune carte de crédit : le projet reste en mode bac à sable.
 2. GA4 > Administration > Liens vers les produits > **Liens BigQuery** > Associer :
    choisir le projet, emplacement **Montréal (northamerica-northeast1)**, fréquence
-   **Quotidienne** (la diffusion continue demande la facturation).
+   **Quotidienne** (la diffusion continue demande la facturation). Ne pas cocher « Données
+   utilisateur » : GrowthBook lit seulement les événements, et c'est moins de données
+   personnelles.
 3. Les données arrivent le lendemain dans l'ensemble `analytics_<numéro de propriété>`.
    Bac à sable : tables conservées 60 jours, assez pour le PoC.
 

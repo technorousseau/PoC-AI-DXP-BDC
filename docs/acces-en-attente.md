@@ -1,6 +1,6 @@
 # Accès et informations en attente
 
-Mis à jour le 3 décembre 2026.
+Mis à jour le 3 décembre 2026 (soir).
 
 | Besoin | Pour quoi | Qui | État |
 |---|---|---|---|
@@ -8,9 +8,9 @@ Mis à jour le 3 décembre 2026.
 | Compte AWS : rôle IAM pour Terraform, budget autorisé | Créer l'infrastructure | Martin / TI | reçu; infrastructure créée le 2 décembre 2026 (54 ressources) |
 | Domaine `pocbdc.info` : accès au registraire | Déléguer le DNS vers Route 53 (registraire : GoDaddy) | Martin | fait le 2 décembre 2026 |
 | Accès éditeur au conteneur GTM `GTM-NJNQQWKJ` (ou étapes clic par clic) | Balises GA4, Clarity, événements | Martin | en cours (étapes clic par clic) |
-| Export GA4 → BigQuery (bac à sable) et compte de service en lecture | Résultats A/B dans GrowthBook | Martin | en attente ([étapes](runbooks/tests-ab.md)) |
+| Export GA4 → BigQuery (bac à sable) et compte de service en lecture | Résultats A/B dans GrowthBook | Martin | liaison faite le 3 décembre 2026 (projet `pocbdc-ab`, Montréal, export quotidien des événements seulement); compte de service à créer ([étapes](runbooks/tests-ab.md)) |
 | Compte GrowthBook (gratuit) relié à BigQuery | Analyse des tests A/B | Martin | en attente |
-| Balises GTM `experiment_viewed` et `formulaire_envoye` | Mesure des tests A/B | Martin | en attente ([étapes](runbooks/tests-ab.md#4-gtm-conteneur-gtm-njnqqwkj)) |
+| Balises GTM `experiment_viewed` et `formulaire_envoye` | Mesure des tests A/B | Martin | publiées le 3 décembre 2026 |
 | Espace Notion + connecteur Notion dans Claude | Rédaction dans le wiki | Martin | fait (2026-12-02) |
 | Clé API Anthropic (crédits prépayés) dans le secret `ANTHROPIC_API_KEY` | Déclencheur `@ti-joe` | Martin | reçu (2 décembre 2026) |
 | Choix des 3 à 5 centres pilotes et de leurs BCM | Étape 3 | Réseau des centres | reçu (Martin, 2 décembre 2026) : Burnaby, Kitchener-Waterloo, Mississauga, Vaughan |

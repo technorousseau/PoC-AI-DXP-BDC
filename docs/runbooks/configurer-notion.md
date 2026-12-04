@@ -64,6 +64,32 @@ Partagez la page « PoC bdc.ca : rédaction avec Ti-Joe » (bouton **Share**) en
 qu'invité. Le forfait gratuit accepte des invités; un forfait payant devient utile si
 beaucoup de personnes rédigent (ADR 0003).
 
+## Gérer le menu du site
+
+La base **Menu du site** (sous la page de rédaction, source de données
+`collection://42c6bc73-041a-8198-a7ea-000bda5d8efe`) contient le menu du haut, une ligne par
+lien ([ADR 0022](../adr/0022-menu-et-sous-menus.md)) :
+
+| Propriété | Rôle |
+|---|---|
+| Libellé FR / Libellé EN | texte du lien dans chaque langue |
+| Lien FR / Lien EN | `/fr/…/` et `/en/…/` pour une page du site, ou `https://…`; vide pour une entrée qui ouvre un sous-menu |
+| Sous-menu de | libellé FR de l'entrée parente; vide = premier niveau |
+| Ordre | position (10, 20, 30…) au premier niveau ou dans le sous-menu |
+| Statut | Brouillon (pas encore au menu) › Approuvé › Publié; Retiré = enlevé du menu |
+
+Pour modifier le menu :
+1. Ajoutez, modifiez ou passez à **Retiré** les lignes voulues (un sous-menu compte de 2 à
+   8 liens; un seul niveau).
+2. Passez les lignes modifiées à **Approuvé**.
+3. À la vérification horaire (jours ouvrables, 8 h à 18 h), Ti-Joe régénère le menu FR et EN
+   et ouvre une PR avec un aperçu. Une erreur (parent introuvable, lien dans la mauvaise
+   langue, libellé manquant) devient un commentaire Notion et la ligne repasse à Brouillon.
+4. À la fusion, les lignes passent à **Publié**.
+
+Le menu entier est reconstruit à partir des lignes **Approuvé** et **Publié** : une ligne
+en Brouillon n'apparaît pas encore, une ligne Retiré disparaît.
+
 ## Recopie automatique des pages publiées hors Notion
 
 Les pages publiées depuis l'Espace Ti-Joe, par `@ti-joe` dans un ticket ou par une PR

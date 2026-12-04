@@ -44,7 +44,10 @@ description: Créer ou mettre à jour une page du site en français et en anglai
    `site/src/data/menu.json` en FR **et** en EN, à la même position : une entrée a soit
    `url`, soit `sousMenu` (2 à 8 liens). Le build refuse un menu FR et EN de structures
    différentes, et le contrôle de contenu refuse un lien interne vers une page absente.
-   Ne retire ni ne renomme une entrée existante sans que la demande le dise.
+   Ne retire ni ne renomme une entrée existante sans que la demande le dise. Le menu est
+   aussi géré dans la base Notion « Menu du site » : signale dans la PR qu'il faut y
+   reporter le changement (ou fais-le avec le connecteur Notion, ligne au statut Publié
+   après la fusion).
 5. **Vérifier.** `cd site && npx astro check && npm run build && npm run test:content`.
 6. **Ouvrir la PR** sur une branche `ti-joe/<cle>-<date>` avec : résumé, liens d'aperçu
    FR/EN, points à faire valider (traduction, chiffres), et « Compétence : publier-page ».

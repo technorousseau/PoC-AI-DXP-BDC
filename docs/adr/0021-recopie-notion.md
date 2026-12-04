@@ -29,6 +29,8 @@ d'une PR venue de Notion, il fallait aussi repasser la ligne à « Publié » à
   « Contenus », avec lecture, modification, insertion de contenu et commentaires. Son jeton
   est dans le secret GitHub `NOTION_TOKEN`, saisi directement par Martin. Sans ce secret,
   le workflow ne fait rien.
+- Quand une PR modifie le menu, les lignes « Approuvé » de la base « Menu du site » passent
+  aussi à « Publié » (ADR 0022).
 - Une PR déjà fusionnée peut être recopiée à la demande (Actions › Recopie Notion › Run
   workflow, numéro de la PR).
 

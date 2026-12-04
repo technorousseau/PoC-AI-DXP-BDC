@@ -55,8 +55,27 @@ HubSpot avec la campagne, la langue et le centre) et Infolettre, à remplir ou �
 supprimer. Le gabarit Notion « campagne » correspond au gabarit `accueil-section` du site
 (page à modules), sous `fr/campagnes/<cle>` et `en/campaigns/<cle>`. Si seule la version
 FR existe, Ti-Joe rédige la version EN et la signale à faire valider dans la PR.
-Les images s'indiquent par leur nom dans la Médiathèque (/fr/mediatheque/), dans le héros,
-les cartes ou la section « Image avec légende » ([Médiathèque](mediatheque.md)).
+Les images se choisissent dans la base Notion **Médiathèque** (voir plus bas) ou par leur nom
+dans la Médiathèque du site (/fr/mediatheque/), pour le héros, les cartes ou la section
+« Image avec légende » ([Médiathèque](mediatheque.md)).
+
+## Choisir une image de la Médiathèque dans Notion
+
+La base **Médiathèque** (sous la page « PoC bdc.ca : rédaction avec Ti-Joe ») montre toutes
+les images du site, avec leur aperçu (vue Galerie), leurs textes alternatifs FR/EN, leurs
+droits et leur date d'expiration. Elle est recopiée automatiquement du dépôt : ne la modifiez
+pas dans Notion.
+
+1. Dans la page de Contenus, à l'endroit de l'image (héros, carte ou section « Image avec
+   légende »), tapez `@` puis le nom de l'image (ex. `@usine-fabrication`) et choisissez-la.
+2. Facultatif : ajoutez-la aussi à la propriété **Images** de la page. Côté Médiathèque, la
+   colonne « Utilisée dans » montre alors les pages qui s'en servent.
+3. Ti-Joe lit l'identifiant de l'image mentionnée au moment de la PR.
+
+Une image au statut « Retirée du site » n'existe plus dans le dépôt : ne l'utilisez pas.
+Pour ajouter une image, passez par la Médiathèque du site ou par Ti-Joe; elle apparaît dans
+Notion après la fusion de la PR (workflow « Médiathèque vers Notion », relançable à la main
+dans l'onglet Actions).
 
 ## Ajouter des rédacteurs
 

@@ -23,6 +23,9 @@ description: Créer ou mettre à jour une page du site en français et en anglai
    N'utilise que les modules définis dans `site/src/content.config.ts`.
    Les images viennent uniquement de la Médiathèque, par identifiant (héros, cartes,
    module `image`) : voir la compétence `gerer-images`. Un champ « Image » Notion vide = pas d'image.
+   Dans Notion, une image est souvent une mention d'une ligne de la base « Médiathèque » (ou
+   la propriété « Images ») : l'identifiant est le titre (« Identifiant ») de cette ligne.
+   Refuse une image au statut « Retirée du site » et signale-le.
    Une campagne pour un seul centre (propriété Notion « Centre » = un centre) reçoit
    `region: <id du centre>` (ex. `burnaby`) : la page affiche directement ce centre dans
    le bloc régional, sans choix de centre ni variantes. Chemins : `campagnes/<cle>` (FR)

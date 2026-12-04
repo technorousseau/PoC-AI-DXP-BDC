@@ -139,7 +139,7 @@ avec la police du système.
 | Courriel de remerciement | Amazon SES | [0008](adr/0008-courriel-ses-sondages-formbricks.md) |
 | Sondages (Qualtrics) | Formbricks (gratuit, après consentement) | [0008](adr/0008-courriel-ses-sondages-formbricks.md) |
 | Autodiagnostics (Alchemer) | À choisir : Formbricks (logique, variables) ou module natif relié à HubSpot | à venir ([en attente](acces-en-attente.md)) |
-| DAM (Digizuite) | Médiathèque du site : fiches YAML validées, AVIF/WebP automatiques, point focal | [0009](adr/0009-recherche-et-medias.md), [0020](adr/0020-mediatheque.md) |
+| DAM (Digizuite) | Médiathèque du site : fiches YAML validées, AVIF/WebP automatiques, point focal; recopiée dans la base Notion « Médiathèque » pour choisir une image à même Notion | [0009](adr/0009-recherche-et-medias.md), [0020](adr/0020-mediatheque.md) |
 | Clavardage (Genesys aujourd'hui) | Assistant du site : Claude répond avec le contenu publié | [0019](adr/0019-assistant-du-site.md) |
 | Recherche | Pagefind (index statique) | [0009](adr/0009-recherche-et-medias.md) |
 | Suivi des appels | Événements GA4 sur clic-pour-appeler | [0010](adr/0010-suivi-appels-ga4.md) |

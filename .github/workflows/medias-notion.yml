@@ -1,0 +1,37 @@
+# Recopie la Médiathèque du dépôt dans la base Notion « Médiathèque » (ADR 0020), pour que
+# les rédacteurs choisissent une image à même Notion. Sens unique dépôt → Notion.
+# Inactif tant que le secret NOTION_TOKEN n'existe pas.
+# Relancer à la main : onglet Actions › Médiathèque vers Notion › Run workflow.
+name: Médiathèque vers Notion
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/src/assets/medias/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: medias-notion
+  cancel-in-progress: false
+
+jobs:
+  recopier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Dépendances (lecture des fiches YAML)
+        run: npm ci --no-audit --no-fund --ignore-scripts --prefix site
+      - name: Recopier dans Notion
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_SOURCE_MEDIAS: ${{ vars.NOTION_SOURCE_MEDIAS || '42c6bc73-041a-813e-94b8-000b176b5164' }}
+        run: |
+          set -o pipefail
+          node site/scripts/medias-vers-notion.mjs | tee resultat.txt
+          { echo "### Médiathèque vers Notion"; echo; sed 's/^/- /' resultat.txt; } >> "$GITHUB_STEP_SUMMARY"

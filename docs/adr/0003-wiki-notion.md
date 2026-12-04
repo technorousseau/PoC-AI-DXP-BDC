@@ -22,5 +22,13 @@ cahier (gabarit, langue, région, statut, expiration). Ti-Joe lit les pages au s
   automatiquement dans la base « Contenus » à la fusion, et les lignes passent à « Publié »
   ([ADR 0021](0021-recopie-notion.md)).
 
+- **Ti-Joe dans Notion** (2026-12-03, demande de Martin) : un commentaire qui commence par
+  « Ti-Joe : » sur une page de Contenus (ou, pour un nouveau modèle, sur la page de
+  rédaction) est traité à la vérification horaire. Ti-Joe répond dans la discussion
+  (« 🤖 Ti-Joe : ») et peut écrire dans la page, mais ne change jamais le statut et n'ouvre
+  aucune PR : la publication reste « Approuvé » › PR › approbation humaine. Délai d'une heure
+  au plus en heures ouvrables; l'Espace Ti-Joe reste la voie immédiate. Notion AI (payant)
+  écarté : il ne connaît ni nos règles ni le site.
+
 ## Alternatives écartées
 Decap CMS (libre, écrit dans Git, mais moins convivial), Wiki.js, Confluence.

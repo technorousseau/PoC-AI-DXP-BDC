@@ -1,0 +1,69 @@
+# Recopie dans Notion (base « Contenus ») des pages publiées hors Notion :
+# Espace Ti-Joe, @ti-joe dans un ticket, PR manuelle (ADR 0021).
+# Sens unique GitHub → Notion; Git reste la source publiée (ADR 0003).
+#
+# Inactif tant que le secret NOTION_TOKEN (intégration interne Notion) n'existe pas.
+# Relancer pour une PR déjà fusionnée : onglet Actions › Recopie Notion › Run workflow.
+name: Recopie Notion
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+    paths: ['site/src/content/pages/**']
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Numéro de la PR fusionnée à recopier
+        required: true
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: recopie-notion
+  cancel-in-progress: false
+
+jobs:
+  recopier:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    steps:
+      - name: PR et fichiers modifiés
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMERO: ${{ github.event.pull_request.number || inputs.pr }}
+        run: |
+          gh api "repos/${{ github.repository }}/pulls/$NUMERO" > pr.json
+          if [ "$(jq -r .merged pr.json)" != "true" ]; then echo "::error::La PR $NUMERO n'est pas fusionnée."; exit 1; fi
+          {
+            echo "numero=$NUMERO"
+            echo "url=$(jq -r .html_url pr.json)"
+            echo "branche=$(jq -r .head.ref pr.json)"
+            echo "commit=$(jq -r .merge_commit_sha pr.json)"
+          } >> "$GITHUB_OUTPUT"
+          gh api "repos/${{ github.repository }}/pulls/$NUMERO/files?per_page=100" \
+            --jq '.[] | select(.status != "removed") | .filename' > fichiers.txt
+          cat fichiers.txt
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.pr.outputs.commit }}
+          path: depot
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Dépendances (lecture de l'en-tête YAML)
+        run: npm ci --no-audit --no-fund --ignore-scripts --prefix depot/site
+      - name: Recopier dans Notion
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_SOURCE: ${{ vars.NOTION_SOURCE_CONTENUS || '42a6bc73-041a-8177-801d-000b628dfadb' }}
+          PR_NUMERO: ${{ steps.pr.outputs.numero }}
+          PR_URL: ${{ steps.pr.outputs.url }}
+          PR_BRANCHE: ${{ steps.pr.outputs.branche }}
+        run: |
+          export FICHIERS="$(cat fichiers.txt)"
+          node depot/site/scripts/recopie-notion.mjs | tee resultat.txt
+          { echo "### Recopie Notion (PR $PR_NUMERO)"; echo; sed 's/^/- /' resultat.txt; } >> "$GITHUB_STEP_SUMMARY"

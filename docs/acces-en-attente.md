@@ -12,6 +12,7 @@ Mis à jour le 3 décembre 2026 (soir).
 | Compte GrowthBook (gratuit) relié à BigQuery | Analyse des tests A/B | Martin | connecté le 3 décembre 2026 (source BigQuery générique); reste la requête d'affectation et l'expérience, après le premier export |
 | Balises GTM `experiment_viewed` et `formulaire_envoye` | Mesure des tests A/B | Martin | publiées le 3 décembre 2026 |
 | Espace Notion + connecteur Notion dans Claude | Rédaction dans le wiki | Martin | fait (2026-12-02) |
+| Intégration interne Notion « Ti-Joe recopie », connectée à la base Contenus, jeton dans le secret GitHub `NOTION_TOKEN` | Recopie automatique dans Notion des pages publiées hors Notion ([étapes](runbooks/configurer-notion.md#recopie-automatique-des-pages-publiées-hors-notion)) | Martin | à faire |
 | Clé API Anthropic (crédits prépayés) dans le secret `ANTHROPIC_API_KEY` | Déclencheur `@ti-joe` | Martin | reçu (2 décembre 2026) |
 | Choix des 3 à 5 centres pilotes et de leurs BCM | Étape 3 | Réseau des centres | reçu (Martin, 2 décembre 2026) : Burnaby, Kitchener-Waterloo, Mississauga, Vaughan |
 | Validation des villes associées à chaque centre et accord des BCM (nom affiché, photo) | Géolocalisation, bloc régional | BCM des centres pilotes | accepté pour le PoC par Martin le 3 décembre 2026 (données recopiées de bdc.ca le 2 décembre, avatars dessinés, aucune photo) |

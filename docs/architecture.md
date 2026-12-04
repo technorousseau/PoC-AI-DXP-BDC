@@ -128,7 +128,7 @@ avec la police du système.
 | Capacité (outil actuel) | Retenu | ADR |
 |---|---|---|
 | CMS et génération (Optimizely CMS) | Astro + Markdown dans GitHub | [0001](adr/0001-site-statique-astro.md) |
-| Wiki de rédaction | Notion (pages « Approuvé » → PR) | [0003](adr/0003-wiki-notion.md) |
+| Wiki de rédaction | Notion (pages « Approuvé » → PR; pages publiées ailleurs recopiées dans Notion à la fusion) | [0003](adr/0003-wiki-notion.md), [0021](adr/0021-recopie-notion.md) |
 | Personnalisation (Salesforce, Optimizely) | CloudFront Functions + KeyValueStore | [0014](adr/0014-personnalisation-cdn.md) |
 | Tests A/B (Optimizely Web) | GrowthBook (gratuit) + affectation au CDN | [0004](adr/0004-tests-ab-growthbook.md) |
 | Gestion des balises (Tealium) | Google Tag Manager + GA4 | [0006](adr/0006-mesure-ga4-gtm-clarity.md) |

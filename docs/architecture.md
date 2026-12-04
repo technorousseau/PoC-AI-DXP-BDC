@@ -192,7 +192,7 @@ et une version par centre (`/variantes/<centre>/…`). La fonction CloudFront «
 | 4 | Version nationale | Repli par défaut |
 
 Centres pilotes (décembre 2026) : Burnaby (`geo:CA-BC`), Kitchener-Waterloo, Mississauga et
-Vaughan (villes de l'Ontario). Les fiches `site/src/data/centres/*.json` sont la seule source :
+Vaughan (villes de l'Ontario), Montréal (`geo:CA-QC`, ajouté pour tester la géolocalisation). Les fiches `site/src/data/centres/*.json` sont la seule source :
 Terraform en tire le KeyValueStore. Le témoin `bdc_centre=national` force la version nationale.
 
 Le même mécanisme fait l'affectation A/B, sans scintillement, après la personnalisation
@@ -241,7 +241,7 @@ le conteneur GTM**, pas dans la page. Événements envoyés dans le `dataLayer` 
 | 0. Validation | Architecture, outils, accès | fait (2 déc. 2026) |
 | 1. Fondations | Dépôt, Astro, gabarits, Terraform, CI/CD, compétences, docs | en cours |
 | 2. Migration À propos | Pages FR/EN migrées par `migrer-page`, temps mesuré | à faire |
-| 3. Centres pilotes | 3 à 5 centres, BCM, personnalisation au CDN | en cours : 4 centres (Burnaby, Kitchener-Waterloo, Mississauga, Vaughan) |
+| 3. Centres pilotes | 3 à 5 centres, BCM, personnalisation au CDN | en cours : 5 centres (Burnaby, Kitchener-Waterloo, Mississauga, Vaughan, Montréal pour tester la géolocalisation au Québec) |
 | 4. Conversion et mesure | Formulaires, HubSpot, courriel, GA4, Clarity, A/B | en cours : formulaires, relais HubSpot et SES branchés |
 | 5. Exercice chronométré | Annonce gouvernementale (projet de fusion BDC-EDC), < 2 h | fait : 7 minutes du go à la mise en ligne (2 décembre 2026, PR #19) |
 | 6. Dossier d'affaires | Mesures, coûts réels de l'IA, TCO 5 ans | à faire |

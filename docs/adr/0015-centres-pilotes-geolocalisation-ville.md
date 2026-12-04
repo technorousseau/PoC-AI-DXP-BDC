@@ -42,3 +42,11 @@ de l'[ADR 0014](0014-personnalisation-cdn.md) ne suffit pas à les départager.
 - Code postal (`CloudFront-Viewer-Postal-Code`) : plus fin, mais la liste de codes par
   centre serait longue et aussi approximative par IP.
 - Rattacher toute l'Ontario à un seul centre : faux pour deux des trois centres.
+
+## Addenda (2026-12-04) : centre de Montréal pour tester la géolocalisation
+Martin a demandé un 5e centre, Montréal (Place Ville Marie, adresse et téléphone publics de
+bdc.ca), pour vérifier la géolocalisation par IP depuis le Québec. Seul centre de sa
+province, il est aussi associé à `geo:CA-QC` : tout visiteur situé au Québec voit donc la
+variante Montréal (Montréal, Laval, Longueuil, Brossard et Beloeil sont aussi déclarées par
+ville). Le nom et le titre du responsable sont ceux fournis par Martin pour l'essai. Après
+la fusion : **Infrastructure** > **appliquer**.

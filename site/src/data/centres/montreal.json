@@ -1,0 +1,10 @@
+{
+  "nom": { "fr": "Montréal", "en": "Montréal" },
+  "province": "QC",
+  "adresse": {"fr": "5, Place Ville Marie, rez-de-chaussée, Montréal (Québec)  H3B 2G2", "en": "5 Place Ville Marie, Ground floor, Montréal, Quebec H3B 2G2"},
+  "telephone": "1-888-463-6232",
+  "bcm": { "nom": "Martin Rousseau", "titre": { "fr": "Ex rock'n'roll star devenu bizouneux du Web", "en": "Former rock'n'roll star turned web tinkerer" }, "avatar": "neutre" },
+  "geo": { "provinces": ["CA-QC"], "villes": ["CA-QC:montreal", "CA-QC:laval", "CA-QC:longueuil", "CA-QC:brossard", "CA-QC:beloeil"] },
+  "source": "https://www.bdc.ca/fr/centres-affaires/quebec/montreal-place-ville-marie",
+  "dateSource": "2026-12-04"
+}

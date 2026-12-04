@@ -51,6 +51,50 @@ Ordre conseillé : 1, 4 (GTM, pour que les événements entrent tout de suite), 
 6. Facultatif, pour les lire dans GA4 : Administration > Définitions personnalisées >
    dimensions d'événement `experiment_id`, `variation_id`, `campagne`.
 
+## Requêtes GrowthBook (propriété GA4 566670533)
+
+À coller dans GrowthBook **après le premier export** (quand l'ensemble
+`analytics_566670533` apparaît dans BigQuery, projet `pocbdc-ab`).
+
+### 1. Requête d'affectation (Experiment Assignment Query)
+
+GrowthBook > Métriques et données > Sources de données > (ta source BigQuery) >
+**Experiment Assignment Queries** > Ajouter. Type d'identifiant : `anonymous_id`.
+
+```sql
+SELECT
+  user_pseudo_id AS anonymous_id,
+  TIMESTAMP_MICROS(event_timestamp) AS timestamp,
+  (SELECT value.string_value FROM UNNEST(event_params) WHERE key = 'experiment_id') AS experiment_id,
+  (SELECT COALESCE(value.string_value, CAST(value.int_value AS STRING)) FROM UNNEST(event_params) WHERE key = 'variation_id') AS variation_id
+FROM `pocbdc-ab.analytics_566670533.events_*`
+WHERE event_name = 'experiment_viewed'
+  AND _TABLE_SUFFIX BETWEEN '{{date startDateISO "yyyyMMdd"}}' AND '{{date endDateISO "yyyyMMdd"}}'
+```
+
+### 2. Métrique « Formulaire envoyé (Vaughan) »
+
+Métriques > Ajouter une métrique > type **Binomial** (oui/non), source BigQuery, SQL :
+
+```sql
+SELECT
+  user_pseudo_id AS anonymous_id,
+  TIMESTAMP_MICROS(event_timestamp) AS timestamp
+FROM `pocbdc-ab.analytics_566670533.events_*`
+WHERE event_name = 'formulaire_envoye'
+  AND (SELECT value.string_value FROM UNNEST(event_params) WHERE key = 'campagne') = 'vaughan-transition-electrique'
+  AND _TABLE_SUFFIX BETWEEN '{{date startDateISO "yyyyMMdd"}}' AND '{{date endDateISO "yyyyMMdd"}}'
+```
+
+### 3. Expérience
+
+Expériences > **Ajouter** > **Analyser une expérience existante** :
+- clé de suivi (tracking key) : `vaughan-accroche`;
+- variations : `0` = A (contrôle, « Électrifiez votre entreprise à votre rythme »),
+  `1` = B (« Passez à l'électrique sans freiner votre croissance »);
+- métrique principale : « Formulaire envoyé (Vaughan) »;
+- date de début : 3 décembre 2026.
+
 ## Lancer un test
 
 Le plus simple : demander à Ti-Joe (Espace Ti-Joe ou Notion), par exemple « teste deux

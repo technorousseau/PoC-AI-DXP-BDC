@@ -92,6 +92,13 @@ const pages = defineCollection({
     expiration: z.coerce.date().optional(),
     sourceOriginale: z.url().optional(),
     modules: z.array(module).default([{ type: 'contenu' }]),
+    /**
+     * Test A/B (ADR 0004) : modules de la variante B. Chaque module remplace le premier
+     * module du même type de la version A; le reste de la page est identique.
+     */
+    varianteB: z
+      .object({ experience: z.string().regex(/^[a-z0-9-]{3,40}$/), modules: z.array(module).min(1) })
+      .optional(),
   }),
 });
 
@@ -141,4 +148,24 @@ const medias = defineCollection({
     }),
 });
 
-export const collections = { pages, centres, medias };
+/**
+ * Tests A/B (ADR 0004) : une fiche JSON par test dans src/data/experiences/. Terraform lit
+ * les mêmes fichiers pour activer l'affectation au CDN (KeyValueStore « experiences »).
+ */
+const experiences = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/data/experiences' }),
+  schema: z.object({
+    titre: z.string(),
+    hypothese: z.string().min(20),
+    metrique: z.string(),
+    /** URL publiques testées (FR et EN), avec la barre oblique finale. */
+    pages: z.array(z.string().regex(/^\/(fr|en)\/[a-z0-9/-]+\/$/)).min(1),
+    /** Part des nouveaux visiteurs qui voient la variante B, en %. */
+    partB: z.number().int().min(1).max(99).default(50),
+    actif: z.boolean().default(false),
+    debut: z.coerce.date().optional(),
+    fin: z.coerce.date().optional(),
+  }),
+});
+
+export const collections = { pages, centres, medias, experiences };

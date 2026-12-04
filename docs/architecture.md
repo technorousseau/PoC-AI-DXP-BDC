@@ -194,7 +194,9 @@ Centres pilotes (décembre 2026) : Burnaby (`geo:CA-BC`), Kitchener-Waterloo, Mi
 Vaughan (villes de l'Ontario). Les fiches `site/src/data/centres/*.json` sont la seule source :
 Terraform en tire le KeyValueStore. Le témoin `bdc_centre=national` force la version nationale.
 
-Le même mécanisme servira à l'affectation A/B, sans scintillement. Voir [ADR 0014](adr/0014-personnalisation-cdn.md)
+Le même mécanisme fait l'affectation A/B, sans scintillement, après la personnalisation
+régionale : un visiteur affecté à B reçoit `/ab/<test>/…` (témoin collant `bdc_ab_<test>`;
+guide [tests A/B](runbooks/tests-ab.md), [ADR 0004](adr/0004-tests-ab-growthbook.md)). Voir [ADR 0014](adr/0014-personnalisation-cdn.md)
 et [ADR 0015](adr/0015-centres-pilotes-geolocalisation-ville.md).
 
 ## 7. Hébergement AWS

@@ -1,0 +1,39 @@
+---
+/**
+ * Tests A/B (ADR 0004) : variante B des pages en test, jamais liée directement.
+ * La fonction CloudFront « entrée » réécrit /fr/x/ en /ab/<test>/fr/x/ (ou
+ * /ab/<test>/variantes/<centre>/fr/x/ après la personnalisation régionale) pour la part
+ * des visiteurs affectée à B. Générée même si le test est inactif (voir lib/experiences.ts).
+ */
+import Base from '../../../layouts/Base.astro';
+import Modules from '../../../components/Modules.astro';
+import { getCollection, getEntry } from 'astro:content';
+import { pagesVisibles, urlAutreLangue } from '../../../lib/pages';
+import { experienceDe, modulesVarianteB } from '../../../lib/experiences';
+
+export async function getStaticPaths() {
+  const pages = await pagesVisibles();
+  const centres = await getCollection('centres');
+  const chemins = [];
+  for (const page of pages) {
+    const exp = await experienceDe(page);
+    if (!exp) continue;
+    const d = page.data;
+    const urlAutre = urlAutreLangue(page, pages);
+    const centrePage = d.region !== 'national' ? await getEntry('centres', d.region) : undefined;
+    chemins.push({ params: { experience: exp.cle, chemin: `${d.langue}/${d.chemin}` }, props: { page, centre: centrePage, urlAutre, cle: exp.cle, actif: exp.actif } });
+    // Page nationale avec bloc régional : une variante B par centre, comme /variantes/.
+    if (d.region === 'national' && d.modules.some((m) => m.type === 'regional')) {
+      for (const centre of centres) {
+        chemins.push({ params: { experience: exp.cle, chemin: `variantes/${centre.id}/${d.langue}/${d.chemin}` }, props: { page, centre, urlAutre, cle: exp.cle, actif: exp.actif } });
+      }
+    }
+  }
+  return chemins;
+}
+const { page, centre, urlAutre, cle, actif } = Astro.props;
+const d = page.data;
+---
+<Base titre={d.titre} description={d.description} langue={d.langue} urlAutreLangue={urlAutre} fil={d.fil} canonique={d.sourceOriginale} indexer={false} experience={actif ? { cle, variante: 'b' } : undefined}>
+  <Modules page={page} centre={centre} modules={modulesVarianteB(page)} />
+</Base>

@@ -7,7 +7,7 @@
  * - normes de contenu BDC.ca (docs/normes-contenu.md) : images avec alt, titres sans saut de
  *   niveau, pas de <b>, ponctuation FR/EN. D'autres écarts sont signalés comme avertissements.
  */
-import { readFile, access } from 'node:fs/promises';
+import { readFile, readdir, access } from 'node:fs/promises';
 import { join } from 'node:path';
 import { listerPages } from './pages.mjs';
 
@@ -59,6 +59,23 @@ for (const page of pages) {
   const alt = html.match(/<link rel="alternate" hreflang="[^"]+" href="https?:\/\/[^/]+(\/[^"]*)"/);
   if (!alt) err('lien vers l’autre langue manquant');
   else await access(join('dist', alt[1], 'index.html')).catch(() => err(`version dans l'autre langue introuvable (${alt[1]})`));
+}
+
+// Tests A/B (ADR 0004) : chaque test actif a ses pages A et B, et la variante B ne
+// change que des modules (même langue, même page dans l'autre langue).
+for (const f of (await readdir('src/data/experiences').catch(() => [])).filter((n) => n.endsWith('.json'))) {
+  const cle = f.replace(/\.json$/, '');
+  const exp = JSON.parse(await readFile(join('src/data/experiences', f), 'utf8'));
+  if (!exp.actif) continue;
+  for (const url of exp.pages) {
+    const a = await readFile(join('dist', url, 'index.html'), 'utf8').catch(() => null);
+    const b = await readFile(join('dist', 'ab', cle, url, 'index.html'), 'utf8').catch(() => null);
+    if (!a) { erreurs.push(`test A/B ${cle} : page ${url} introuvable`); continue; }
+    if (!b) { erreurs.push(`test A/B ${cle} : variante B de ${url} introuvable (varianteB manquante dans la page?)`); continue; }
+    if (!a.includes(`data-experience="${cle}" data-variante="a"`)) erreurs.push(`test A/B ${cle} : ${url} ne signale pas la variante A`);
+    if (!b.includes(`data-experience="${cle}" data-variante="b"`)) erreurs.push(`test A/B ${cle} : la variante B de ${url} ne se signale pas`);
+    if (texteVisible(a) === texteVisible(b)) erreurs.push(`test A/B ${cle} : les variantes A et B de ${url} sont identiques`);
+  }
 }
 
 if (avertissements.length) console.warn(`⚠ ${avertissements.length} avertissement(s) de normes de contenu :\n- ` + avertissements.join('\n- '));

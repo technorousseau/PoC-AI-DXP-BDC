@@ -9,6 +9,7 @@ import Base from '../../../../layouts/Base.astro';
 import Modules from '../../../../components/Modules.astro';
 import { getCollection } from 'astro:content';
 import { pagesVisibles, urlAutreLangue } from '../../../../lib/pages';
+import { experienceDe } from '../../../../lib/experiences';
 
 export async function getStaticPaths() {
   const pages = await pagesVisibles();
@@ -24,7 +25,8 @@ export async function getStaticPaths() {
 }
 const { page, centre, urlAutre } = Astro.props;
 const d = page.data;
+const exp = await experienceDe(page);
 ---
-<Base titre={d.titre} description={d.description} langue={d.langue} urlAutreLangue={urlAutre} fil={d.fil} canonique={d.sourceOriginale} indexer={false}>
+<Base titre={d.titre} description={d.description} langue={d.langue} urlAutreLangue={urlAutre} fil={d.fil} canonique={d.sourceOriginale} indexer={false} experience={exp?.actif ? { cle: exp.cle, variante: 'a' } : undefined}>
   <Modules page={page} centre={centre} />
 </Base>

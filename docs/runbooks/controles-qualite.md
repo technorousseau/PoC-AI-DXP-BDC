@@ -6,13 +6,14 @@ Workflow `.github/workflows/qualite.yml`, sur chaque PR et chaque fusion dans `m
 |---|---|---|
 | Types et schéma du contenu | `astro check` + schéma Zod | aucune erreur |
 | Build | Astro + Pagefind | réussi |
-| Langues officielles, noindex, GTM, consentement, texte de remplissage | `tests/content.mjs` | aucun problème |
+| Langues officielles, noindex, GTM, consentement, texte de remplissage, pages A et B des tests A/B | `tests/content.mjs` | aucun problème |
 | Accessibilité WCAG 2.1 AA (+ règles 2.2 AA), bandeau des témoins compris | axe-core (`tests/a11y.mjs`) | aucune violation grave ou critique ([détail](../accessibilite.md)) |
 | Core Web Vitals (laboratoire) | Lighthouse CI (`lighthouserc.json`) | perf ≥ 90, a11y ≥ 95, LCP ≤ 2,5 s, CLS ≤ 0,1, TBT ≤ 200 ms |
 | Liens internes | lychee (hors ligne, sauf `/api/` servi par la Lambda) | aucun lien brisé |
 | Liens externes | lychee | informatif seulement |
 | Infrastructure | `terraform fmt` + `validate` | réussi |
 | API de l'Espace Ti-Joe | `node --test infra/lambda/espace-ti-joe/test.mjs` (jeton Cognito, suivi de Ti-Joe, contrôles) | réussi |
+| Fonction CloudFront « entrée » | `node --test infra/terraform/fonctions/entree.test.mjs` (mot de passe, personnalisation, tests A/B) | réussi |
 | Fonction CloudFront | pas de `await` dans les arguments d'un appel (refusé par le moteur cloudfront-js-2.0, erreur 503) | réussi |
 
 Mesure du 2 décembre 2026 sur `/fr/a-propos/` : performance 100, accessibilité 100,

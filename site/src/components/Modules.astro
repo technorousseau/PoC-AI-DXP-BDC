@@ -14,12 +14,17 @@ import ModuleImage from './modules/Image.astro';
 import Regional from './modules/Regional.astro';
 import Alerte from './modules/Alerte.astro';
 
-interface Props { page: CollectionEntry<'pages'>; centre?: CollectionEntry<'centres'> }
-const { page, centre } = Astro.props;
+interface Props {
+  page: CollectionEntry<'pages'>;
+  centre?: CollectionEntry<'centres'>;
+  /** Modules à afficher à la place de ceux de la page (variante B d'un test A/B). */
+  modules?: CollectionEntry<'pages'>['data']['modules'];
+}
+const { page, centre, modules = page.data.modules } = Astro.props;
 const { Content } = await render(page);
 const langue = page.data.langue;
 ---
-{page.data.modules.map((m) => {
+{modules.map((m) => {
   switch (m.type) {
     case 'heros': return <Heros {...m} langue={langue} />;
     case 'liens-rapides': return <LiensRapides {...m} />;

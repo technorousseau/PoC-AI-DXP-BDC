@@ -31,6 +31,10 @@
       "url": "/fr/a-propos/"
     },
     {
+      "libelle": "Fusion BDC-EDC",
+      "url": "/fr/annonces/fusion-bdc-edc/"
+    },
+    {
       "libelle": "Carrières",
       "url": "https://www.bdc.ca/fr/carrieres"
     },
@@ -68,6 +72,10 @@
     {
       "libelle": "About",
       "url": "/en/about/"
+    },
+    {
+      "libelle": "BDC-EDC merger",
+      "url": "/en/announcements/bdc-edc-merger/"
     },
     {
       "libelle": "Careers",

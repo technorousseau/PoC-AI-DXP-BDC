@@ -6,8 +6,9 @@ Décision : [ADR 0004](../adr/0004-tests-ab-growthbook.md). La variante est choi
 ## Mise en place (une seule fois)
 
 État au 3 décembre 2026 : test `vaughan-accroche` actif au CDN, liaison BigQuery (projet
-`pocbdc-ab`) et balises GTM faites. Reste : compte de service et GrowthBook, après le premier
-export (l'ensemble `analytics_<numéro>` apparaît le lendemain de la liaison).
+`pocbdc-ab`), balises GTM, compte de service et connexion GrowthBook faits. Reste, après le
+premier export (l'ensemble `analytics_<numéro>` apparaît le lendemain de la liaison) : la
+requête d'affectation dans GrowthBook, la métrique et l'expérience.
 
 Ordre conseillé : 1, 4 (GTM, pour que les événements entrent tout de suite), puis 2 et 3.
 
@@ -30,7 +31,9 @@ Ordre conseillé : 1, 4 (GTM, pour que les événements entrent tout de suite), 
 
 ### 3. GrowthBook (app.growthbook.io, offre gratuite)
 1. Créer le compte. Sources de données > Ajouter > **Google Analytics 4 (BigQuery)** :
-   projet, ensemble `analytics_<numéro>`, clé JSON.
+   projet, ensemble `analytics_<numéro>`, clé JSON. Si la source a été créée comme
+   « BigQuery » générique, ajouter la requête d'affectation « Experiment Assignment » qui lit
+   `experiment_viewed` dans `events_*` (identifiant `user_pseudo_id`).
 2. GrowthBook reconnaît l'événement `experiment_viewed` (paramètres `experiment_id` et
    `variation_id`) : rien à écrire.
 3. Métrique « Formulaire envoyé » : type binomial, événement `formulaire_envoye`

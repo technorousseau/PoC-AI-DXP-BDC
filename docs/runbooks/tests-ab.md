@@ -5,12 +5,21 @@ Décision : [ADR 0004](../adr/0004-tests-ab-growthbook.md). La variante est choi
 
 ## Mise en place (une seule fois)
 
+État au 3 décembre 2026 : test `vaughan-accroche` actif au CDN, liaison BigQuery (projet
+`pocbdc-ab`), balises GTM, compte de service et connexion GrowthBook faits. Reste, après le
+premier export (l'ensemble `analytics_<numéro>` apparaît le lendemain de la liaison) : la
+requête d'affectation dans GrowthBook, la métrique et l'expérience.
+
+Ordre conseillé : 1, 4 (GTM, pour que les événements entrent tout de suite), puis 2 et 3.
+
 ### 1. Export GA4 vers BigQuery (bac à sable gratuit)
 1. console.cloud.google.com, avec le compte qui gère GA4 : créer un projet (ex. `pocbdc-ab`).
    Aucune carte de crédit : le projet reste en mode bac à sable.
 2. GA4 > Administration > Liens vers les produits > **Liens BigQuery** > Associer :
    choisir le projet, emplacement **Montréal (northamerica-northeast1)**, fréquence
-   **Quotidienne** (la diffusion continue demande la facturation).
+   **Quotidienne** (la diffusion continue demande la facturation). Ne pas cocher « Données
+   utilisateur » : GrowthBook lit seulement les événements, et c'est moins de données
+   personnelles.
 3. Les données arrivent le lendemain dans l'ensemble `analytics_<numéro de propriété>`.
    Bac à sable : tables conservées 60 jours, assez pour le PoC.
 
@@ -22,7 +31,9 @@ Décision : [ADR 0004](../adr/0004-tests-ab-growthbook.md). La variante est choi
 
 ### 3. GrowthBook (app.growthbook.io, offre gratuite)
 1. Créer le compte. Sources de données > Ajouter > **Google Analytics 4 (BigQuery)** :
-   projet, ensemble `analytics_<numéro>`, clé JSON.
+   projet, ensemble `analytics_<numéro>`, clé JSON. Si la source a été créée comme
+   « BigQuery » générique, ajouter la requête d'affectation « Experiment Assignment » qui lit
+   `experiment_viewed` dans `events_*` (identifiant `user_pseudo_id`).
 2. GrowthBook reconnaît l'événement `experiment_viewed` (paramètres `experiment_id` et
    `variation_id`) : rien à écrire.
 3. Métrique « Formulaire envoyé » : type binomial, événement `formulaire_envoye`
@@ -39,6 +50,50 @@ Décision : [ADR 0004](../adr/0004-tests-ab-growthbook.md). La variante est choi
 5. Prévisualiser (accepter les témoins, ouvrir une page en test), puis publier.
 6. Facultatif, pour les lire dans GA4 : Administration > Définitions personnalisées >
    dimensions d'événement `experiment_id`, `variation_id`, `campagne`.
+
+## Requêtes GrowthBook (propriété GA4 566670533)
+
+À coller dans GrowthBook **après le premier export** (quand l'ensemble
+`analytics_566670533` apparaît dans BigQuery, projet `pocbdc-ab`).
+
+### 1. Requête d'affectation (Experiment Assignment Query)
+
+GrowthBook > Métriques et données > Sources de données > (ta source BigQuery) >
+**Experiment Assignment Queries** > Ajouter. Type d'identifiant : `anonymous_id`.
+
+```sql
+SELECT
+  user_pseudo_id AS anonymous_id,
+  TIMESTAMP_MICROS(event_timestamp) AS timestamp,
+  (SELECT value.string_value FROM UNNEST(event_params) WHERE key = 'experiment_id') AS experiment_id,
+  (SELECT COALESCE(value.string_value, CAST(value.int_value AS STRING)) FROM UNNEST(event_params) WHERE key = 'variation_id') AS variation_id
+FROM `pocbdc-ab.analytics_566670533.events_*`
+WHERE event_name = 'experiment_viewed'
+  AND _TABLE_SUFFIX BETWEEN '{{date startDateISO "yyyyMMdd"}}' AND '{{date endDateISO "yyyyMMdd"}}'
+```
+
+### 2. Métrique « Formulaire envoyé (Vaughan) »
+
+Métriques > Ajouter une métrique > type **Binomial** (oui/non), source BigQuery, SQL :
+
+```sql
+SELECT
+  user_pseudo_id AS anonymous_id,
+  TIMESTAMP_MICROS(event_timestamp) AS timestamp
+FROM `pocbdc-ab.analytics_566670533.events_*`
+WHERE event_name = 'formulaire_envoye'
+  AND (SELECT value.string_value FROM UNNEST(event_params) WHERE key = 'campagne') = 'vaughan-transition-electrique'
+  AND _TABLE_SUFFIX BETWEEN '{{date startDateISO "yyyyMMdd"}}' AND '{{date endDateISO "yyyyMMdd"}}'
+```
+
+### 3. Expérience
+
+Expériences > **Ajouter** > **Analyser une expérience existante** :
+- clé de suivi (tracking key) : `vaughan-accroche`;
+- variations : `0` = A (contrôle, « Électrifiez votre entreprise à votre rythme »),
+  `1` = B (« Passez à l'électrique sans freiner votre croissance »);
+- métrique principale : « Formulaire envoyé (Vaughan) »;
+- date de début : 3 décembre 2026.
 
 ## Lancer un test
 

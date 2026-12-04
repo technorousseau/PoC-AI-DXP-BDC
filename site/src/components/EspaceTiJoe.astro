@@ -33,6 +33,10 @@ const textes = {
     envoi: 'Envoi en cours…',
     envoyee: 'Demande envoyée. Ti-Joe s’y met dans moins d’une minute.',
     publiee: 'Publié. Le site est mis à jour dans environ 2 minutes.',
+    publication: 'Publication en cours…',
+    publicationDetail: 'Publication en cours : fusion des changements, puis mise en ligne. Ne fermez pas la page.',
+    publieeA: 'Approuvé et publié à',
+    enLigneVers: 'Le site sera à jour vers',
     repondre: 'Répondre à Ti-Joe',
     etiquetteReponse: 'Votre réponse à Ti-Joe',
     envoyerReponse: 'Envoyer la réponse',
@@ -87,6 +91,10 @@ const textes = {
     envoi: 'Sending…',
     envoyee: 'Request sent. Ti-Joe will start in less than a minute.',
     publiee: 'Published. The site updates in about 2 minutes.',
+    publication: 'Publishing…',
+    publicationDetail: 'Publishing: merging the changes, then putting them online. Please keep this page open.',
+    publieeA: 'Approved and published at',
+    enLigneVers: 'The site will be updated by about',
     repondre: 'Reply to Ti-Joe',
     etiquetteReponse: 'Your reply to Ti-Joe',
     envoyerReponse: 'Send reply',
@@ -180,6 +188,12 @@ const textes = {
   .espace__liste :global(.espace__etat) { font-weight: var(--poc-font-weight-700); margin: 0 0 var(--poc-space-100); }
   .espace__liste :global(.espace__texte) { white-space: pre-wrap; margin: 0 0 var(--poc-space-150); }
   .espace__liste :global(.espace__message) { white-space: pre-wrap; background: var(--poc-color-bg-surface-tertiary, #f5f5f5); padding: var(--poc-space-200); border-radius: var(--poc-border-radius-075); margin: 0 0 var(--poc-space-150); max-height: 18rem; overflow: auto; }
+  .espace__liste :global(.espace__publiee) { background: var(--poc-color-bg-surface-info); border-left: 4px solid var(--poc-color-bg-fill-info); padding: var(--poc-space-200); border-radius: var(--poc-border-radius-075); margin: 0 0 var(--poc-space-150); font-weight: var(--poc-font-weight-700); }
+  .espace__liste :global(.espace__progression) { display: flex; align-items: center; gap: var(--poc-space-150); background: var(--poc-color-bg-surface-info); border-left: 4px solid var(--poc-color-bg-fill-info); padding: var(--poc-space-200); border-radius: var(--poc-border-radius-075); margin: 0 0 var(--poc-space-150); font-weight: var(--poc-font-weight-700); }
+  .espace__liste :global(.espace__progression--erreur) { background: #fdecec; border-left-color: var(--poc-color-bg-fill-brand-active); }
+  .espace__liste :global(.espace__roue) { flex: none; width: 1.25rem; height: 1.25rem; border: 3px solid var(--poc-color-border-secondary); border-top-color: var(--poc-color-bg-fill-info); border-radius: 50%; animation: espace-roue 0.8s linear infinite; }
+  @keyframes espace-roue { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .espace__liste :global(.espace__roue) { animation-duration: 2.4s; } }
   .espace__liste :global(.espace__actions) { display: flex; flex-wrap: wrap; gap: var(--poc-space-200); align-items: center; }
   .espace__liste :global(.espace__reponse) { display: grid; gap: var(--poc-space-150); justify-items: start; margin-top: var(--poc-space-200); width: 100%; }
   .espace__liste :global(.espace__reponse textarea) { box-sizing: border-box; width: 100%; padding: var(--poc-space-200); border: var(--poc-border-width-input) solid var(--poc-color-input-border); border-radius: var(--poc-border-radius-075); background: var(--poc-color-input-bg-surface); color: var(--poc-color-text); font: inherit; line-height: 150%; resize: vertical; }

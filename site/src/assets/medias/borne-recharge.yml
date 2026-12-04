@@ -1,0 +1,10 @@
+fichier: ./borne-recharge.jpg
+titre: Borne de recharge devant un commerce
+alt_fr: Illustration d'une voiture électrique branchée à une borne de recharge devant un commerce
+alt_en: Illustration of an electric car plugged into a charging station in front of a business
+region: national
+secteur: transport
+mots_cles: [électrique, borne, recharge, véhicule, transition, héros]
+droits: { source: Illustration générée pour le PoC, licence: usage libre dans le PoC }
+expiration: 2027-12-31
+point_focal: { x: 60, y: 58 }

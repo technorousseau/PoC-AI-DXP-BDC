@@ -33,6 +33,17 @@ L'identifiant d'une image est affiché sous son titre dans la page Médiathèque
 | Image d'une carte | dans `cartes` : `image: usine-fabrication` sur la carte | Cartes > « image : » sur la ligne |
 | Image avec légende, n'importe où | `{ type: image, image: usine-fabrication, legende: "…", format: 21/9 }` (16/9, 21/9, 4/3 ou 1/1) | Section « Image avec légende » |
 
+### Taille à viser selon l'usage
+
+| Usage | Proportion affichée | Taille conseillée de l'original |
+|---|---|---|
+| Image du héros | 4/3 (environ 40 % de la largeur sur ordinateur, pleine largeur sur mobile) | 2 400 × 1 800 px (minimum 1 600 × 1 200 px) |
+| Carte, image avec légende | 16/9 par défaut (21/9, 4/3 ou 1/1 au choix) | 2 400 px de large (minimum 1 600 px) |
+
+Le site recadre selon la proportion et garde le sujet visible grâce au point focal : une
+même image peut donc servir au héros et à une carte. Le site produit lui-même les versions
+480 à 1 600 px en AVIF et WebP. Exemple d'image de héros : `borne-recharge`.
+
 Dans Notion, pas besoin de recopier l'identifiant : tapez `@` puis le nom de l'image à
 l'endroit voulu, elle vient de la base Notion « Médiathèque » (voir
 [configurer-notion.md](configurer-notion.md#choisir-une-image-de-la-médiathèque-dans-notion)).

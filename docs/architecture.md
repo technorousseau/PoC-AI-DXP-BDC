@@ -101,7 +101,7 @@ Portée (section 3 du cahier) : la section « À propos » en français et en an
 
 | Module | Composant | État |
 |---|---|---|
-| En-tête : logo, bascule FR/EN, recherche, menu | `EnTete.astro` | fait |
+| En-tête : logo, bascule FR/EN, recherche | `EnTete.astro` | fait |
 | Fil d'Ariane | `FilAriane.astro` | fait |
 | Bannière héros | `modules/Heros.astro` | fait |
 | Liens « En apprendre plus » | `modules/LiensRapides.astro` | fait |
@@ -116,7 +116,8 @@ Portée (section 3 du cahier) : la section « À propos » en français et en an
 | Bloc régional (centre, BCM, téléphone) | `modules/Regional.astro` | fait |
 | Bandeau d'alerte (annonce importante, en haut de page) | `modules/Alerte.astro` | fait |
 | Bandeau de consentement | `scripts/consentement.ts` | fait |
-| Méga-menu, sélecteur de centre | à venir | étape 3 |
+| Menu du haut avec sous-menus déroulants (clavier, souris, mobile) | `EnTete.astro` + `data/menu.json` | fait ([ADR 0022](adr/0022-menu-et-sous-menus.md)) |
+| Sélecteur de centre | `modules/Regional.astro` (version nationale) | fait |
 
 Le site réplique la marque et le contenu de BDC : il est donc **privé** (mot de passe
 partagé au CDN, `noindex`, URL canoniques vers bdc.ca). L'apparence repose sur nos

@@ -34,6 +34,7 @@ tu réponds en anglais si on t'écrit en anglais.
 |---|---|
 | Pages (Markdown + modules en en-tête) | `site/src/content/pages/{fr,en}/…` |
 | Schéma du contenu (validé au build) | `site/src/content.config.ts` |
+| Menu du haut (et sous-menus), FR et EN | `site/src/data/menu.json` |
 | Centres d'affaires | `site/src/data/centres/*.json` |
 | Modules visuels | `site/src/components/modules/` |
 | Jetons de design (couleurs, espacements, tailles) | `site/src/styles/jetons.css` |

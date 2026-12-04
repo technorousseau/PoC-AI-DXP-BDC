@@ -1,0 +1,33 @@
+{
+  "$commentaire": "Menu du haut du site (ADR 0022). Même structure en FR et en EN : mêmes entrées, dans le même ordre, mêmes sous-menus. Une entrée a soit « url », soit « sousMenu » (2 à 8 liens). Adresses internes : /fr/…/ ou /en/…/, la page doit exister.",
+  "fr": [
+    { "libelle": "Financement", "url": "https://www.bdc.ca/fr/financement" },
+    { "libelle": "Consultation", "url": "https://www.bdc.ca/fr/consultation" },
+    { "libelle": "Industries", "url": "https://www.bdc.ca/fr/industries" },
+    {
+      "libelle": "Campagnes",
+      "sousMenu": [
+        { "libelle": "Sciences de la vie à Burnaby", "url": "/fr/campagnes/burnaby-sciences-vie/" },
+        { "libelle": "Transition vers l’électrique à Vaughan", "url": "/fr/campagnes/vaughan-transition-electrique/" }
+      ]
+    },
+    { "libelle": "À propos", "url": "/fr/a-propos/" },
+    { "libelle": "Carrières", "url": "https://www.bdc.ca/fr/carrieres" },
+    { "libelle": "Nous joindre", "url": "https://www.bdc.ca/fr/nous-joindre" }
+  ],
+  "en": [
+    { "libelle": "Financing", "url": "https://www.bdc.ca/en/financing" },
+    { "libelle": "Consulting", "url": "https://www.bdc.ca/en/consulting" },
+    { "libelle": "Industries", "url": "https://www.bdc.ca/en/industries" },
+    {
+      "libelle": "Campaigns",
+      "sousMenu": [
+        { "libelle": "Life sciences in Burnaby", "url": "/en/campaigns/burnaby-life-sciences/" },
+        { "libelle": "Electric transition in Vaughan", "url": "/en/campaigns/vaughan-electric-transition/" }
+      ]
+    },
+    { "libelle": "About", "url": "/en/about/" },
+    { "libelle": "Careers", "url": "https://www.bdc.ca/en/careers" },
+    { "libelle": "Contact us", "url": "https://www.bdc.ca/en/contact-us" }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "titre": "Campagne Vaughan : accroche du héros",
+  "hypothese": "Une accroche centrée sur la croissance (B) incite plus de visiteurs à remplir le formulaire de la campagne que l'accroche « à votre rythme » (A).",
+  "metrique": "formulaire_envoye (campagne vaughan-transition-electrique)",
+  "pages": ["/fr/campagnes/vaughan-transition-electrique/", "/en/campaigns/vaughan-electric-transition/"],
+  "partB": 50,
+  "actif": true,
+  "debut": "2026-12-04"
+}

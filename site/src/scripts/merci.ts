@@ -1,8 +1,13 @@
 // Après l'envoi d'un formulaire HTML classique, l'API renvoie vers la page avec
 // « ?merci=<type> » : on affiche la confirmation du bon formulaire et on y place le focus
 // (annoncée par les lecteurs d'écran grâce à role="status").
+import { mesurer } from './mesure';
+
 const type = new URLSearchParams(location.search).get('merci');
 if (type) {
+  // Conversion pour GA4 et les tests A/B : « #formulaire-<campagne> » nomme la campagne.
+  const campagne = location.hash.startsWith('#formulaire-') ? location.hash.slice(12) : undefined;
+  mesurer({ event: 'formulaire_envoye', type_formulaire: type, ...(campagne ? { campagne } : {}) });
   const message = document.querySelector<HTMLElement>(`[data-merci="${CSS.escape(type)}"]`);
   if (message) {
     message.hidden = false;

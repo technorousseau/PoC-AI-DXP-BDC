@@ -7,6 +7,14 @@ chemin: campaigns/vaughan-electric-transition
 gabarit: accueil-section
 region: vaughan
 statut: publie
+# Test A/B « vaughan-accroche » (src/data/experiences/) : seule l’accroche du héros change.
+varianteB:
+  experience: vaughan-accroche
+  modules:
+    - type: heros
+      titre: Electric transition in Vaughan
+      accroche: Go electric without slowing your growth.
+      intro: "Vehicle fleet, charging stations, equipment or energy-efficient retrofits: the BDC Vaughan team helps you plan and finance each step."
 modules:
   - type: heros
     titre: Electric transition in Vaughan

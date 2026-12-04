@@ -7,6 +7,14 @@ chemin: campagnes/vaughan-transition-electrique
 gabarit: accueil-section
 region: vaughan
 statut: publie
+# Test A/B « vaughan-accroche » (src/data/experiences/) : seule l’accroche du héros change.
+varianteB:
+  experience: vaughan-accroche
+  modules:
+    - type: heros
+      titre: Transition vers l’électrique à Vaughan
+      accroche: Passez à l’électrique sans freiner votre croissance.
+      intro: "Flotte de véhicules, bornes de recharge, équipements ou rénovation écoénergétique : l’équipe BDC de Vaughan vous aide à planifier et à financer chaque étape."
 modules:
   - type: heros
     titre: Transition vers l’électrique à Vaughan

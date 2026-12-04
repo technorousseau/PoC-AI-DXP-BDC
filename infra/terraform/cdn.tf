@@ -20,6 +20,10 @@ resource "aws_cloudfrontkeyvaluestore_keys_exclusive" "config" {
     key   = "pages_regionales"
     value = jsonencode(var.pages_regionales)
   }
+  resource_key_value_pair {
+    key   = "experiences"
+    value = jsonencode(local.experiences_actives)
+  }
   dynamic "resource_key_value_pair" {
     for_each = local.provinces_vers_centres
     content {
@@ -39,7 +43,7 @@ resource "aws_cloudfrontkeyvaluestore_keys_exclusive" "config" {
 resource "aws_cloudfront_function" "entree" {
   name                         = "${local.nom}-entree"
   runtime                      = "cloudfront-js-2.0"
-  comment                      = "Mot de passe, redirections, personnalisation régionale, index.html"
+  comment                      = "Mot de passe, redirections, personnalisation régionale, tests A/B, index.html"
   publish                      = true
   code                         = templatefile("${path.module}/fonctions/entree.js", { kvs_id = aws_cloudfront_key_value_store.config.id })
   key_value_store_associations = [aws_cloudfront_key_value_store.config.arn]

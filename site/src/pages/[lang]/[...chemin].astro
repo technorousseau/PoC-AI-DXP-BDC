@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Modules from '../../components/Modules.astro';
 import { pagesVisibles, urlAutreLangue } from '../../lib/pages';
 import { getEntry } from 'astro:content';
+import { experienceDe } from '../../lib/experiences';
 
 export async function getStaticPaths() {
   const pages = await pagesVisibles();
@@ -17,7 +18,9 @@ const d = page.data;
 // Page ciblée sur un centre (ex. campagne régionale) : le bloc régional montre ce centre.
 const centre = d.region !== 'national' ? await getEntry('centres', d.region) : undefined;
 if (d.region !== 'national' && !centre) throw new Error(`Centre inconnu « ${d.region} » dans ${page.id}`);
+// Test A/B : cette URL sert la variante A (la fonction CloudFront envoie la B sous /ab/).
+const exp = await experienceDe(page);
 ---
-<Base titre={d.titre} description={d.description} langue={d.langue} urlAutreLangue={urlAutre} fil={d.fil} canonique={d.sourceOriginale}>
+<Base titre={d.titre} description={d.description} langue={d.langue} urlAutreLangue={urlAutre} fil={d.fil} canonique={d.sourceOriginale} experience={exp?.actif ? { cle: exp.cle, variante: 'a' } : undefined}>
   <Modules page={page} centre={centre} />
 </Base>

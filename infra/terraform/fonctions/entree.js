@@ -5,7 +5,9 @@
 //    selon l'ordre de priorité du cahier (section 4.1), sans JavaScript client :
 //      1) choix explicite (témoin bdc_centre)  2) témoin d'intérêts (à venir)
 //      3) géolocalisation CloudFront           4) version nationale
-// 4. Ajoute index.html aux URL de répertoire (S3 via OAC ne le fait pas),
+// 4. Tests A/B (ADR 0004) : envoie une part des visiteurs vers la variante B
+//    (/ab/<test>/…), de façon collante grâce au témoin bdc_ab_<test> posé par la page.
+// 5. Ajoute index.html aux URL de répertoire (S3 via OAC ne le fait pas),
 //    sauf pour l'API des formulaires (/api/…).
 // Les données (identifiants, centres, correspondances) vivent dans KeyValueStore,
 // modifiables sans redéployer la fonction.
@@ -63,6 +65,8 @@ async function handler(event) {
     return req;
   }
 
+  const demande = req.uri;
+
   // 3. Personnalisation régionale
   // Le moteur CloudFront refuse « await » dans les arguments d'un appel : lire d'abord.
   const pagesBrut = await lire('pages_regionales', '[]');
@@ -93,7 +97,27 @@ async function handler(event) {
     if (centre) req.uri = '/variantes/' + centre + req.uri;
   }
 
-  // 4. Fichier index
+  // 4. Tests A/B : seulement pour les pages (pas les fichiers), d'après l'URL demandée.
+  if (demande.lastIndexOf('.') < demande.lastIndexOf('/')) {
+    const url = demande.endsWith('/') ? demande : demande + '/';
+    const testsBrut = await lire('experiences', '[]');
+    const tests = JSON.parse(testsBrut);
+    for (let i = 0; i < tests.length; i++) {
+      const t = tests[i];
+      if (t.u.indexOf(url) === -1) continue;
+      // Ordre : ?ab=a|b (vérification, aperçu) > témoin collant > tirage selon la part de B.
+      const force = req.querystring.ab ? req.querystring.ab.value : null;
+      const temoin = req.cookies['bdc_ab_' + t.c] ? req.cookies['bdc_ab_' + t.c].value : null;
+      let v = null;
+      if (force === 'a' || force === 'b') v = force;
+      else if (temoin === 'a' || temoin === 'b') v = temoin;
+      else v = Math.random() * 100 < t.p ? 'b' : 'a';
+      if (v === 'b') req.uri = '/ab/' + t.c + req.uri;
+      break; // un seul test par page
+    }
+  }
+
+  // 5. Fichier index
   if (req.uri.endsWith('/')) req.uri += 'index.html';
   else if (req.uri.lastIndexOf('.') < req.uri.lastIndexOf('/')) req.uri += '/index.html';
 

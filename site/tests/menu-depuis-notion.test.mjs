@@ -14,6 +14,7 @@ const ACTUEL = [
   ligne('Transition vers l’électrique à Vaughan', 'Electric transition in Vaughan', '/fr/campagnes/vaughan-transition-electrique/', '/en/campaigns/vaughan-electric-transition/', 20, 'Campagnes'),
   ligne('Sciences de la vie à Burnaby', 'Life sciences in Burnaby', '/fr/campagnes/burnaby-sciences-vie/', '/en/campaigns/burnaby-life-sciences/', 10, 'Campagnes'),
   ligne('À propos', 'About', '/fr/a-propos/', '/en/about/', 50),
+  ligne('Fusion BDC-EDC', 'BDC-EDC merger', '/fr/annonces/fusion-bdc-edc/', '/en/announcements/bdc-edc-merger/', 55),
   ligne('Carrières', 'Careers', 'https://www.bdc.ca/fr/carrieres', 'https://www.bdc.ca/en/careers', 60),
   ligne('Nous joindre', 'Contact us', 'https://www.bdc.ca/fr/nous-joindre', 'https://www.bdc.ca/en/contact-us', 70),
 ];

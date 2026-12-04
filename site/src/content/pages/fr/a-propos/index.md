@@ -24,6 +24,10 @@ modules:
       - { libelle: Développement durable, url: https://www.bdc.ca/fr/a-propos/developpement-durable }
       - { libelle: Centre des médias, url: https://www.bdc.ca/fr/a-propos/centre-des-medias }
       - { libelle: Gouvernance d'entreprise, url: https://www.bdc.ca/fr/a-propos/gouvernance-entreprise }
+  - type: image
+    image: bureau-conseil
+    legende: "Nos équipes conseillent les entrepreneurs à chaque étape de leur croissance"
+    format: 21/9
   - type: cartes
     titre: Ce que nous pouvons faire pour votre PME
     colonnes: 3

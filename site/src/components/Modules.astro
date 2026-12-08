@@ -17,6 +17,7 @@ import AppelAction from './modules/AppelAction.astro';
 import ListeRessources from './modules/ListeRessources.astro';
 import Avis from './modules/Avis.astro';
 import CalculatricePret from './modules/CalculatricePret.astro';
+import RendezVous from './modules/RendezVous.astro';
 
 interface Props {
   page: CollectionEntry<'pages'>;
@@ -47,6 +48,7 @@ const ressource = page.data.gabarit === 'ressource';
     case 'appel-action': return <AppelAction {...m} />;
     case 'ressources': return <ListeRessources {...m} langue={langue} />;
     case 'avis': return <Avis {...m} langue={langue} />;
+    case 'rendez-vous': return <RendezVous {...m} langue={langue} />;
     case 'calculatrice-pret': return <CalculatricePret {...m} langue={langue} />;
     case 'contenu': return <div class="section conteneur prose"><Content />{ressource && <div data-fin-ressource aria-hidden="true" style="block-size:1px"></div>}</div>;
   }

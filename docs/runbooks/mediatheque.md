@@ -22,6 +22,14 @@ Décision : [ADR 0020](../adr/0020-mediatheque.md). Page : www.pocbdc.info/fr/me
 4. Après la fusion, le workflow « Médiathèque vers Notion » l'ajoute à la base Notion
    « Médiathèque » (aperçu compris).
 
+### Une image gratuite et sans enjeu de droits
+Le plus sûr est une **illustration originale** créée pour le PoC (dessin vectoriel, aucune
+personne, aucun logo ni marque) : elle appartient au projet, sans licence à respecter. C'est
+le cas de `aluminerie` (campagne aluminium de la région de Québec), de `borne-recharge` et de
+`usine-fabrication`. Autre option : une image du domaine public ou sous licence CC0, en notant
+l'adresse de la source et la licence dans `droits`. Les banques d'images gratuites (Unsplash,
+Pexels) ont leurs propres conditions et ne sont pas joignables depuis l'environnement de Ti-Joe.
+
 ## Utiliser une image dans une page
 
 L'identifiant d'une image est affiché sous son titre dans la page Médiathèque

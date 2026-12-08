@@ -1,0 +1,62 @@
+---
+/**
+ * Prise de rendez-vous avec un directeur de comptes (ADR 0024).
+ * Avec « url » (lien HubSpot Meetings, gratuit) : le bouton ouvre le calendrier de HubSpot
+ * dans un nouvel onglet. Aucun script ni témoin de HubSpot n'est chargé sur notre site, donc
+ * rien à ajouter au bandeau de consentement (Loi 25).
+ * Sans « url » : le bouton mène au formulaire de la campagne et pré-remplit le message
+ * (« Je souhaite prendre rendez-vous… »), le temps de créer le lien dans HubSpot.
+ * Le clic est mesuré (GA4 « rendez_vous_clic ») seulement si la mesure d'audience est acceptée.
+ */
+import { t, type Langue } from '../../i18n/ui';
+
+interface Props {
+  titre: string; texte?: string; campagne: string; url?: string;
+  duree: number; points: string[]; langue: Langue;
+}
+const { titre, texte, campagne, url, duree, points, langue } = Astro.props;
+const ui = t(langue).rendezVous;
+---
+<section class="section" id={`rendez-vous-${campagne}`}>
+  <div class="conteneur">
+    <div class="rendez-vous">
+      <div>
+        <h2>{titre}</h2>
+        {texte && <p>{texte}</p>}
+        <ul class="rendez-vous__points">
+          <li>{ui.duree.replace('{n}', String(duree))}</li>
+          {points.map((p) => <li>{p}</li>)}
+        </ul>
+      </div>
+      <div class="rendez-vous__action">
+        {url
+          ? <a class="bouton" href={url} target="_blank" rel="noopener" data-rendez-vous={campagne} data-mode="calendrier">
+              {ui.choisir}<span class="visuellement-cache"> {ui.nouvelOnglet}</span>
+            </a>
+          : <a class="bouton" href={`#formulaire-${campagne}`} data-rendez-vous={campagne} data-mode="formulaire" data-message={ui.message}>
+              {ui.demander}
+            </a>}
+        <p class="rendez-vous__note">{url ? ui.noteCalendrier : ui.noteFormulaire}</p>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import { mesurer } from '../../scripts/mesure';
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-rendez-vous]')) {
+    a.addEventListener('click', () => {
+      mesurer({ event: 'rendez_vous_clic', campagne: a.dataset.rendezVous, mode: a.dataset.mode });
+      if (a.dataset.mode !== 'formulaire') return;
+      // Pré-remplit le message du formulaire de la campagne (si le champ existe et est vide).
+      const champ = document.querySelector<HTMLTextAreaElement>(`${a.getAttribute('href')} textarea[name="message"]`);
+      if (champ && !champ.value) champ.value = a.dataset.message ?? '';
+    });
+  }
+</script>
+<style>
+  .rendez-vous { display: grid; gap: var(--esp-6); align-items: center; padding: var(--esp-8); background: var(--poc-color-bg-surface-tertiary); border-left: 6px solid var(--poc-color-bg-fill-brand); border-radius: var(--poc-border-radius-card); }
+  @media (min-width: 48rem) { .rendez-vous { grid-template-columns: 2fr 1fr; } }
+  .rendez-vous h2 { font-size: var(--poc-text-heading-lg-font-size, 1.5rem); }
+  .rendez-vous__points { margin: 0; padding-left: 1.25rem; }
+  .rendez-vous__note { margin: var(--esp-3) 0 0; font-size: var(--taille-xs); color: var(--couleur-texte-doux); }
+</style>

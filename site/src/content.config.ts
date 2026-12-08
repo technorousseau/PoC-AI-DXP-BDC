@@ -93,6 +93,21 @@ const module = z.discriminatedUnion('type', [
     typeRessource: z.enum(idsTypes).optional(),
     limite: z.number().int().min(1).max(60).optional(),
   }),
+  /**
+   * Prise de rendez-vous avec un directeur de comptes (ADR 0024) : lien HubSpot Meetings
+   * (ouvert dans un nouvel onglet) ou, sans lien, renvoi au formulaire de la même campagne.
+   */
+  z.object({
+    type: z.literal('rendez-vous'),
+    titre: z.string(),
+    texte: z.string().optional(),
+    /** Même identifiant que le formulaire de la page (repli et mesure GA4). */
+    campagne: z.string().regex(/^[a-z0-9-]{3,64}$/),
+    /** Lien de réunion HubSpot (Meetings), ex. https://meetings-na3.hubspot.com/<nom>. */
+    url: z.url().regex(/^https:\/\/meetings(-[a-z0-9]+)?\.hubspot\.com\//).optional(),
+    duree: z.number().int().min(15).max(120).default(30),
+    points: z.array(z.string()).max(4).default([]),
+  }),
   /** Avis du visiteur (« Cette ressource vous a-t-elle aidé? ») : GA4 et sondage Formbricks de suivi. */
   z.object({ type: z.literal('avis'), question: z.string().optional() }),
   /** Calculatrice de remboursement de prêt (outil interactif, calcul dans le navigateur). */

@@ -31,6 +31,15 @@ export const ui = {
       merciTelechargement: 'Merci! Votre guide est prêt à télécharger.',
       consentement: 'Nous utilisons ces renseignements seulement pour répondre à votre demande. Vous pouvez retirer votre consentement en tout temps.',
     },
+    rendezVous: {
+      duree: 'Rencontre de {n} minutes, en personne ou en visioconférence',
+      choisir: 'Choisir une plage horaire',
+      demander: 'Demander un rendez-vous',
+      nouvelOnglet: '(s’ouvre dans un nouvel onglet)',
+      message: 'Je souhaite prendre rendez-vous avec un directeur de comptes.',
+      noteCalendrier: 'Le calendrier s’ouvre dans un nouvel onglet, sur le site de notre outil de rendez-vous (HubSpot).',
+      noteFormulaire: 'Remplissez le formulaire ci-dessous et nous vous proposerons une plage horaire.',
+    },
     regional: {
       titre: 'Votre centre d’affaires',
       bcm: 'Votre personne-ressource',
@@ -104,6 +113,15 @@ export const ui = {
       merci: 'Thank you! We have received your request. A member of our team will contact you shortly.',
       merciTelechargement: 'Thank you! Your guide is ready to download.',
       consentement: 'We use this information only to respond to your request. You can withdraw your consent at any time.',
+    },
+    rendezVous: {
+      duree: '{n}-minute meeting, in person or by video call',
+      choisir: 'Choose a time slot',
+      demander: 'Request a meeting',
+      nouvelOnglet: '(opens in a new tab)',
+      message: 'I would like to book a meeting with an account manager.',
+      noteCalendrier: 'The calendar opens in a new tab, on our booking tool’s site (HubSpot).',
+      noteFormulaire: 'Fill out the form below and we will suggest a time slot.',
     },
     regional: {
       titre: 'Your business centre',

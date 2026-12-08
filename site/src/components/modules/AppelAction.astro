@@ -1,0 +1,27 @@
+---
+/** Appel à l'action : titre, phrase et un ou deux boutons (ADR 0023). */
+interface Lien { libelle: string; url: string }
+interface Props { titre: string; texte?: string; bouton: Lien; secondaire?: Lien }
+const { titre, texte, bouton, secondaire } = Astro.props;
+---
+<section class="section">
+  <div class="conteneur">
+    <div class="appel-action">
+      <div>
+        <h2>{titre}</h2>
+        {texte && <p>{texte}</p>}
+      </div>
+      <div class="appel-action__boutons">
+        <a class="bouton" href={bouton.url} data-appel-action={bouton.url}>{bouton.libelle}</a>
+        {secondaire && <a class="bouton bouton--outline" href={secondaire.url}>{secondaire.libelle}</a>}
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .appel-action { display: grid; gap: var(--esp-6); align-items: center; padding: var(--esp-8); background: var(--poc-color-bg-surface-tertiary); border-left: 6px solid var(--poc-color-bg-fill-brand); border-radius: var(--poc-border-radius-card); }
+  @media (min-width: 48rem) { .appel-action { grid-template-columns: 2fr 1fr; } }
+  .appel-action h2 { font-size: var(--poc-text-heading-lg-font-size, 1.5rem); }
+  .appel-action p:last-child { margin-bottom: 0; }
+  .appel-action__boutons { display: flex; flex-wrap: wrap; gap: var(--esp-3); }
+</style>

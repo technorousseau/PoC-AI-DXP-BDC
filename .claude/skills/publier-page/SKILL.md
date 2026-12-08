@@ -19,7 +19,9 @@ description: Créer ou mettre à jour une page du site en français et en anglai
    Une nouvelle page reçoit une `cleTraduction` courte en français (ex. `etude-defense`)
    et un `chemin` par langue (FR : `a-propos/…`, EN : `about/…`).
 3. **Choisir le gabarit et les modules.** `accueil-section` pour une page d'accueil de
-   section (modules), `article` pour du texte long (module `contenu` + corps Markdown).
+   section (modules), `article` pour du texte long (module `contenu` + corps Markdown),
+   `ressource` pour la section Ressources (champ `ressource` : type, sujet, résumé, date;
+   voir `docs/runbooks/ressources.md`). Une ressource inspirée de bdc.ca est réécrite, jamais copiée.
    N'utilise que les modules définis dans `site/src/content.config.ts`.
    Les images viennent uniquement de la Médiathèque, par identifiant (héros, cartes,
    module `image`) : voir la compétence `gerer-images`. Un champ « Image » Notion vide = pas d'image.

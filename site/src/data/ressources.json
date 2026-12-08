@@ -1,0 +1,22 @@
+{
+  "$commentaire": "Classement des ressources (ADR 0023). Mêmes identifiants en FR et en EN. Ajouter un sujet ou un type ici le rend disponible dans l'en-tête des pages (champ « ressource »), dans les filtres de l'accueil Ressources et dans Notion (propriétés « Sujet » et « Type de ressource »). Les 10 sujets reprennent les défis de la section Articles et outils de bdc.ca.",
+  "sujets": [
+    { "id": "demarrer", "fr": "Démarrer ou acheter une entreprise", "en": "Start or buy a business" },
+    { "id": "strategie", "fr": "Stratégie et planification", "en": "Business strategy and planning" },
+    { "id": "finances", "fr": "Argent et finances", "en": "Money and finance" },
+    { "id": "marketing", "fr": "Marketing, ventes et exportation", "en": "Marketing, sales and export" },
+    { "id": "employes", "fr": "Employés", "en": "Employees" },
+    { "id": "operations", "fr": "Opérations", "en": "Operations" },
+    { "id": "technologie", "fr": "Technologie", "en": "Technology" },
+    { "id": "releve", "fr": "Relève et vente d’entreprise", "en": "Change of ownership" },
+    { "id": "competences", "fr": "Compétences entrepreneuriales", "en": "Entrepreneurial skills" },
+    { "id": "durabilite", "fr": "Durabilité", "en": "Sustainability" }
+  ],
+  "types": [
+    { "id": "article", "fr": "Article", "en": "Article" },
+    { "id": "guide", "fr": "Guide", "en": "Guide" },
+    { "id": "modele", "fr": "Modèle", "en": "Template" },
+    { "id": "outil", "fr": "Outil", "en": "Tool" },
+    { "id": "webinaire", "fr": "Webinaire", "en": "Webinar" }
+  ]
+}

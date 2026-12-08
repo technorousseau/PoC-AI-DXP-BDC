@@ -1,0 +1,57 @@
+---
+/**
+ * Liste de ressources (ADR 0023). Avec « filtres » : filtre par sujet et par type, dans le
+ * navigateur (aucun serveur). Sans JavaScript, toutes les ressources restent affichées.
+ * Les filtres se partagent par l'adresse : ?sujet=finances&type=modele.
+ */
+import CarteRessource from '../CarteRessource.astro';
+import { t, type Langue } from '../../i18n/ui';
+import { ressources, sujets, types } from '../../lib/ressources';
+import '../../styles/champs.css';
+interface Props { titre: string; texte?: string; filtres?: boolean; sujet?: string; typeRessource?: string; limite?: number; langue: Langue }
+const { titre, texte, filtres = false, sujet, typeRessource, limite, langue } = Astro.props;
+const ui = t(langue).ressources;
+let liste = (await ressources(langue)).filter((r) => (!sujet || r.data.ressource.sujet === sujet) && (!typeRessource || r.data.ressource.type === typeRessource));
+if (limite) liste = liste.slice(0, limite);
+// Seuls les sujets et types présents sont proposés dans les filtres.
+const sujetsPresents = sujets.filter((s) => liste.some((r) => r.data.ressource.sujet === s.id));
+const typesPresents = types.filter((x) => liste.some((r) => r.data.ressource.type === x.id));
+const id = `ressources-${langue}`;
+---
+<section class="section liste-ressources" data-liste-ressources={filtres ? '' : undefined} aria-labelledby={`${id}-titre`}>
+  <div class="conteneur">
+    <h2 id={`${id}-titre`}>{titre}</h2>
+    {texte && <p>{texte}</p>}
+    {filtres && (
+      <form class="filtres" hidden data-filtres aria-label={ui.filtrer}>
+        <div class="champ">
+          <label class="champ__libelle" for={`${id}-sujet`}>{ui.sujet}</label>
+          <div class="champ__groupe"><div class="champ__enveloppe"><select class="champ__saisie" id={`${id}-sujet`} name="sujet">
+            <option value="">{ui.tous}</option>
+            {sujetsPresents.map((s) => <option value={s.id}>{s[langue]}</option>)}
+          </select></div></div>
+        </div>
+        <div class="champ">
+          <label class="champ__libelle" for={`${id}-type`}>{ui.type}</label>
+          <div class="champ__groupe"><div class="champ__enveloppe"><select class="champ__saisie" id={`${id}-type`} name="type">
+            <option value="">{ui.tousTypes}</option>
+            {typesPresents.map((x) => <option value={x.id}>{x[langue]}</option>)}
+          </select></div></div>
+        </div>
+        <button class="bouton bouton--outline" type="reset">{ui.effacer}</button>
+      </form>
+    )}
+    {filtres && <p class="filtres__compte" role="status" data-compte data-libelles={JSON.stringify({ zero: ui.resultats(0), un: ui.resultats(1), plusieurs: ui.resultats(2).replace('2', '{n}') })}>{ui.resultats(liste.length)}</p>}
+    <ul class="grille-ressources">
+      {liste.map((r) => <CarteRessource r={r} langue={langue} />)}
+    </ul>
+  </div>
+</section>
+{filtres && <script>import '../../scripts/ressources.ts';</script>}
+<style>
+  .grille-ressources { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--esp-6); grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
+  .filtres:not([hidden]) { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--poc-space-200); margin-bottom: var(--esp-4); }
+  .filtres .champ { flex: 1 1 14rem; max-width: 22rem; }
+  .filtres select { width: 100%; }
+  .filtres__compte { font-weight: 700; }
+</style>

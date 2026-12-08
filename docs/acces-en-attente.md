@@ -11,6 +11,8 @@ Mis à jour le 3 décembre 2026 (soir).
 | Export GA4 → BigQuery (bac à sable) et compte de service en lecture | Résultats A/B dans GrowthBook | Martin | liaison faite le 3 décembre 2026 (projet `pocbdc-ab`, Montréal, export quotidien des événements seulement); compte de service `growthbook-lecture` créé (BigQuery User + Data Viewer) ([étapes](runbooks/tests-ab.md)) |
 | Compte GrowthBook (gratuit) relié à BigQuery | Analyse des tests A/B | Martin | connecté le 3 décembre 2026 (source BigQuery générique); reste la requête d'affectation et l'expérience, après le premier export |
 | Balises GTM `experiment_viewed` et `formulaire_envoye` | Mesure des tests A/B | Martin | publiées le 3 décembre 2026 |
+| Balise GTM des événements `ressource_*` (1 déclencheur, 1 balise) | Mesure de la section Ressources dans GA4 ([étapes](runbooks/ressources.md#mesure-dans-ga4-à-faire-une-fois-dans-gtm)) | Martin | à faire |
+| Sondage Formbricks relié à l'action `ressource-avis-non` | Savoir ce qui manquait quand une ressource n'a pas aidé | Martin | facultatif |
 | Espace Notion + connecteur Notion dans Claude | Rédaction dans le wiki | Martin | fait (2026-12-02) |
 | Intégration interne Notion « Ti-Joe recopie », connectée à la base Contenus, jeton dans le secret GitHub `NOTION_TOKEN` | Recopie automatique dans Notion des pages publiées hors Notion ([étapes](runbooks/configurer-notion.md#recopie-automatique-des-pages-publiées-hors-notion)) | Martin | à faire |
 | Clé API Anthropic (crédits prépayés) dans le secret `ANTHROPIC_API_KEY` | Déclencheur `@ti-joe` | Martin | reçu (2 décembre 2026) |

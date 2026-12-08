@@ -73,6 +73,9 @@ export const ui = {
       avisMerci: 'Merci de votre avis!',
       avisMerciNon: 'Merci! Dites-nous ce qui manquait : un court sondage peut s’ouvrir si vous avez accepté les témoins de mesure.',
     },
+    temoignageFictif: 'Témoignage fictif, pour la démonstration',
+    notes: 'Notes',
+    contact: { ecrire: 'Écrivez-nous', appeler: 'Appelez-nous', clavarder: 'Clavardez avec nous', clavarderTexte: 'Posez votre question à l’assistant du site.', clavarderBouton: 'Commencer à clavarder' },
     calculatrice: {
       montant: 'Montant du prêt ($)',
       taux: 'Taux d’intérêt annuel (%)',
@@ -156,6 +159,9 @@ export const ui = {
       avisMerci: 'Thank you for your feedback!',
       avisMerciNon: 'Thank you! Tell us what was missing: a short survey may open if you accepted analytics cookies.',
     },
+    temoignageFictif: 'Fictional testimonial, for demonstration',
+    notes: 'Notes',
+    contact: { ecrire: 'Write to us', appeler: 'Call us', clavarder: 'Chat with us', clavarderTexte: 'Ask the site assistant your question.', clavarderBouton: 'Start a chat' },
     calculatrice: {
       montant: 'Loan amount ($)',
       taux: 'Annual interest rate (%)',

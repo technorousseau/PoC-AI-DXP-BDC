@@ -1,0 +1,30 @@
+---
+/** Questions fréquentes en accordéon (ADR 0025) : details/summary, accessible sans JavaScript. */
+interface Lien { libelle: string; url: string }
+interface Props { titre: string; questions: { question: string; reponse: string }[]; lien?: Lien }
+const { titre, questions, lien } = Astro.props;
+---
+<section class="section conteneur">
+  <h2>{titre}</h2>
+  <div class="faq">
+    {questions.map((q) => (
+      <details class="faq__item">
+        <summary><h3 class="faq__question">{q.question}</h3></summary>
+        <div class="faq__reponse">{q.reponse.split(/\n\s*\n/).map((p) => <p>{p}</p>)}</div>
+      </details>
+    ))}
+  </div>
+  {lien && <p><a href={lien.url}>{lien.libelle}</a></p>}
+</section>
+<style>
+  .faq { max-width: 56rem; margin: var(--esp-6) 0; border-top: 1px solid var(--couleur-bordure); }
+  .faq__item { border-bottom: 1px solid var(--couleur-bordure); }
+  .faq__item summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: var(--esp-4); padding: var(--esp-4) 0; }
+  .faq__item summary::-webkit-details-marker { display: none; }
+  .faq__item summary::after { content: '+'; flex: none; font-size: 1.5rem; line-height: 1; color: var(--poc-color-text-brand); }
+  .faq__item[open] summary::after { content: '−'; }
+  .faq__item summary:focus-visible { outline: 3px solid var(--poc-color-border-focus); outline-offset: 2px; }
+  .faq__question { font-size: var(--taille-m); margin: 0; }
+  .faq__reponse { padding: 0 0 var(--esp-4); max-width: 48rem; }
+  .faq__reponse p:last-child { margin-bottom: 0; }
+</style>

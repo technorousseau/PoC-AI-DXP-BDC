@@ -7,7 +7,9 @@ import { construireMenu } from '../scripts/menu-depuis-notion.mjs';
 const ligne = (libelleFr, libelleEn, lienFr, lienEn, ordre, sousMenuDe = '', statut = 'Publié') => ({ libelleFr, libelleEn, lienFr, lienEn, ordre, sousMenuDe, statut });
 
 const ACTUEL = [
-  ligne('Financement', 'Financing', 'https://www.bdc.ca/fr/financement', 'https://www.bdc.ca/en/financing', 10),
+  ligne('Financement', 'Financing', '', '', 10),
+  ligne('Prêt aux petites entreprises', 'Small business loan', '/fr/financement/pret-petite-entreprise/', '/en/financing/small-business-loan/', 10, 'Financement'),
+  ligne('Tout le financement', 'All financing', 'https://www.bdc.ca/fr/financement', 'https://www.bdc.ca/en/financing', 20, 'Financement'),
   ligne('Consultation', 'Consulting', 'https://www.bdc.ca/fr/consultation', 'https://www.bdc.ca/en/consulting', 20),
   ligne('Industries', 'Industries', 'https://www.bdc.ca/fr/industries', 'https://www.bdc.ca/en/industries', 30),
   ligne('Ressources', 'Resources', '/fr/ressources/', '/en/resources/', 35),

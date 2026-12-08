@@ -18,6 +18,14 @@ import ListeRessources from './modules/ListeRessources.astro';
 import Avis from './modules/Avis.astro';
 import CalculatricePret from './modules/CalculatricePret.astro';
 import RendezVous from './modules/RendezVous.astro';
+import Options from './modules/Options.astro';
+import Etapes from './modules/Etapes.astro';
+import Liste from './modules/Liste.astro';
+import Admissibilite from './modules/Admissibilite.astro';
+import Temoignage from './modules/Temoignage.astro';
+import Faq from './modules/Faq.astro';
+import Contact from './modules/Contact.astro';
+import Notes from './modules/Notes.astro';
 
 interface Props {
   page: CollectionEntry<'pages'>;
@@ -50,6 +58,14 @@ const ressource = page.data.gabarit === 'ressource';
     case 'avis': return <Avis {...m} langue={langue} />;
     case 'rendez-vous': return <RendezVous {...m} langue={langue} />;
     case 'calculatrice-pret': return <CalculatricePret {...m} langue={langue} />;
+    case 'options': return <Options {...m} />;
+    case 'etapes': return <Etapes {...m} />;
+    case 'liste': return <Liste {...m} />;
+    case 'admissibilite': return <Admissibilite {...m} langue={langue} />;
+    case 'temoignage': return <Temoignage {...m} langue={langue} />;
+    case 'faq': return <Faq {...m} />;
+    case 'contact': return <Contact {...m} langue={langue} />;
+    case 'notes': return <Notes {...m} langue={langue} />;
     case 'contenu': return <div class="section conteneur prose"><Content />{ressource && <div data-fin-ressource aria-hidden="true" style="block-size:1px"></div>}</div>;
   }
 })}

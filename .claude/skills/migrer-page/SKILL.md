@@ -9,7 +9,8 @@ description: Migrer une page existante de bdc.ca vers le prototype (FR et EN), l
    exacte et la date de consultation; elles vont dans `sourceOriginale` et dans les
    `source`/`date` des statistiques.
 2. **Inventorier les blocs** de la page (héros, cartes, chiffres, liens, formulaires) et
-   associer chacun à un module existant. Si un bloc n'a pas d'équivalent, ne bricole pas :
+   associer chacun à un module existant. Une page de produit (financement, service) prend
+   le gabarit `produit` et ses modules (ADR 0025, exemple `fr/financement/pret-petite-entreprise.md`). Si un bloc n'a pas d'équivalent, ne bricole pas :
    liste-le dans la PR comme « module manquant » avec une proposition.
 3. **Écrire les fichiers** `site/src/content/pages/fr/…` et `…/en/…` (même `cleTraduction`).
    Les liens vers des sections hors portée pointent vers bdc.ca.

@@ -1,0 +1,55 @@
+---
+/**
+ * Bandeau « Parlez-nous » (ADR 0025) : courriel (lien vers un formulaire ou une page),
+ * téléphone et clavardage. Le bouton de clavardage ouvre l'assistant du site (ADR 0019).
+ */
+import { t, type Langue } from '../../i18n/ui';
+interface Lien { libelle: string; url: string }
+interface Props { titre: string; texte?: string; courriel?: Lien; telephone?: string; precisionTelephone?: string; clavardage?: boolean; langue: Langue }
+const { titre, texte, courriel, telephone, precisionTelephone, clavardage = false, langue } = Astro.props;
+const ui = t(langue).contact;
+---
+<section class="section section--alt">
+  <div class="conteneur">
+    <h2>{titre}</h2>
+    {texte && <p>{texte}</p>}
+    <ul class="contact">
+      {courriel && (
+        <li class="contact__option">
+          <h3>{ui.ecrire}</h3>
+          <a class="bouton bouton--outline" href={courriel.url}>{courriel.libelle}</a>
+        </li>
+      )}
+      {telephone && (
+        <li class="contact__option">
+          <h3>{ui.appeler}</h3>
+          <p class="contact__telephone"><a href={`tel:+${telephone.replace(/-/g, '')}`} data-telephone={telephone}>{telephone}</a></p>
+          {precisionTelephone && <p>{precisionTelephone}</p>}
+        </li>
+      )}
+      {clavardage && (
+        <li class="contact__option">
+          <h3>{ui.clavarder}</h3>
+          <p>{ui.clavarderTexte}</p>
+          <button type="button" class="bouton bouton--outline" data-ouvrir-assistant>{ui.clavarderBouton}</button>
+        </li>
+      )}
+    </ul>
+  </div>
+</section>
+<script>
+  // Ouvre la bulle de l'assistant du site (Assistant.astro) sans dupliquer sa logique.
+  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-ouvrir-assistant]')) {
+    b.addEventListener('click', () => {
+      const ouvrir = document.querySelector<HTMLButtonElement>('[data-assistant] [data-ouvrir]');
+      if (ouvrir?.getAttribute('aria-expanded') !== 'true') ouvrir?.click();
+      document.querySelector<HTMLTextAreaElement>('#assistant-question')?.focus();
+    });
+  }
+</script>
+<style>
+  .contact { list-style: none; padding: 0; margin: var(--esp-6) 0 0; display: grid; gap: var(--esp-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+  .contact__option { background: var(--couleur-fond); border: 1px solid var(--couleur-bordure); border-radius: var(--poc-border-radius-card); padding: var(--esp-6); }
+  .contact__option h3 { font-size: var(--taille-m); }
+  .contact__telephone { font-size: var(--poc-text-heading-md-font-size); font-weight: var(--poc-font-weight-700); }
+</style>

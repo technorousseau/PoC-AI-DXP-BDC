@@ -3,7 +3,16 @@
   "fr": [
     {
       "libelle": "Financement",
-      "url": "https://www.bdc.ca/fr/financement"
+      "sousMenu": [
+        {
+          "libelle": "Prêt aux petites entreprises",
+          "url": "/fr/financement/pret-petite-entreprise/"
+        },
+        {
+          "libelle": "Tout le financement",
+          "url": "https://www.bdc.ca/fr/financement"
+        }
+      ]
     },
     {
       "libelle": "Consultation",
@@ -54,7 +63,16 @@
   "en": [
     {
       "libelle": "Financing",
-      "url": "https://www.bdc.ca/en/financing"
+      "sousMenu": [
+        {
+          "libelle": "Small business loan",
+          "url": "/en/financing/small-business-loan/"
+        },
+        {
+          "libelle": "All financing",
+          "url": "https://www.bdc.ca/en/financing"
+        }
+      ]
     },
     {
       "libelle": "Consulting",

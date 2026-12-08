@@ -22,6 +22,17 @@ description: Créer ou mettre à jour une page du site en français et en anglai
    section (modules), `article` pour du texte long (module `contenu` + corps Markdown),
    `ressource` pour la section Ressources (champ `ressource` : type, sujet, résumé, date;
    voir `docs/runbooks/ressources.md`). Une ressource inspirée de bdc.ca est réécrite, jamais copiée.
+   `produit` pour une page de financement ou de service (modèle Notion « Nouvelle page de
+   financement », ADR 0025) : elle commence par un `heros` avec `bouton` (et `mention`
+   facultative), puis, dans l'ordre des sections Notion : `options`, `calculatrice-pret`,
+   `etapes` (`numerotees: false` pour « Comment ça fonctionne »), `liste`, `cartes`,
+   `admissibilite`, `etapes`, `temoignage` (`fictif: true` si la section le dit; un vrai
+   témoignage exige l'accord écrit du client, demande-le), `impact`, `faq`, `formulaire`
+   (`campagne` = la `cleTraduction`, le bouton du héros pointe vers
+   `#formulaire-<cle>`), `contact` et `notes` (renvois ¹ ² ³ dans le texte). Exemple complet :
+   `site/src/content/pages/fr/financement/pret-petite-entreprise.md`. Chemins
+   `financement/<cle>` (FR) et `financing/<key>` (EN). Les conditions du produit (montants,
+   délais, critères) viennent d'une source officielle (`sourceOriginale`), jamais devinées.
    N'utilise que les modules définis dans `site/src/content.config.ts`.
    Les images viennent uniquement de la Médiathèque, par identifiant (héros, cartes,
    module `image`) : voir la compétence `gerer-images`. Un champ « Image » Notion vide = pas d'image.

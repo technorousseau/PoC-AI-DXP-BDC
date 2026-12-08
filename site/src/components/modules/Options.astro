@@ -1,0 +1,48 @@
+---
+/** Options comparées côte à côte (gabarit « produit », ADR 0025) : points forts, critères et bouton. */
+interface Lien { libelle: string; url: string }
+interface Option { titre: string; etiquette?: string; points: string[]; titreCriteres?: string; criteres: string[]; bouton?: Lien }
+interface Props { titre: string; texte?: string; options: Option[]; note?: string; lien?: Lien }
+const { titre, texte, options, note, lien } = Astro.props;
+---
+<section class="section">
+  <div class="conteneur">
+    <h2>{titre}</h2>
+    {texte && <p class="options__intro">{texte}</p>}
+    <ul class="options" style={`--n:${options.length}`}>
+      {options.map((o) => (
+        <li class="option">
+          <h3 class="option__titre">{o.titre}</h3>
+          {o.etiquette && <p class="option__etiquette">{o.etiquette}</p>}
+          <ul class="option__points">{o.points.map((p) => <li>{p}</li>)}</ul>
+          {o.criteres.length > 0 && (
+            <div class="option__criteres">
+              {o.titreCriteres && <h4>{o.titreCriteres}</h4>}
+              <ul>{o.criteres.map((c) => <li>{c}</li>)}</ul>
+            </div>
+          )}
+          {o.bouton && <a class="bouton option__bouton" href={o.bouton.url} data-appel-action={o.bouton.url}>{o.bouton.libelle}<span class="visuellement-cache"> : {o.titre}</span></a>}
+        </li>
+      ))}
+    </ul>
+    {note && <p class="options__note">{note}</p>}
+    {lien && <p><a href={lien.url}>{lien.libelle}</a></p>}
+  </div>
+</section>
+<style>
+  .options__intro { max-width: 48rem; }
+  .options { list-style: none; padding: 0; margin: var(--esp-6) 0 0; display: grid; gap: var(--esp-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+  @media (min-width: 60rem) { .options { grid-template-columns: repeat(var(--n), 1fr); } }
+  .option { display: flex; flex-direction: column; background: var(--couleur-fond); border: 1px solid var(--couleur-bordure); border-top: 6px solid var(--poc-color-bg-fill-brand); border-radius: var(--poc-border-radius-card); padding: var(--esp-6); box-shadow: var(--ombre); }
+  .option__titre { font-size: var(--poc-text-heading-lg-font-size, 1.5rem); margin-bottom: var(--esp-2); }
+  .option__etiquette { display: inline-block; align-self: flex-start; margin: 0 0 var(--esp-4); padding: var(--esp-1, 0.25rem) var(--esp-3); background: var(--poc-color-bg-surface-tertiary); border-radius: var(--poc-border-radius-button); font-weight: var(--poc-font-weight-700); font-size: var(--poc-text-body-sm-font-size); }
+  .option__points { padding: 0; list-style: none; }
+  .option__points li { position: relative; padding-left: 1.75rem; margin-bottom: var(--esp-2); }
+  .option__points li::before { content: ''; position: absolute; left: 0.25rem; top: 0.3em; width: 0.5rem; height: 0.9rem; border: solid var(--poc-color-text-brand); border-width: 0 3px 3px 0; transform: rotate(45deg); }
+  .option__criteres { margin-top: var(--esp-4); padding-top: var(--esp-4); border-top: 1px solid var(--couleur-bordure); }
+  .option__criteres h4 { font-size: var(--poc-text-body-md-font-size); margin-bottom: var(--esp-2); }
+  .option__criteres ul { margin: 0; padding-left: 1.25rem; }
+  .option__bouton { margin-top: auto; align-self: flex-start; }
+  .option__criteres + .option__bouton, .option__points + .option__bouton { margin-top: var(--esp-6); }
+  .options__note { margin-top: var(--esp-6); font-size: var(--poc-text-body-sm-font-size); color: var(--poc-color-text-secondary); }
+</style>

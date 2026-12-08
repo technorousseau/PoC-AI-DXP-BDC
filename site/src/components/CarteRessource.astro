@@ -2,13 +2,13 @@
 /** Carte d'une ressource (accueil Ressources, ressources connexes, listes). ADR 0023. */
 import Media from './Media.astro';
 import { t, type Langue } from '../i18n/ui';
-import { dureeLecture, libelleSujet, libelleType, urlDe, type Ressource } from '../lib/ressources';
+import { format, libelleSujet, libelleType, urlDe, type Ressource } from '../lib/ressources';
 interface Props { r: Ressource; langue: Langue; niveau?: 'h2' | 'h3' }
 const { r, langue, niveau = 'h3' } = Astro.props;
 const ui = t(langue).ressources;
 const f = r.data.ressource;
 const Titre = niveau;
-const meta = f.fichier ? `${libelleType(f.type, langue)} · ${ui.pages(f.fichier.pages)}` : `${libelleType(f.type, langue)} · ${ui.lecture(dureeLecture(r))}`;
+const meta = `${libelleType(f.type, langue)} · ${format(r, ui)}`;
 ---
 <li class="carte-ressource" data-sujet={f.sujet} data-type={f.type}>
   {f.image && <Media id={f.image} langue={langue} ratio="16/9" sizes="(min-width: 60rem) 33vw, 100vw" class="carte-ressource__image" />}

@@ -7,7 +7,7 @@ import Modules from './Modules.astro';
 import Media from './Media.astro';
 import CarteRessource from './CarteRessource.astro';
 import { t } from '../i18n/ui';
-import { accueilRessources, connexes, dateLongue, dureeLecture, libelleSujet, libelleType, type Ressource } from '../lib/ressources';
+import { accueilRessources, connexes, dateLongue, format, libelleSujet, libelleType, type Ressource } from '../lib/ressources';
 interface Props { page: Ressource }
 const { page } = Astro.props;
 const d = page.data;
@@ -28,7 +28,7 @@ const formulaire = d.modules.find((m) => m.type === 'formulaire');
         <h1>{d.titre}</h1>
         <p class="entete-ressource__resume">{f.resume}</p>
         <p class="entete-ressource__meta">
-          {f.fichier ? ui.pages(f.fichier.pages) : ui.lecture(dureeLecture(page))}
+          {format(page, ui)}
           <span aria-hidden="true"> · </span>
           {ui.miseAJour} <time datetime={f.miseAJour.toISOString().slice(0, 10)}>{dateLongue(f.miseAJour, langue)}</time>
         </p>

@@ -43,3 +43,11 @@ export const urlDe = (p: Page) => `/${p.data.langue}/${p.data.chemin}/`;
 
 export const dateLongue = (d: Date, l: Langue) =>
   d.toLocaleDateString(l === 'fr' ? 'fr-CA' : 'en-CA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+/** Format affiché sur la carte et sous le titre : PDF et pages, outil interactif ou temps de lecture. */
+export function format(p: Ressource, ui: { pages: (n: number) => string; lecture: (m: number) => string; interactif: string }) {
+  const f = p.data.ressource;
+  if (f.fichier) return ui.pages(f.fichier.pages);
+  if (f.type === 'outil') return ui.interactif;
+  return ui.lecture(dureeLecture(p));
+}

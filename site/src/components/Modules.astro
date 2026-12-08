@@ -13,6 +13,10 @@ import Formulaire from './modules/Formulaire.astro';
 import ModuleImage from './modules/Image.astro';
 import Regional from './modules/Regional.astro';
 import Alerte from './modules/Alerte.astro';
+import AppelAction from './modules/AppelAction.astro';
+import ListeRessources from './modules/ListeRessources.astro';
+import Avis from './modules/Avis.astro';
+import CalculatricePret from './modules/CalculatricePret.astro';
 
 interface Props {
   page: CollectionEntry<'pages'>;
@@ -23,6 +27,8 @@ interface Props {
 const { page, centre, modules = page.data.modules } = Astro.props;
 const { Content } = await render(page);
 const langue = page.data.langue;
+// Ressource (ADR 0023) : repère de fin de texte pour l'événement GA4 « ressource_lue ».
+const ressource = page.data.gabarit === 'ressource';
 ---
 {modules.map((m) => {
   switch (m.type) {
@@ -38,6 +44,10 @@ const langue = page.data.langue;
     case 'regional': return <Regional {...m} langue={langue} centre={centre} fixe={page.data.region !== 'national'} />;
     case 'alerte': return <Alerte {...m} langue={langue} />;
     case 'image': return <ModuleImage {...m} langue={langue} />;
-    case 'contenu': return <div class="section conteneur prose"><Content /></div>;
+    case 'appel-action': return <AppelAction {...m} />;
+    case 'ressources': return <ListeRessources {...m} langue={langue} />;
+    case 'avis': return <Avis {...m} langue={langue} />;
+    case 'calculatrice-pret': return <CalculatricePret {...m} langue={langue} />;
+    case 'contenu': return <div class="section conteneur prose"><Content />{ressource && <div data-fin-ressource aria-hidden="true" style="block-size:1px"></div>}</div>;
   }
 })}

@@ -7,6 +7,11 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import classement from './data/ressources.json';
+
+/** Sujets et types de ressources (src/data/ressources.json, ADR 0023). */
+const idsSujets = classement.sujets.map((s) => s.id) as [string, ...string[]];
+const idsTypes = classement.types.map((t) => t.id) as [string, ...string[]];
 
 const lien = z.object({ libelle: z.string(), url: z.string() });
 
@@ -50,6 +55,8 @@ const module = z.discriminatedUnion('type', [
     /** Champs obligatoires en plus du courriel. */
     obligatoires: z.array(z.enum(['prenom', 'nom', 'entreprise', 'telephone', 'message'])).default([]),
     bouton: z.string().optional(),
+    /** Fichier offert après l'envoi (guide à télécharger) : le lien s'affiche avec le message de remerciement. */
+    telechargement: lien.optional(),
   }),
   z.object({
     type: z.literal('regional'),
@@ -71,6 +78,25 @@ const module = z.discriminatedUnion('type', [
     legende: z.string().optional(),
     format: z.enum(['16/9', '21/9', '4/3', '1/1']).default('16/9'),
   }),
+  /** Appel à l'action : un titre, une phrase et un ou deux boutons. */
+  z.object({ type: z.literal('appel-action'), titre: z.string(), texte: z.string().optional(), bouton: lien, secondaire: lien.optional() }),
+  /**
+   * Liste de ressources (ADR 0023), triée de la plus récente à la plus ancienne. Avec
+   * « filtres », le visiteur filtre par sujet et par type (accueil Ressources).
+   */
+  z.object({
+    type: z.literal('ressources'),
+    titre: z.string(),
+    texte: z.string().optional(),
+    filtres: z.boolean().default(false),
+    sujet: z.enum(idsSujets).optional(),
+    typeRessource: z.enum(idsTypes).optional(),
+    limite: z.number().int().min(1).max(60).optional(),
+  }),
+  /** Avis du visiteur (« Cette ressource vous a-t-elle aidé? ») : GA4 et sondage Formbricks de suivi. */
+  z.object({ type: z.literal('avis'), question: z.string().optional() }),
+  /** Calculatrice de remboursement de prêt (outil interactif, calcul dans le navigateur). */
+  z.object({ type: z.literal('calculatrice-pret'), titre: z.string(), texte: z.string().optional() }),
   z.object({ type: z.literal('contenu') }), // insère le corps Markdown de la page
 ]);
 
@@ -84,7 +110,7 @@ const pages = defineCollection({
     cleTraduction: z.string(),
     /** Chemin public sans la langue, ex. « a-propos/qui-nous-sommes ». */
     chemin: z.string(),
-    gabarit: z.enum(['accueil-section', 'article', 'centre']).default('article'),
+    gabarit: z.enum(['accueil-section', 'article', 'centre', 'ressource']).default('article'),
     fil: z.array(lien).default([]),
     region: z.string().default('national'),
     statut: z.enum(['brouillon', 'approuve', 'publie']).default('publie'),
@@ -93,12 +119,31 @@ const pages = defineCollection({
     sourceOriginale: z.url().optional(),
     modules: z.array(module).default([{ type: 'contenu' }]),
     /**
+     * Fiche d'une ressource (gabarit « ressource », ADR 0023) : classement, temps de lecture
+     * et fichier à télécharger. Le temps de lecture est calculé du texte s'il n'est pas donné.
+     */
+    ressource: z
+      .object({
+        type: z.enum(idsTypes),
+        sujet: z.enum(idsSujets),
+        resume: z.string().min(20).max(220),
+        miseAJour: z.coerce.date(),
+        duree: z.number().int().min(1).max(240).optional(),
+        image: z.string().optional(),
+        fichier: z.object({ url: z.string().regex(/^\/fichiers\/ressources\/[a-z0-9-]+\.pdf$/), pages: z.number().int().min(1) }).optional(),
+        /** Page de bdc.ca qui a inspiré la ressource (réécrite, jamais copiée). Non affichée. */
+        inspiration: z.url().optional(),
+      })
+      .optional(),
+    /**
      * Test A/B (ADR 0004) : modules de la variante B. Chaque module remplace le premier
      * module du même type de la version A; le reste de la page est identique.
      */
     varianteB: z
       .object({ experience: z.string().regex(/^[a-z0-9-]{3,40}$/), modules: z.array(module).min(1) })
       .optional(),
+  }).refine((p) => (p.gabarit === 'ressource') === Boolean(p.ressource), {
+    message: 'Le gabarit « ressource » exige le champ « ressource » (et seulement lui).',
   }),
 });
 

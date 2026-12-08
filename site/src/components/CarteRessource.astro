@@ -1,0 +1,32 @@
+---
+/** Carte d'une ressource (accueil Ressources, ressources connexes, listes). ADR 0023. */
+import Media from './Media.astro';
+import { t, type Langue } from '../i18n/ui';
+import { dureeLecture, libelleSujet, libelleType, urlDe, type Ressource } from '../lib/ressources';
+interface Props { r: Ressource; langue: Langue; niveau?: 'h2' | 'h3' }
+const { r, langue, niveau = 'h3' } = Astro.props;
+const ui = t(langue).ressources;
+const f = r.data.ressource;
+const Titre = niveau;
+const meta = f.fichier ? `${libelleType(f.type, langue)} · ${ui.pages(f.fichier.pages)}` : `${libelleType(f.type, langue)} · ${ui.lecture(dureeLecture(r))}`;
+---
+<li class="carte-ressource" data-sujet={f.sujet} data-type={f.type}>
+  {f.image && <Media id={f.image} langue={langue} ratio="16/9" sizes="(min-width: 60rem) 33vw, 100vw" class="carte-ressource__image" />}
+  <p class="carte-ressource__sujet">{libelleSujet(f.sujet, langue)}</p>
+  <Titre class="carte-ressource__titre"><a href={urlDe(r)}>{r.data.titre}</a></Titre>
+  <p class="carte-ressource__resume">{f.resume}</p>
+  <p class="carte-ressource__meta">{meta}</p>
+</li>
+<style>
+  .carte-ressource { position: relative; display: flex; flex-direction: column; background: var(--couleur-fond); border: 1px solid var(--couleur-bordure); border-top: 4px solid var(--couleur-accent); border-radius: var(--poc-border-radius-card); padding: var(--esp-6); box-shadow: var(--ombre); overflow: hidden; }
+  .carte-ressource[hidden] { display: none; }
+  .carte-ressource:focus-within { outline: 3px solid var(--couleur-lien); outline-offset: 2px; }
+  .carte-ressource :global(.carte-ressource__image) { order: -1; margin: calc(-1 * var(--esp-6)) calc(-1 * var(--esp-6)) var(--esp-4); width: calc(100% + 2 * var(--esp-6)); max-width: none; }
+  .carte-ressource__sujet { font-size: var(--taille-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--couleur-texte-doux); margin-bottom: var(--esp-2); }
+  .carte-ressource__titre { font-size: var(--taille-m); }
+  .carte-ressource__titre a { text-decoration: none; color: inherit; }
+  .carte-ressource__titre a::after { content: ''; position: absolute; inset: 0; } /* toute la carte est cliquable */
+  .carte-ressource__titre a:focus { outline: none; }
+  .carte-ressource:hover .carte-ressource__titre a { text-decoration: underline; }
+  .carte-ressource__meta { margin-top: auto; margin-bottom: 0; font-size: var(--taille-xs); color: var(--couleur-texte-doux); }
+</style>

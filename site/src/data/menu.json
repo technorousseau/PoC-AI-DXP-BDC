@@ -14,6 +14,10 @@
       "url": "https://www.bdc.ca/fr/industries"
     },
     {
+      "libelle": "Ressources",
+      "url": "/fr/ressources/"
+    },
+    {
       "libelle": "Campagnes",
       "sousMenu": [
         {
@@ -55,6 +59,10 @@
     {
       "libelle": "Industries",
       "url": "https://www.bdc.ca/en/industries"
+    },
+    {
+      "libelle": "Resources",
+      "url": "/en/resources/"
     },
     {
       "libelle": "Campaigns",

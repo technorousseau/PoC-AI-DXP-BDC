@@ -54,6 +54,13 @@ function nomCentre(region) {
   return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')).nom.fr : 'National';
 }
 
+/** Libellé français d'un sujet ou d'un type de ressource (src/data/ressources.json). */
+function libelleClassement(liste, id) {
+  const c = JSON.parse(readFileSync(join(RACINE, 'site/src/data/ressources.json'), 'utf8'));
+  // Notion refuse les virgules dans les options : « Marketing ventes et exportation ».
+  return (c[liste].find((x) => x.id === id)?.fr ?? id).replace(/,/g, '');
+}
+
 const gabaritNotion = (p) => (p.gabarit === 'accueil-section' && /^(campagnes|campaigns)\//.test(p.chemin) ? 'campagne' : p.gabarit === 'centre' ? 'accueil-section' : p.gabarit);
 
 /** Propriétés de la ligne Notion à partir de l'en-tête de la page. */
@@ -71,6 +78,11 @@ export function proprietes(p, prUrl, note) {
     'Notes pour Ti-Joe': texte(note),
   };
   const jour = (d) => new Date(d).toISOString().slice(0, 10);
+  // Ressource (ADR 0023) : sujet et type, mêmes libellés que les filtres du site.
+  if (p.ressource) {
+    props['Type de ressource'] = { select: { name: libelleClassement('types', p.ressource.type) } };
+    props.Sujet = { select: { name: libelleClassement('sujets', p.ressource.sujet) } };
+  }
   if (p.publication) props['Publier le'] = { date: { start: jour(p.publication) } };
   if (p.expiration) props['Expire le'] = { date: { start: jour(p.expiration) } };
   return props;
@@ -146,6 +158,7 @@ export function blocsModule(m) {
         titre2(m.titre),
         ...(m.texte ? [para(seg(m.texte))] : []),
         para(seg('Formulaire : ', { gras: true }), seg(`campagne ${m.campagne}, champs ${(m.champs ?? []).join(', ')}`)),
+        ...(m.telechargement ? [para(seg('Fichier offert après l’envoi : ', { gras: true }), lienSeg(m.telechargement))] : []),
       ];
     case 'regional':
       return [
@@ -164,6 +177,14 @@ export function blocsModule(m) {
         ...(m.legende ? [para(seg('Légende : ', { gras: true }), seg(m.legende))] : []),
         ...apercu(m.image, m.legende),
       ];
+    case 'appel-action':
+      return [titre2(m.titre), ...(m.texte ? [para(seg(m.texte))] : []), para(lienSeg(m.bouton)), ...(m.secondaire ? [para(lienSeg(m.secondaire))] : [])];
+    case 'ressources':
+      return [titre2(m.titre), para(seg('Liste de ressources', { gras: true }), seg(m.filtres ? ' avec filtres par sujet et par type' : ''))];
+    case 'avis':
+      return [para(seg('Avis : ', { gras: true }), seg('« Cette ressource vous a-t-elle aidé? » Oui / Non'))];
+    case 'calculatrice-pret':
+      return [titre2(m.titre), ...(m.texte ? [para(seg(m.texte))] : []), para(seg('Calculatrice de prêt (outil interactif)', { gras: true }))];
     default:
       return [];
   }

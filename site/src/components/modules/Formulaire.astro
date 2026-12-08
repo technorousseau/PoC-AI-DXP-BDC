@@ -12,8 +12,10 @@ type Champ = 'prenom' | 'nom' | 'entreprise' | 'telephone' | 'message';
 interface Props {
   titre: string; texte?: string; campagne: string; champs: Champ[]; obligatoires: Champ[];
   bouton?: string; langue: Langue; region: string;
+  /** Fichier offert après l'envoi (ex. guide) : lien affiché avec le message de remerciement. */
+  telechargement?: { libelle: string; url: string };
 }
-const { titre, texte, campagne, champs, obligatoires, bouton, langue, region } = Astro.props;
+const { titre, texte, campagne, champs, obligatoires, bouton, langue, region, telechargement } = Astro.props;
 const ui = t(langue).formulaire;
 const autocomplete: Record<Champ | 'courriel', string> = {
   prenom: 'given-name', nom: 'family-name', courriel: 'email', entreprise: 'organization', telephone: 'tel', message: 'off',
@@ -53,7 +55,12 @@ const id = (c: string) => `${campagne}-${c}-${langue}`;
       <p class="formulaire__consentement">{ui.consentement}</p>
       <button class="bouton" type="submit">{bouton ?? ui.bouton}</button>
     </form>
-    <p class="formulaire-merci" role="status" tabindex="-1" data-merci="campagne" hidden>{ui.merci}</p>
+    {telechargement
+      ? <div class="formulaire-merci" role="status" tabindex="-1" data-merci="campagne" hidden>
+          <p>{ui.merciTelechargement}</p>
+          <a class="bouton" href={telechargement.url} download data-telechargement>{telechargement.libelle}</a>
+        </div>
+      : <p class="formulaire-merci" role="status" tabindex="-1" data-merci="campagne" hidden>{ui.merci}</p>}
   </div>
 </section>
 <script>

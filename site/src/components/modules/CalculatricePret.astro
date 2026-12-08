@@ -1,0 +1,49 @@
+---
+/**
+ * Calculatrice de remboursement de prêt (ADR 0023) : versement mensuel d'un prêt à
+ * versements égaux, calculé dans le navigateur. Aucune donnée n'est envoyée.
+ */
+import { t, type Langue } from '../../i18n/ui';
+import '../../styles/champs.css';
+interface Props { titre: string; texte?: string; langue: Langue }
+const { titre, texte, langue } = Astro.props;
+const ui = t(langue).calculatrice;
+const id = (c: string) => `calc-${c}-${langue}`;
+---
+<section class="section section--alt" data-calculatrice={langue}>
+  <div class="conteneur">
+    <h2>{titre}</h2>
+    {texte && <p>{texte}</p>}
+    <form class="calculatrice" data-calculatrice-form>
+      <div class="champ">
+        <label class="champ__libelle" for={id('montant')}>{ui.montant}</label>
+        <div class="champ__groupe"><div class="champ__enveloppe"><input class="champ__saisie" id={id('montant')} name="montant" type="number" inputmode="decimal" min="1000" max="50000000" step="1000" value="100000" required /></div></div>
+      </div>
+      <div class="champ">
+        <label class="champ__libelle" for={id('taux')}>{ui.taux}</label>
+        <div class="champ__groupe"><div class="champ__enveloppe"><input class="champ__saisie" id={id('taux')} name="taux" type="number" inputmode="decimal" min="0" max="30" step="0.05" value="7" required /></div></div>
+      </div>
+      <div class="champ">
+        <label class="champ__libelle" for={id('duree')}>{ui.duree}</label>
+        <div class="champ__groupe"><div class="champ__enveloppe"><input class="champ__saisie" id={id('duree')} name="duree" type="number" inputmode="numeric" min="1" max="30" step="1" value="5" required /></div></div>
+      </div>
+      <button class="bouton" type="submit">{ui.calculer}</button>
+    </form>
+    <div role="status" aria-live="polite">
+      <dl class="calculatrice__resultat" data-resultat hidden>
+        <div><dt>{ui.versement}</dt><dd data-versement></dd></div>
+        <div><dt>{ui.interets}</dt><dd data-interets></dd></div>
+      </dl>
+    </div>
+    <p class="calculatrice__erreur" role="alert" data-erreur hidden>{ui.invalide}</p>
+    <p class="calculatrice__note">{ui.avertissement}</p>
+  </div>
+</section>
+<script>import '../../scripts/calculatrice.ts';</script>
+<style>
+  .calculatrice { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--poc-space-200); align-items: end; max-width: 56rem; }
+  .calculatrice__resultat { display: flex; flex-wrap: wrap; gap: var(--esp-8); margin: var(--esp-6) 0; }
+  .calculatrice__resultat dt { font-size: var(--taille-xs); color: var(--couleur-texte-doux); }
+  .calculatrice__resultat dd { margin: 0; font-size: var(--poc-text-heading-lg-font-size, 1.5rem); font-weight: 700; }
+  .calculatrice__note { font-size: var(--poc-text-body-sm-font-size); color: var(--poc-color-text-secondary); }
+</style>

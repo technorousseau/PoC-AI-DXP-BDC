@@ -114,3 +114,11 @@ test("images de la Médiathèque : aperçu dans Notion depuis le dépôt public"
   const cartes = blocsModule({ type: 'cartes', titre: 'T', cartes: [{ titre: 'A', image: 'bureau-conseil' }, { titre: 'B' }] });
   assert.equal(cartes.filter((b) => b.type === 'image').length, 1);
 });
+
+test('ressource : sujet et type de ressource en libellés français', async () => {
+  const { proprietes } = await import('../scripts/recopie-notion.mjs');
+  const props = proprietes({ titre: 'T', langue: 'en', cleTraduction: 'ressource-x', chemin: 'resources/x', gabarit: 'ressource', ressource: { type: 'modele', sujet: 'finances' } }, 'https://github.com/x/y/pull/1', '');
+  assert.equal(props.Gabarit.select.name, 'ressource');
+  assert.equal(props['Type de ressource'].select.name, 'Modèle');
+  assert.equal(props.Sujet.select.name, 'Argent et finances');
+});

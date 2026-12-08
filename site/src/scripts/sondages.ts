@@ -12,11 +12,14 @@ const FORMBRICKS = {
 };
 
 let demarre = false;
+let pret: Promise<typeof import('@formbricks/js').default | undefined> | undefined;
 
 export async function activerSondages(langue: 'fr' | 'en') {
   // Pas de sondage dans les aperçus de PR ni pendant le développement.
   if (demarre || import.meta.env.PUBLIC_APERCU === '1' || import.meta.env.DEV) return;
   demarre = true;
+  let fin: (f: typeof import('@formbricks/js').default | undefined) => void = () => {};
+  pret = new Promise((r) => (fin = r));
   try {
     const { default: formbricks } = await import('@formbricks/js');
     const { appUrl, workspaceId, environmentId } = FORMBRICKS;
@@ -27,7 +30,22 @@ export async function activerSondages(langue: 'fr' | 'en') {
     }
     // Code de langue tel que défini dans Formbricks (Configuration > Langues de l'espace).
     await formbricks.setLanguage(langue);
+    fin(formbricks);
   } catch (e) {
     console.warn('Sondages Formbricks indisponibles', e);
+    fin(undefined);
+  }
+}
+
+/**
+ * Déclenche une action Formbricks (« code action ») : un sondage relié à cette action dans
+ * Formbricks s'ouvre. Sans consentement (Formbricks non chargé), rien ne se passe.
+ */
+export async function declencherSondage(action: string) {
+  const formbricks = await pret;
+  try {
+    await formbricks?.track(action);
+  } catch (e) {
+    console.warn(`Action Formbricks « ${action} » non déclenchée`, e);
   }
 }

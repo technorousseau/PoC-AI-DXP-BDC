@@ -15,6 +15,7 @@ Tenue à jour par Ti-Joe Connaissant (Claude) dans la même PR que chaque change
   - [Configurer l'Espace Ti-Joe](runbooks/configurer-espace-ti-joe.md)
   - [Configurer l'assistant du site (chatbot)](runbooks/configurer-assistant.md)
   - [Utiliser la Médiathèque (images, point focal)](runbooks/mediatheque.md)
+  - [Section Ressources (publier, mesurer dans GA4)](runbooks/ressources.md)
   - [Tests A/B avec GrowthBook (variante, affectation au CDN, mesure)](runbooks/tests-ab.md)
   - [Configurer Google Tag Manager](runbooks/configurer-gtm.md)
   - [Configurer le relais vers HubSpot](runbooks/configurer-hubspot.md)

@@ -5,6 +5,9 @@ import Modules from '../../components/Modules.astro';
 import { pagesVisibles, urlAutreLangue } from '../../lib/pages';
 import { getEntry } from 'astro:content';
 import { experienceDe } from '../../lib/experiences';
+import Ressource from '../../components/Ressource.astro';
+import { accueilRessources, estRessource } from '../../lib/ressources';
+import { t } from '../../i18n/ui';
 
 export async function getStaticPaths() {
   const pages = await pagesVisibles();
@@ -20,7 +23,9 @@ const centre = d.region !== 'national' ? await getEntry('centres', d.region) : u
 if (d.region !== 'national' && !centre) throw new Error(`Centre inconnu « ${d.region} » dans ${page.id}`);
 // Test A/B : cette URL sert la variante A (la fonction CloudFront envoie la B sous /ab/).
 const exp = await experienceDe(page);
+// Ressource sans fil d'Ariane déclaré : Ressources › titre.
+const fil = estRessource(page) && d.fil.length === 0 ? [{ libelle: t(d.langue).ressources.accueil, url: accueilRessources[d.langue] }] : d.fil;
 ---
-<Base titre={d.titre} description={d.description} langue={d.langue} urlAutreLangue={urlAutre} fil={d.fil} canonique={d.sourceOriginale} experience={exp?.actif ? { cle: exp.cle, variante: 'a' } : undefined}>
-  <Modules page={page} centre={centre} />
+<Base titre={d.titre} description={d.description} langue={d.langue} urlAutreLangue={urlAutre} fil={fil} canonique={d.sourceOriginale} experience={exp?.actif ? { cle: exp.cle, variante: 'a' } : undefined}>
+  {estRessource(page) ? <Ressource page={page} /> : <Modules page={page} centre={centre} />}
 </Base>

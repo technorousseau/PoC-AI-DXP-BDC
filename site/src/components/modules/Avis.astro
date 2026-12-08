@@ -1,0 +1,30 @@
+---
+/**
+ * Avis sur une ressource (ADR 0023) : Oui / Non. Chaque réponse part vers GA4
+ * (événement ressource_avis, après consentement). Un « Non » déclenche aussi l'action
+ * Formbricks « ressource-avis-non », qui ouvre un court sondage si on l'a créé dans Formbricks.
+ */
+import { t, type Langue } from '../../i18n/ui';
+interface Props { question?: string; langue: Langue }
+const { question, langue } = Astro.props;
+const ui = t(langue).ressources;
+const id = `avis-${langue}`;
+---
+<section class="section avis" data-avis aria-labelledby={id}>
+  <div class="conteneur">
+    <h2 id={id} class="avis__question">{question ?? ui.avisQuestion}</h2>
+    <div class="avis__boutons">
+      <button type="button" class="bouton bouton--outline" data-reponse="oui">{ui.oui}</button>
+      <button type="button" class="bouton bouton--outline" data-reponse="non">{ui.non}</button>
+    </div>
+    <p class="avis__merci" role="status" data-merci-oui hidden>{ui.avisMerci}</p>
+    <p class="avis__merci" role="status" data-merci-non hidden>{ui.avisMerciNon}</p>
+  </div>
+</section>
+<script>import '../../scripts/ressources.ts';</script>
+<style>
+  .avis { padding-block: var(--esp-8); border-top: 1px solid var(--couleur-bordure); }
+  .avis__question { font-size: var(--taille-m); }
+  .avis__boutons { display: flex; gap: var(--esp-3); }
+  .avis__merci { margin-top: var(--esp-4); }
+</style>

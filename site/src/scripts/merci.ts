@@ -8,6 +8,9 @@ if (type) {
   // Conversion pour GA4 et les tests A/B : « #formulaire-<campagne> » nomme la campagne.
   const campagne = location.hash.startsWith('#formulaire-') ? location.hash.slice(12) : undefined;
   mesurer({ event: 'formulaire_envoye', type_formulaire: type, ...(campagne ? { campagne } : {}) });
+  // Inscription depuis une ressource (ADR 0023) : guide demandé ou infolettre.
+  const fiche = document.querySelector<HTMLElement>('[data-ressource]');
+  if (fiche) mesurer({ event: 'ressource_inscription', ressource: fiche.dataset.ressource, type_ressource: fiche.dataset.typeRessource, sujet: fiche.dataset.sujet, type_formulaire: type });
   const message = document.querySelector<HTMLElement>(`[data-merci="${CSS.escape(type)}"]`);
   if (message) {
     message.hidden = false;

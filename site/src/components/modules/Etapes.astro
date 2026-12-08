@@ -1,0 +1,31 @@
+---
+/** Étapes (gabarit « produit », ADR 0025) : « Comment ça fonctionne », « Comment faire une demande ». */
+interface Lien { libelle: string; url: string }
+interface Props { titre: string; texte?: string; numerotees?: boolean; etapes: { titre: string; texte: string }[]; lien?: Lien }
+const { titre, texte, numerotees = true, etapes, lien } = Astro.props;
+const Liste = numerotees ? 'ol' : 'ul';
+---
+<section class="section section--alt">
+  <div class="conteneur">
+    <h2>{titre}</h2>
+    {texte && <p class="etapes__intro">{texte}</p>}
+    <Liste class:list={['etapes', { 'etapes--numerotees': numerotees }]}>
+      {etapes.map((e) => (
+        <li class="etape">
+          <h3>{e.titre}</h3>
+          <p>{e.texte}</p>
+        </li>
+      ))}
+    </Liste>
+    {lien && <p><a href={lien.url}>{lien.libelle}</a></p>}
+  </div>
+</section>
+<style>
+  .etapes__intro { max-width: 48rem; }
+  .etapes { list-style: none; padding: 0; margin: var(--esp-6) 0 0; display: grid; gap: var(--esp-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); counter-reset: etape; }
+  .etape { background: var(--couleur-fond); border-radius: var(--poc-border-radius-card); padding: var(--esp-6); border: 1px solid var(--couleur-bordure); }
+  .etapes--numerotees .etape { counter-increment: etape; }
+  .etapes--numerotees .etape::before { content: counter(etape); display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-bottom: var(--esp-4); border-radius: 50%; background: var(--poc-color-bg-fill-brand); color: var(--poc-color-text-brand-on-bg-fill); font-weight: var(--poc-font-weight-700); font-size: var(--poc-text-heading-md-font-size); }
+  .etape h3 { font-size: var(--taille-m); }
+  .etape p:last-child { margin-bottom: 0; }
+</style>

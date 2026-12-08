@@ -132,6 +132,8 @@ export function blocsModule(m) {
         bloc('heading_1', [seg(m.titre)]),
         para(seg(m.accroche, { gras: true })),
         ...(m.intro ? [para(seg(m.intro))] : []),
+        ...(m.bouton ? [para(seg('Bouton : ', { gras: true }), seg(m.bouton.libelle))] : []),
+        ...(m.mention ? [para(seg(m.mention))] : []),
         ...(m.image ? [para(seg('Image : '), seg(m.image)), ...apercu(m.image)] : []),
       ];
     case 'liens-rapides':
@@ -185,6 +187,39 @@ export function blocsModule(m) {
       return [para(seg('Avis : ', { gras: true }), seg('« Cette ressource vous a-t-elle aidé? » Oui / Non'))];
     case 'calculatrice-pret':
       return [titre2(m.titre), ...(m.texte ? [para(seg(m.texte))] : []), para(seg('Calculatrice de prêt (outil interactif)', { gras: true }))];
+    // Page produit (gabarit « produit », ADR 0025) : mêmes sections que le modèle Notion « Nouvelle page de financement ».
+    case 'options':
+      return [
+        titre2(m.titre),
+        ...(m.texte ? [para(seg(m.texte))] : []),
+        ...m.options.flatMap((o) => [
+          bloc('heading_3', [seg(o.etiquette ? `${o.titre} (${o.etiquette})` : o.titre)]),
+          ...o.points.map((x) => puce(seg(x))),
+          ...((o.criteres ?? []).length ? [para(seg(`${o.titreCriteres ?? 'Critères'} : `, { gras: true }), seg(o.criteres.join(' · ')))] : []),
+          ...(o.bouton ? [para(seg('Bouton : ', { gras: true }), seg(o.bouton.libelle))] : []),
+        ]),
+        ...(m.note ? [para(seg(m.note))] : []),
+      ];
+    case 'etapes':
+      return [titre2(m.titre), ...(m.texte ? [para(seg(m.texte))] : []), ...m.etapes.map((e) => bloc(m.numerotees === false ? 'bulleted_list_item' : 'numbered_list_item', [seg(e.titre, { gras: true }), seg(` : ${e.texte}`)]))];
+    case 'liste':
+      return [titre2(m.titre), ...(m.texte ? [para(seg(m.texte))] : []), ...m.elements.map((x) => puce(seg(x)))];
+    case 'admissibilite':
+      return [titre2(m.titre), ...(m.texte ? [para(seg(m.texte))] : []), ...m.criteres.map((c) => puce(seg(c.libelle, { gras: true }), seg(` : ${c.exigence}`)))];
+    case 'temoignage':
+      return [titre2(m.fictif ? 'Témoignage (fictif)' : 'Témoignage'), bloc('quote', [seg(m.citation)]), para(seg(m.nom, { gras: true }), seg(`, ${m.role}`))];
+    case 'faq':
+      return [titre2(m.titre), ...m.questions.flatMap((q) => [bloc('heading_3', [seg(q.question)]), para(seg(q.reponse))])];
+    case 'contact':
+      return [
+        titre2(m.titre),
+        ...(m.texte ? [para(seg(m.texte))] : []),
+        ...(m.courriel ? [puce(seg('Courriel : ', { gras: true }), lienSeg(m.courriel))] : []),
+        ...(m.telephone ? [puce(seg('Téléphone : ', { gras: true }), seg(m.telephone + (m.precisionTelephone ? ` (${m.precisionTelephone})` : '')))] : []),
+        ...(m.clavardage ? [puce(seg('Clavardage : ', { gras: true }), seg('oui (assistant du site)'))] : []),
+      ];
+    case 'notes':
+      return [titre2(m.titre ?? 'Notes'), ...m.notes.map((n) => bloc('numbered_list_item', [seg(n)]))];
     default:
       return [];
   }

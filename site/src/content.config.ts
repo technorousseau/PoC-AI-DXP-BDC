@@ -33,7 +33,12 @@ const statistique = z.object({
 });
 
 const module = z.discriminatedUnion('type', [
-  z.object({ type: z.literal('heros'), titre: z.string(), accroche: z.string(), intro: z.string().optional(), image: z.string().optional() }),
+  z.object({
+    type: z.literal('heros'), titre: z.string(), accroche: z.string(), intro: z.string().optional(), image: z.string().optional(),
+    /** Bouton principal (ex. « Vérifier mon admissibilité ») et courte mention sous le bouton (gabarit « produit », ADR 0025). */
+    bouton: lien.optional(),
+    mention: z.string().optional(),
+  }),
   z.object({ type: z.literal('liens-rapides'), titre: z.string(), liens: z.array(lien) }),
   z.object({ type: z.literal('cartes'), titre: z.string(), colonnes: z.number().int().min(2).max(4).default(3), cartes: z.array(carte) }),
   z.object({ type: z.literal('mission'), titre: z.string(), texte: z.string(), lien: lien.optional() }),
@@ -112,6 +117,75 @@ const module = z.discriminatedUnion('type', [
   z.object({ type: z.literal('avis'), question: z.string().optional() }),
   /** Calculatrice de remboursement de prêt (outil interactif, calcul dans le navigateur). */
   z.object({ type: z.literal('calculatrice-pret'), titre: z.string(), texte: z.string().optional() }),
+  /* ---- Page produit (gabarit « produit », ADR 0025) : modules réutilisables sur toute page. ---- */
+  /** Options comparées côte à côte (ex. deux formules de prêt) : points forts, critères et bouton. */
+  z.object({
+    type: z.literal('options'),
+    titre: z.string(),
+    texte: z.string().optional(),
+    options: z.array(z.object({
+      titre: z.string(),
+      /** Courte étiquette sous le titre (ex. « Approbation plus rapide »). */
+      etiquette: z.string().optional(),
+      points: z.array(z.string()).min(1),
+      titreCriteres: z.string().optional(),
+      criteres: z.array(z.string()).default([]),
+      bouton: lien.optional(),
+    })).min(2).max(3),
+    /** Phrase sous les options (ex. « Respecter les critères ne garantit pas l'approbation. »). */
+    note: z.string().optional(),
+    lien: lien.optional(),
+  }),
+  /** Étapes numérotées (« Comment ça fonctionne », « Comment faire une demande »). */
+  z.object({
+    type: z.literal('etapes'),
+    titre: z.string(),
+    texte: z.string().optional(),
+    numerotees: z.boolean().default(true),
+    etapes: z.array(z.object({ titre: z.string(), texte: z.string() })).min(2).max(6),
+    lien: lien.optional(),
+  }),
+  /** Liste à puces en grille (ex. « À quoi peut servir le prêt »). */
+  z.object({ type: z.literal('liste'), titre: z.string(), texte: z.string().optional(), elements: z.array(z.string()).min(2).max(12) }),
+  /** Critères d'admissibilité : un libellé et l'exigence, en tableau. */
+  z.object({
+    type: z.literal('admissibilite'),
+    titre: z.string(),
+    texte: z.string().optional(),
+    criteres: z.array(z.object({ libelle: z.string(), exigence: z.string() })).min(1).max(10),
+    lien: lien.optional(),
+  }),
+  /**
+   * Témoignage d'un client. Un témoignage réel exige l'accord écrit de la personne; un exemple
+   * de démonstration porte « fictif: true » et le site l'affiche comme tel.
+   */
+  z.object({
+    type: z.literal('temoignage'),
+    citation: z.string().min(20),
+    nom: z.string(),
+    role: z.string(),
+    image: z.string().optional(),
+    fictif: z.boolean().default(false),
+  }),
+  /** Questions fréquentes en accordéon (balises details/summary, sans JavaScript). */
+  z.object({
+    type: z.literal('faq'),
+    titre: z.string(),
+    questions: z.array(z.object({ question: z.string(), reponse: z.string() })).min(1).max(15),
+    lien: lien.optional(),
+  }),
+  /** Bandeau « Parlez-nous » : courriel (lien), téléphone et clavardage (ouvre l'assistant du site). */
+  z.object({
+    type: z.literal('contact'),
+    titre: z.string(),
+    texte: z.string().optional(),
+    courriel: lien.optional(),
+    telephone: z.string().regex(/^1-\d{3}-\d{3}-\d{4}$/).optional(),
+    precisionTelephone: z.string().optional(),
+    clavardage: z.boolean().default(false),
+  }),
+  /** Notes de bas de page (conditions), numérotées dans l'ordre des renvois ¹ ² ³ du texte. */
+  z.object({ type: z.literal('notes'), titre: z.string().optional(), notes: z.array(z.string()).min(1).max(10) }),
   z.object({ type: z.literal('contenu') }), // insère le corps Markdown de la page
 ]);
 
@@ -125,7 +199,7 @@ const pages = defineCollection({
     cleTraduction: z.string(),
     /** Chemin public sans la langue, ex. « a-propos/qui-nous-sommes ». */
     chemin: z.string(),
-    gabarit: z.enum(['accueil-section', 'article', 'centre', 'ressource']).default('article'),
+    gabarit: z.enum(['accueil-section', 'article', 'centre', 'ressource', 'produit']).default('article'),
     fil: z.array(lien).default([]),
     region: z.string().default('national'),
     statut: z.enum(['brouillon', 'approuve', 'publie']).default('publie'),
@@ -159,6 +233,8 @@ const pages = defineCollection({
       .optional(),
   }).refine((p) => (p.gabarit === 'ressource') === Boolean(p.ressource), {
     message: 'Le gabarit « ressource » exige le champ « ressource » (et seulement lui).',
+  }).refine((p) => p.gabarit !== 'produit' || (p.modules[0]?.type === 'heros' && 'bouton' in p.modules[0] && Boolean(p.modules[0].bouton)), {
+    message: 'Le gabarit « produit » commence par un module « heros » avec un bouton (ex. « Vérifier mon admissibilité »).',
   }),
 });
 

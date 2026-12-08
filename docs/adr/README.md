@@ -30,3 +30,4 @@ remplace et on met le statut de l'ancien à « Remplacé par NNNN ».
 | [0022](0022-menu-et-sous-menus.md) | Menu du haut et sous-menus | Accepté |
 | [0023](0023-section-ressources.md) | Section Ressources (articles, guides, modèles, outils, webinaires) | Accepté |
 | [0024](0024-prise-de-rendez-vous.md) | Prise de rendez-vous avec un directeur de comptes (HubSpot Meetings) | Accepté |
+| [0025](0025-gabarit-page-produit.md) | Gabarit « page produit » (pages de financement) | Accepté |

@@ -59,6 +59,18 @@ Les images se choisissent dans la base Notion **Médiathèque** (voir plus bas) 
 dans la Médiathèque du site (/fr/mediatheque/), pour le héros, les cartes ou la section
 « Image avec légende » ([Médiathèque](mediatheque.md)).
 
+## Créer une page de financement (page produit)
+
+Dans la base Contenus : flèche à côté de **New** › modèle **Nouvelle page de financement**
+(gabarit Notion `produit`, ADR 0025). Le modèle suit l'ordre de la page
+[Prêt aux petites entreprises](https://www.pocbdc.info/fr/financement/pret-petite-entreprise/) :
+Héros (titre, accroche, bouton, mention), Options (2 ou 3 formules avec points forts,
+critères et bouton), Calculatrice, Comment ça fonctionne, À quoi sert le produit, Pourquoi
+choisir BDC, Admissibilité, Étapes de la demande, Témoignage, Chiffres, Questions
+fréquentes, Formulaire, Nous joindre et Notes en bas de page. On supprime les sections
+inutiles. Chemins : `financement/<cle>` (FR) et `financing/<key>` (EN). La page exemple
+« Prêt aux petites entreprises » (FR et EN) est dans la base.
+
 ## Choisir une image de la Médiathèque dans Notion
 
 La base **Médiathèque** (sous la page « PoC bdc.ca : rédaction avec Ti-Joe ») montre toutes

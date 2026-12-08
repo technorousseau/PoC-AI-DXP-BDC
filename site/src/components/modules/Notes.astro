@@ -1,0 +1,15 @@
+---
+/** Notes de bas de page (conditions), numérotées comme les renvois ¹ ² ³ du texte (ADR 0025). */
+import { t, type Langue } from '../../i18n/ui';
+interface Props { titre?: string; notes: string[]; langue: Langue }
+const { titre, notes, langue } = Astro.props;
+---
+<section class="section conteneur notes" aria-labelledby={`notes-${langue}`}>
+  <h2 id={`notes-${langue}`} class="notes__titre">{titre ?? t(langue).notes}</h2>
+  <ol>{notes.map((n) => <li>{n}</li>)}</ol>
+</section>
+<style>
+  .notes { font-size: var(--poc-text-body-sm-font-size); color: var(--poc-color-text-secondary); }
+  .notes__titre { font-size: var(--poc-text-body-md-font-size); }
+  .notes ol { padding-left: 1.25rem; max-width: 56rem; }
+</style>

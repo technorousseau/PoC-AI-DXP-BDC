@@ -1,0 +1,16 @@
+---
+/** Liste à puces en grille (gabarit « produit », ADR 0025), ex. « À quoi peut servir le prêt ». */
+interface Props { titre: string; texte?: string; elements: string[] }
+const { titre, texte, elements } = Astro.props;
+---
+<section class="section conteneur">
+  <h2>{titre}</h2>
+  {texte && <p class="liste__intro">{texte}</p>}
+  <ul class="liste">{elements.map((e) => <li>{e}</li>)}</ul>
+</section>
+<style>
+  .liste__intro { max-width: 48rem; }
+  .liste { list-style: none; padding: 0; margin: var(--esp-6) 0 0; display: grid; gap: var(--esp-3) var(--esp-8); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+  .liste li { position: relative; padding: var(--esp-3) 0 var(--esp-3) 2rem; border-bottom: 1px solid var(--couleur-bordure); }
+  .liste li::before { content: ''; position: absolute; left: 0.35rem; top: calc(var(--esp-3) + 0.25em); width: 0.5rem; height: 0.9rem; border: solid var(--poc-color-text-brand); border-width: 0 3px 3px 0; transform: rotate(45deg); }
+</style>

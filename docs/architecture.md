@@ -113,6 +113,7 @@ Portée (section 3 du cahier) : la section « À propos » en français et en an
 | Formulaire infolettre | `modules/Infolettre.astro` | fait (relayé à HubSpot) |
 | Formulaire de campagne (champs au choix; campagne, langue et centre envoyés à HubSpot) | `modules/Formulaire.astro` | fait ([HubSpot](runbooks/configurer-hubspot.md)) |
 | Prise de rendez-vous avec un directeur de comptes (lien HubSpot Meetings, repli vers le formulaire) | `modules/RendezVous.astro` | fait ([ADR 0024](adr/0024-prise-de-rendez-vous.md)) |
+| Page produit (gabarit `produit`) : options comparées, étapes, liste, admissibilité, témoignage, FAQ, nous joindre, notes | `modules/Options.astro`, `Etapes`, `Liste`, `Admissibilite`, `Temoignage`, `Faq`, `Contact`, `Notes` | fait ([ADR 0025](adr/0025-gabarit-page-produit.md)) |
 | Image avec légende (Médiathèque, point focal) | `modules/Image.astro` | fait |
 | Bloc régional (centre, BCM, téléphone) | `modules/Regional.astro` | fait |
 | Bandeau d'alerte (annonce importante, en haut de page) | `modules/Alerte.astro` | fait |

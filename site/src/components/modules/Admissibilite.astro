@@ -1,0 +1,26 @@
+---
+/** Critères d'admissibilité en tableau (gabarit « produit », ADR 0025). */
+interface Lien { libelle: string; url: string }
+interface Props { titre: string; texte?: string; criteres: { libelle: string; exigence: string }[]; lien?: Lien; langue: 'fr' | 'en' }
+const { titre, texte, criteres, lien, langue } = Astro.props;
+const entetes = langue === 'fr' ? ['Critère', 'Exigence'] : ['Criterion', 'Requirement'];
+---
+<section class="section conteneur">
+  <h2>{titre}</h2>
+  {texte && <p class="admissibilite__intro">{texte}</p>}
+  <table class="admissibilite">
+    <caption class="visuellement-cache">{titre}</caption>
+    <thead><tr><th scope="col">{entetes[0]}</th><th scope="col">{entetes[1]}</th></tr></thead>
+    <tbody>
+      {criteres.map((c) => <tr><th scope="row">{c.libelle}</th><td>{c.exigence}</td></tr>)}
+    </tbody>
+  </table>
+  {lien && <p><a href={lien.url}>{lien.libelle}</a></p>}
+</section>
+<style>
+  .admissibilite__intro { max-width: 48rem; }
+  .admissibilite { width: 100%; max-width: 48rem; border-collapse: collapse; margin: var(--esp-6) 0; }
+  .admissibilite th, .admissibilite td { text-align: left; padding: var(--esp-4); border-bottom: 1px solid var(--couleur-bordure); vertical-align: top; }
+  .admissibilite thead th { background: var(--poc-color-bg-surface-tertiary); font-size: var(--poc-text-body-sm-font-size); }
+  .admissibilite tbody th { font-weight: var(--poc-font-weight-700); width: 40%; }
+</style>

@@ -1,0 +1,27 @@
+---
+/** Témoignage d'un client (ADR 0025). Un exemple de démonstration est affiché comme fictif. */
+import Media from '../Media.astro';
+import { t, type Langue } from '../../i18n/ui';
+interface Props { citation: string; nom: string; role: string; image?: string; fictif?: boolean; langue: Langue }
+const { citation, nom, role, image, fictif = false, langue } = Astro.props;
+---
+<section class="section section--alt">
+  <div class:list={['conteneur temoignage', { 'temoignage--image': image }]}>
+    {image && <Media id={image} langue={langue} ratio="1/1" sizes="12rem" class="temoignage__image" />}
+    <figure>
+      <blockquote><p>{citation}</p></blockquote>
+      <figcaption><strong>{nom}</strong>, {role}{fictif && <span class="temoignage__fictif">{t(langue).temoignageFictif}</span>}</figcaption>
+    </figure>
+  </div>
+</section>
+<style>
+  .temoignage { display: grid; gap: var(--esp-6); align-items: center; }
+  @media (min-width: 48rem) { .temoignage--image { grid-template-columns: 12rem 1fr; } }
+  .temoignage figure { margin: 0; border-left: 6px solid var(--poc-color-bg-fill-brand); padding-left: var(--esp-6); }
+  .temoignage blockquote { margin: 0 0 var(--esp-4); font-size: var(--poc-text-heading-md-font-size); font-weight: var(--poc-text-heading-md-font-weight); }
+  .temoignage blockquote p { margin: 0; }
+  .temoignage blockquote p::before { content: open-quote; }
+  .temoignage blockquote p::after { content: close-quote; }
+  .temoignage__fictif { display: block; margin-top: var(--esp-2); font-size: var(--poc-text-body-sm-font-size); color: var(--poc-color-text-secondary); }
+  .temoignage :global(.temoignage__image) { border-radius: 50%; overflow: hidden; }
+</style>

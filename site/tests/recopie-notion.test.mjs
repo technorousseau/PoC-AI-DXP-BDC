@@ -1,7 +1,8 @@
 // Tests de la recopie dans Notion (ADR 0021), avec une API Notion simulée.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { pagesModifiees, origine, proprietes, blocsModule, recopier } from '../scripts/recopie-notion.mjs';
+import { readFileSync } from 'node:fs';
+import { pagesModifiees, origine, proprietes, blocsModule, recopier, lireEnTete } from '../scripts/recopie-notion.mjs';
 
 const VAUGHAN_FR = 'site/src/content/pages/fr/campagnes/vaughan-transition-electrique/index.md';
 
@@ -121,4 +122,13 @@ test('ressource : sujet et type de ressource en libellés français', async () =
   assert.equal(props.Gabarit.select.name, 'ressource');
   assert.equal(props['Type de ressource'].select.name, 'Modèle');
   assert.equal(props.Sujet.select.name, 'Argent et finances');
+});
+
+test('page produit (ADR 0025) : la page exemple devient des blocs Notion lisibles', () => {
+  const p = lireEnTete(readFileSync(new URL('../src/content/pages/fr/financement/pret-petite-entreprise.md', import.meta.url), 'utf8'));
+  assert.equal(proprietes(p, 'https://github.com/x/pull/1', 'n').Gabarit.select.name, 'produit');
+  const blocs = p.modules.flatMap((m) => blocsModule(m));
+  const texte = JSON.stringify(blocs);
+  for (const attendu of ['Jusqu’à 100 000 $', 'Êtes-vous admissible', 'Témoignage (fictif)', 'Quel montant puis-je emprunter?', '1-877-232-2269', 'Vérifier mon admissibilité']) assert.ok(texte.includes(attendu), attendu);
+  for (const m of p.modules) if (m.type !== 'contenu' && m.type !== 'calculatrice-pret' && m.type !== 'formulaire') assert.ok(blocsModule(m).length > 0, m.type);
 });

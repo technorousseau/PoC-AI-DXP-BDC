@@ -74,6 +74,38 @@ travail (courriel de suivi, tâche pour le centre) et aux vues de la table des c
 personne qui remplit 2 formulaires garde la dernière campagne dans la propriété; l'historique
 complet reste dans l'onglet **Activité** du contact.
 
+## Prise de rendez-vous (HubSpot Meetings)
+
+Le module `rendez-vous` ([ADR 0024](../adr/0024-prise-de-rendez-vous.md)) affiche un bouton
+« Choisir une plage horaire » qui ouvre une page de réservation HubSpot dans un nouvel onglet.
+Le compte gratuit permet **une** page de réservation « One-on-One ».
+
+### Créer le lien (une seule fois, environ 10 minutes)
+
+1. **Relier le calendrier** : HubSpot > photo de profil > **Profil et préférences** >
+   **Calendrier** > connecter Google Agenda ou Outlook (pour que seules vos plages libres
+   soient offertes).
+2. **Ventes** > **Planificateur de réunions** (Meetings Scheduler; sous **Plus** si le menu
+   ne l'affiche pas) > **Créer une page de planification** > **One-on-One**.
+3. **Aperçu** : nom interne « Rendez-vous directeur de comptes PoC », titre
+   « Rencontre avec un directeur de comptes BDC », lieu « Visioconférence » (ou Google Meet),
+   courte description. **Suivant**.
+4. **Planification** : URL de la page (lettres, chiffres et traits d'union; elle ne peut plus
+   changer ensuite, ex. `pocbdc-directeur-comptes`), durée **30 minutes**, disponibilités
+   (ex. lundi au vendredi, 9 h à 16 h), délai minimal d'avis (ex. 24 h). **Suivant**.
+5. **Formulaire** : garder Prénom, Nom, Courriel; ajouter « Nom de l'entreprise » (facultatif).
+   Confirmation : message de remerciement par défaut. **Créer la page de planification**.
+6. **Copier le lien de partage** (forme `https://meetings-na3.hubspot.com/<url-choisie>`) et le
+   donner à Claude (ce n'est pas un secret). Claude l'ajoute au module (`url:`) dans les pages
+   FR et EN; sans lien, le bouton mène au formulaire de la campagne.
+
+### Bon à savoir
+
+- Le rendez-vous réservé crée ou met à jour le contact dans HubSpot (onglet **Réunions**).
+- La page HubSpot est en anglais ou en français selon la langue du navigateur; le site n'y
+  charge aucun script ni témoin.
+- Un seul calendrier avec le compte gratuit : plusieurs directeurs de comptes demandent Sales Hub.
+
 ## Limites (compte gratuit)
 
 - Données de démonstration seulement (SaaS américain, ADR 0007).

@@ -39,6 +39,11 @@ description: Créer ou mettre à jour une page du site en français et en anglai
    Champs possibles : `prenom`, `nom`, `entreprise`, `telephone`, `message` (le courriel
    est toujours demandé). Ne demande que ce qui est utile à la campagne (Loi 25). HubSpot
    reçoit la campagne, la langue et le centre (`docs/runbooks/configurer-hubspot.md`).
+   Si la campagne offre un rendez-vous (« prendre rendez-vous », « rencontre avec le directeur
+   de comptes »), ajoute aussi le module `rendez-vous` juste avant le formulaire, avec la même
+   `campagne` : `{ type: rendez-vous, titre: …, texte: …, campagne: <cle>, duree: 30, points: […] }`
+   et `url:` seulement si un lien HubSpot Meetings existe (ADR 0024). Ne nomme jamais un
+   directeur de comptes réel sans que l'humain l'ait fourni.
 4. **Rédiger les deux langues.** Ton BDC : direct, concret, centré sur l'entrepreneur.
    Écriture inclusive en français comme sur bdc.ca (« entrepreneur.es »). Description
    ≤ 160 caractères. Chaque statistique a `source` et `date`.

@@ -27,6 +27,10 @@
         {
           "libelle": "Transition vers l’électrique à Vaughan",
           "url": "/fr/campagnes/vaughan-transition-electrique/"
+        },
+        {
+          "libelle": "Aluminium dans la région de Québec",
+          "url": "/fr/campagnes/quebec-fabricants-aluminium/"
         }
       ]
     },
@@ -74,6 +78,10 @@
         {
           "libelle": "Electric transition in Vaughan",
           "url": "/en/campaigns/vaughan-electric-transition/"
+        },
+        {
+          "libelle": "Aluminum in the Québec City region",
+          "url": "/en/campaigns/quebec-aluminum-manufacturers/"
         }
       ]
     },

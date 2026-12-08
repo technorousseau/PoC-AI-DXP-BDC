@@ -1,0 +1,10 @@
+fichier: ./aluminerie.jpg
+titre: Aluminerie au bord du fleuve
+alt_fr: Illustration d'une aluminerie au bord du fleuve, avec des lingots, une bobine de tôle et des profilés d'aluminium à l'avant-plan
+alt_en: Illustration of an aluminum smelter by the river, with ingots, a sheet coil and aluminum extrusions in the foreground
+region: quebec
+secteur: manufacturier
+mots_cles: [aluminium, aluminerie, lingots, métallurgie, fabrication, Québec, héros]
+droits: { source: "Illustration originale créée pour le PoC (dessin vectoriel, aucune personne, aucun logo)", licence: "Libre de droits : œuvre originale du PoC, utilisation et modification permises sans frais" }
+expiration: 2027-12-31
+point_focal: { x: 45, y: 55 }

@@ -113,7 +113,7 @@ const pourScript = {
   demandeModele: textes.demande('{cat}', '{prob}', '{page}'),
 };
 ---
-<section class="sante conteneur section" data-sante={JSON.stringify(pourScript)}>
+<section class="sante conteneur" data-sante={JSON.stringify(pourScript)}>
   <p class="sante__intro">{textes.intro}</p>
   <p class="sante__meta" data-sante-meta aria-live="polite">{textes.chargement}</p>
 
@@ -155,6 +155,7 @@ const pourScript = {
 </script>
 
 <style is:global>
+  .sante { padding-bottom: var(--esp-12); }
   .sante__intro { font-size: var(--poc-text-body-lg-font-size); max-width: 48rem; }
   .sante__meta { color: var(--poc-color-text-secondary); }
   .sante__tuiles { list-style: none; padding: 0; margin: 0 0 var(--esp-8); display: grid; gap: var(--esp-4); grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }

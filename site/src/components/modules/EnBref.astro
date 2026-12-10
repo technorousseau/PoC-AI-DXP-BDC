@@ -1,0 +1,17 @@
+---
+/** « En bref » (ADR 0027) : réponse courte de la page, sous le héros, facile à citer. */
+import { t, type Langue } from '../../i18n/ui';
+interface Props { texte: string; langue: Langue }
+const { texte, langue } = Astro.props;
+---
+<div class="conteneur">
+  <section class="en-bref" aria-labelledby="en-bref-titre">
+    <h2 id="en-bref-titre">{t(langue).enBref}</h2>
+    <p>{texte}</p>
+  </section>
+</div>
+<style>
+  .en-bref { margin-block: var(--esp-8) 0; padding: var(--esp-6); border-left: var(--poc-border-width-050) solid var(--poc-color-bg-fill-brand); background: var(--poc-color-bg-surface-tertiary); max-width: 56rem; }
+  .en-bref h2 { font-size: var(--poc-text-heading-sm-font-size); font-weight: var(--poc-text-heading-sm-font-weight); margin: 0 0 var(--esp-2); }
+  .en-bref p { margin: 0; font-size: var(--poc-text-body-lg-font-size); }
+</style>

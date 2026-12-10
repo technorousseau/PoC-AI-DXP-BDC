@@ -9,13 +9,22 @@ import type { Langue } from '../i18n/ui';
 
 interface Props {
   titre: string;
+  /** Titre court de l'onglet et des moteurs (54 caractères au plus), sinon le titre. */
+  titreSeo?: string;
   description: string;
   langue: Langue;
   /** URL de la même page dans l'autre langue. */
   urlAutreLangue: string;
   fil?: { libelle: string; url: string }[];
-  /** Page d'origine sur bdc.ca : sert d'URL canonique pour éviter le contenu dupliqué. */
+  /**
+   * Chemin public canonique (ADR 0027). Par défaut, l'adresse de la page elle-même; les
+   * variantes régionales et B d'un test A/B donnent l'adresse publique de la page nationale.
+   */
   canonique?: string;
+  /** Image de partage (Open Graph), chemin ou URL; sinon l'image par défaut du site. */
+  image?: string;
+  /** « article » pour une ressource ou un article, sinon « website ». */
+  typeOg?: 'website' | 'article';
   /** false : page exclue de l'index de recherche (404, recherche, variantes). */
   indexer?: boolean;
   /** Test A/B en cours sur cette page et variante affichée (ADR 0004). */
@@ -26,8 +35,14 @@ interface Props {
    */
   donnees?: Record<string, string>;
 }
-const { titre, description, langue, urlAutreLangue, fil = [], canonique, indexer = true, experience, donnees } = Astro.props;
+const { titre, titreSeo, description, langue, urlAutreLangue, fil = [], canonique = Astro.url.pathname, indexer = true, experience, donnees, image = '/partage-bdc.png', typeOg = 'website' } = Astro.props;
 const autre = langue === 'fr' ? 'en' : 'fr';
+const site = Astro.site!;
+const urlCanonique = new URL(canonique, site).href;
+const urlAutre = new URL(urlAutreLangue, site).href;
+const locale = (l: string) => (l === 'fr' ? 'fr_CA' : 'en_CA');
+// Titre : « Page | BDC », 60 caractères au plus en tout (normes SEO, contrôlé au build).
+const titreComplet = `${titreSeo ?? titre} | BDC`;
 ---
 <!doctype html>
 <html lang={langue === 'fr' ? 'fr-CA' : 'en-CA'} data-experience={experience?.cle} data-variante={experience?.variante}>
@@ -37,12 +52,26 @@ const autre = langue === 'fr' ? 'en' : 'fr';
     {donnees && Object.entries(donnees).map(([nom, valeur]) => <meta name={nom} content={valeur} />)}
     {donnees && <script is:inline define:vars={{ donnees }}>window.dataLayer = window.dataLayer || []; window.dataLayer.push(donnees);</script>}
     <Gtm position="head" />
-    <title>{`${titre} | BDC (prototype)`}</title>
+    <title>{titreComplet}</title>
     <meta name="description" content={description} />
     <!-- Prototype interne : jamais indexé (doublé d'un en-tête X-Robots-Tag au CDN). -->
     <meta name="robots" content="noindex, nofollow" />
-    {canonique && <link rel="canonical" href={canonique} />}
-    <link rel="alternate" hreflang={autre === 'fr' ? 'fr-CA' : 'en-CA'} href={new URL(urlAutreLangue, Astro.site)} />
+    <link rel="canonical" href={urlCanonique} />
+    <!-- Versions linguistiques : la page elle-même, l'autre langue et le français par défaut. -->
+    <link rel="alternate" hreflang={langue === 'fr' ? 'fr-CA' : 'en-CA'} href={urlCanonique} />
+    <link rel="alternate" hreflang={autre === 'fr' ? 'fr-CA' : 'en-CA'} href={urlAutre} />
+    <link rel="alternate" hreflang="x-default" href={langue === 'fr' ? urlCanonique : urlAutre} />
+    <!-- Aperçu de partage (LinkedIn, Teams, courriel) : Open Graph. -->
+    <meta property="og:type" content={typeOg} />
+    <meta property="og:site_name" content="BDC" />
+    <meta property="og:title" content={titreSeo ?? titre} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={urlCanonique} />
+    <meta property="og:image" content={new URL(image, site).href} />
+    <meta property="og:locale" content={locale(langue)} />
+    <meta property="og:locale:alternate" content={locale(autre)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <slot name="tete" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>

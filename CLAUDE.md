@@ -42,6 +42,7 @@ tu réponds en anglais si on t'écrit en anglais.
 | Infrastructure AWS | `infra/terraform/` (ne jamais appliquer toi-même) |
 | API de l'Espace Ti-Joe, des formulaires et de l'assistant du site | `infra/lambda/` |
 | Compétences | `.claude/skills/*/SKILL.md` |
+| SEO, GEO et tableau « Santé du site » | `docs/seo-geo.md`, `site/tests/sante/`, `.github/workflows/sante.yml` |
 | Documentation | `docs/` |
 
 ## Vérifier avant d'ouvrir une PR

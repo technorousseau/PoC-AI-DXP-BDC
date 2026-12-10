@@ -5,11 +5,13 @@ Tenue à jour par Ti-Joe Connaissant (Claude) dans la même PR que chaque change
 - [Architecture](architecture.md) : vue d'ensemble, substituts aux outils DXP, hébergement, plan
 - [Décisions (ADR)](adr/README.md) : une décision par fichier
 - [Accessibilité](accessibilite.md) : niveau visé, contrôles automatiques, audit manuel
+- [SEO et GEO](seo-geo.md) : référencement, moteurs de réponse IA, robots.txt prévu pour la production
 - [Accès et informations en attente](acces-en-attente.md)
 - Guides pratiques :
   - [Démarrer en local](runbooks/demarrer-en-local.md)
   - [Publier du contenu](runbooks/publier-du-contenu.md)
   - [Contrôles qualité](runbooks/controles-qualite.md)
+  - [Santé du site (tableau de bord)](runbooks/sante-du-site.md)
   - [Déployer l'infrastructure AWS](runbooks/deployer-infrastructure.md)
   - [Configurer Ti-Joe et ses coûts](runbooks/configurer-ti-joe.md)
   - [Configurer l'Espace Ti-Joe](runbooks/configurer-espace-ti-joe.md)

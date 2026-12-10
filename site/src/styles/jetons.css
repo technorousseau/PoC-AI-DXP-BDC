@@ -106,6 +106,10 @@
   --couleur-fond-alt: var(--poc-color-bg-subtle);
   --couleur-bordure: var(--poc-color-border-secondary);
   --couleur-focus: var(--poc-color-border-focus);
+  /* États du tableau « Santé du site » (ADR 0027) : toujours avec une icône et un libellé, jamais la couleur seule. */
+  --couleur-etat-bon: #1d6b35;
+  --couleur-etat-surveiller: #8a5300;
+  --couleur-etat-corriger: #b3261e;
 
   /* Typographie : police du système (aucune police sous licence). */
   --police-base: var(--poc-font-family-circular);

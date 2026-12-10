@@ -1,6 +1,7 @@
 ---
 titre: "Ce que le projet de fusion BDC-EDC change pour vous"
 description: "Le budget fédéral 2026 annonce l'intention de réunir BDC et EDC. Rien ne change aujourd'hui pour les clients de BDC : voici ce qu'il faut savoir."
+enBref: "Le budget fédéral 2026 annonce l’intention de réunir BDC et EDC, mais la fusion n’a pas eu lieu. Vos prêts, vos paiements, vos personnes-ressources et vos renseignements ne changent pas, et vous n’avez aucune démarche à faire."
 langue: fr
 cleTraduction: fusion-bdc-edc
 chemin: annonces/fusion-bdc-edc

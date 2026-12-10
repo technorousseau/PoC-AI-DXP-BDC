@@ -199,6 +199,8 @@ const pages = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
   schema: z.object({
     titre: z.string(),
+    /** Titre plus court pour l'onglet et les moteurs, si le titre dépasse 54 caractères (ADR 0027). */
+    titreSeo: z.string().max(54).optional(),
     description: z.string().max(160),
     langue: z.enum(['fr', 'en']),
     /** Clé commune aux versions FR et EN d'une même page. */
@@ -212,6 +214,11 @@ const pages = defineCollection({
     publication: z.coerce.date().optional(),
     expiration: z.coerce.date().optional(),
     sourceOriginale: z.url().optional(),
+    /**
+     * « En bref » (ADR 0027) : la réponse courte de la page, en 1 ou 2 phrases, affichée sous le
+     * héros. Les moteurs de réponse IA citent plus volontiers ce genre de passage autonome.
+     */
+    enBref: z.string().min(40).max(320).optional(),
     modules: z.array(module).default([{ type: 'contenu' }]),
     /**
      * Fiche d'une ressource (gabarit « ressource », ADR 0023) : classement, temps de lecture

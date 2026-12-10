@@ -26,6 +26,7 @@ import Temoignage from './modules/Temoignage.astro';
 import Faq from './modules/Faq.astro';
 import Contact from './modules/Contact.astro';
 import Notes from './modules/Notes.astro';
+import EnBref from './modules/EnBref.astro';
 
 interface Props {
   page: CollectionEntry<'pages'>;
@@ -41,7 +42,7 @@ const ressource = page.data.gabarit === 'ressource';
 ---
 {modules.map((m) => {
   switch (m.type) {
-    case 'heros': return <Heros {...m} langue={langue} />;
+    case 'heros': return <><Heros {...m} langue={langue} />{page.data.enBref && <EnBref texte={page.data.enBref} langue={langue} />}</>;
     case 'liens-rapides': return <LiensRapides {...m} />;
     case 'cartes': return <Cartes {...m} langue={langue} />;
     case 'tuiles': return <Cartes titre={m.titre} cartes={m.tuiles} variante="tuiles" colonnes={4} langue={langue} />;

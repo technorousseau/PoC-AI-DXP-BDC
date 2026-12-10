@@ -1,6 +1,7 @@
 ---
 titre: À propos
 description: BDC soutient les entreprises à l'aide de prêts, de services de consultation et de capital de risque.
+enBref: "BDC est la banque des entrepreneur.es du Canada. Depuis plus de 80 ans, elle accompagne les propriétaires d’entreprise de tous les secteurs, à chaque étape de leur croissance, avec du financement, des services-conseils et du capital de risque."
 langue: fr
 cleTraduction: a-propos
 chemin: a-propos

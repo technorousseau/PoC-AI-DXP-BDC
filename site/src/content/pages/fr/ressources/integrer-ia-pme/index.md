@@ -1,5 +1,6 @@
 ---
 titre: "Intégrer l’intelligence artificielle dans votre PME en 5 étapes"
+titreSeo: "Intégrer l’IA dans votre PME en 5 étapes"
 description: "Par où commencer avec l’IA? 5 étapes pour choisir un premier projet utile, encadrer les risques et mesurer les gains."
 langue: fr
 cleTraduction: ressource-ia-pme

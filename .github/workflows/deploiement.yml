@@ -29,6 +29,8 @@ jobs:
         working-directory: site
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # tout l'historique : date de mise à jour de chaque page (ADR 0027)
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -43,8 +45,9 @@ jobs:
           aws-region: ca-central-1
       - name: Envoi vers S3 (ressources immuables en cache long, HTML en cache court)
         run: |
+          # sante/donnees/ est écrit par le workflow « Santé du site » : jamais effacé ici.
           aws s3 sync dist "s3://${{ vars.SITE_BUCKET }}" --delete \
-            --exclude "*.html" --cache-control "public,max-age=31536000,immutable"
+            --exclude "*.html" --exclude "sante/donnees/*" --cache-control "public,max-age=31536000,immutable"
           aws s3 sync dist "s3://${{ vars.SITE_BUCKET }}" --delete \
             --exclude "*" --include "*.html" --cache-control "public,max-age=60,must-revalidate"
       - name: Invalidation CloudFront

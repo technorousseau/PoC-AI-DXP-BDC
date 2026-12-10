@@ -16,6 +16,15 @@
 Pour rédiger dans Notion (base « Contenus », statuts, propriétés) : voir
 [configurer-notion.md](configurer-notion.md).
 
+## Bien référencée, facile à citer
+
+Chaque page a une description de 70 à 160 caractères, un titre court (champ `titreSeo` si le
+titre dépasse 54 caractères) et, idéalement, un résumé `enBref` de 1 ou 2 phrases affiché sous
+le héros. Le reste (canonique, hreflang, Open Graph, données structurées, date de mise à jour,
+plan du site) est automatique. Détail : [SEO et GEO](../seo-geo.md). Le contrôle de la PR
+bloque une page qui ne respecte pas les règles, et le tableau [Santé du site](sante-du-site.md)
+liste les recommandations.
+
 ## Publication à une date précise
 
 Mettez `publication:` (et éventuellement `expiration:`) dans l'en-tête de la page. Le site

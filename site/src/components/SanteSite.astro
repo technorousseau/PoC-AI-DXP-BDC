@@ -1,0 +1,184 @@
+---
+/**
+ * Tableau de bord « Santé du site » (ADR 0027). Les explications sont rendues au build; les
+ * résultats viennent de /sante/donnees/rapport.json et historique.json, écrits chaque nuit et
+ * après chaque mise en ligne par le workflow « Santé du site » (tests/sante/scanner.mjs).
+ */
+import type { Langue } from '../i18n/ui';
+
+interface Props { langue: Langue }
+const { langue } = Astro.props;
+
+const textes = {
+  fr: {
+    intro: 'Ce tableau vérifie tout le site chaque nuit et après chaque mise en ligne : accessibilité, référencement (SEO), visibilité dans les moteurs de réponse IA (GEO), performance et liens. Chaque problème peut être confié à Ti-Joe en un clic.',
+    chargement: 'Chargement du dernier scan…',
+    aucun: 'Aucun scan pour le moment. Le premier aura lieu cette nuit, ou dès la prochaine mise en ligne.',
+    dernier: 'Dernier scan',
+    pages: 'pages vérifiées',
+    scores: 'Scores',
+    sur100: 'sur 100',
+    nd: 'non mesuré',
+    etats: { bon: 'Bon', surveiller: 'À surveiller', corriger: 'À corriger' },
+    tendance: (d: number) => (d === 0 ? 'stable sur 7 jours' : `${d > 0 ? '+' : ''}${d} sur 7 jours`),
+    categories: { accessibilite: 'Accessibilité', seo: 'SEO', geo: 'GEO', performance: 'Performance', liens: 'Liens' },
+    aCorriger: 'Problèmes à corriger',
+    recommandations: 'Recommandations',
+    aucunProbleme: 'Aucun problème. Bravo!',
+    filtre: 'Catégorie',
+    toutes: 'Toutes',
+    colPage: 'Page',
+    colCategorie: 'Catégorie',
+    colProbleme: 'Règle à respecter',
+    colAction: 'Action',
+    demander: 'Demander à Ti-Joe',
+    demanderAide: 'Ouvre l’Espace Ti-Joe avec une demande déjà rédigée',
+    demande: (cat: string, prob: string, page: string) =>
+      `Corrige ce problème signalé par le tableau de bord Santé du site : ${cat}, « ${prob} », sur la page ${page}. Corrige aussi la version dans l’autre langue si elle a le même problème.`,
+    site: 'Tout le site',
+    historique: 'Historique des scans',
+    colDate: 'Date',
+    commentLire: 'Comment lire ces scores',
+    explications: [
+      ['Accessibilité', 'Part des pages sans problème grave selon axe-core (cible WCAG 2.1 AA, règles 2.2 AA en plus). Les problèmes mineurs sont listés en recommandations.'],
+      ['SEO', 'Part des règles respectées : titre de 60 caractères au plus, description de 70 à 160, un seul H1, langue, adresse canonique, versions FR et EN liées (hreflang), aperçu de partage, texte alternatif, plan du site.'],
+      ['GEO', 'Notre grille, car il n’existe pas de norme officielle : données structurées schema.org, fil d’Ariane, date de mise à jour, résumé « En bref », contenu suffisant, chiffres sourcés et fichier llms.txt.'],
+      ['Performance', 'Score Lighthouse moyen de 4 pages types (profil ordinateur), avec les seuils Core Web Vitals : LCP 2,5 s, CLS 0,1, TBT 200 ms.'],
+      ['Liens', 'Part des liens internes qui répondent. Les liens externes brisés sont listés en recommandations, car un site tiers peut refuser les robots.'],
+    ],
+    seuils: 'Bon : 90 et plus. À surveiller : 70 à 89. À corriger : moins de 70.',
+    limites: 'Ce que ce tableau ne vérifie pas',
+    listeLimites: [
+      'L’accessibilité réelle au clavier et avec un lecteur d’écran : un test automatisé trouve environ le tiers des problèmes.',
+      'Le classement dans Google et Bing : le site est protégé et en noindex. Après le lancement, Google Search Console et Bing Webmaster Tools prendront le relais.',
+      'Les citations par ChatGPT, Perplexity ou Claude : à suivre après le lancement, avec des questions types posées chaque mois.',
+      'La performance vécue par les vrais visiteurs (données terrain) : trop peu de trafic pour l’instant.',
+    ],
+  },
+  en: {
+    intro: 'This dashboard checks the whole site every night and after each release: accessibility, search engine optimization (SEO), visibility in AI answer engines (GEO), performance and links. Any issue can be handed to Ti-Joe in one click.',
+    chargement: 'Loading the latest scan…',
+    aucun: 'No scan yet. The first one runs tonight, or right after the next release.',
+    dernier: 'Latest scan',
+    pages: 'pages checked',
+    scores: 'Scores',
+    sur100: 'out of 100',
+    nd: 'not measured',
+    etats: { bon: 'Good', surveiller: 'Watch', corriger: 'Fix' },
+    tendance: (d: number) => (d === 0 ? 'steady over 7 days' : `${d > 0 ? '+' : ''}${d} over 7 days`),
+    categories: { accessibilite: 'Accessibility', seo: 'SEO', geo: 'GEO', performance: 'Performance', liens: 'Links' },
+    aCorriger: 'Issues to fix',
+    recommandations: 'Recommendations',
+    aucunProbleme: 'No issues. Well done!',
+    filtre: 'Category',
+    toutes: 'All',
+    colPage: 'Page',
+    colCategorie: 'Category',
+    colProbleme: 'Rule to meet',
+    colAction: 'Action',
+    demander: 'Ask Ti-Joe',
+    demanderAide: 'Opens the Ti-Joe space with a request already written',
+    demande: (cat: string, prob: string, page: string) =>
+      `Fix this issue reported by the Site health dashboard: ${cat}, "${prob}", on page ${page}. Also fix the version in the other language if it has the same issue.`,
+    site: 'Whole site',
+    historique: 'Scan history',
+    colDate: 'Date',
+    commentLire: 'How to read these scores',
+    explications: [
+      ['Accessibility', 'Share of pages with no serious issue according to axe-core (target WCAG 2.1 AA, plus 2.2 AA rules). Minor issues are listed as recommendations.'],
+      ['SEO', 'Share of rules met: title of 60 characters or less, description of 70 to 160, a single H1, language, canonical URL, linked FR and EN versions (hreflang), share preview, alt text, sitemap.'],
+      ['GEO', 'Our own grid, as there is no official standard: schema.org structured data, breadcrumb, last-updated date, "In brief" summary, enough content, sourced statistics and an llms.txt file.'],
+      ['Performance', 'Average Lighthouse score of 4 typical pages (desktop profile), with the Core Web Vitals thresholds: LCP 2.5 s, CLS 0.1, TBT 200 ms.'],
+      ['Links', 'Share of internal links that work. Broken external links are listed as recommendations, since a third-party site may block robots.'],
+    ],
+    seuils: 'Good: 90 and up. Watch: 70 to 89. Fix: below 70.',
+    limites: 'What this dashboard does not check',
+    listeLimites: [
+      'Real keyboard and screen reader accessibility: automated testing finds about a third of the issues.',
+      'Ranking in Google and Bing: the site is protected and noindex. After launch, Google Search Console and Bing Webmaster Tools take over.',
+      'Citations by ChatGPT, Perplexity or Claude: to track after launch, with sample questions asked every month.',
+      'Performance experienced by real visitors (field data): not enough traffic yet.',
+    ],
+  },
+}[langue];
+
+// Libellés passés au script (sans les fonctions, recréées côté navigateur).
+const pourScript = {
+  langue,
+  chargement: textes.chargement, aucun: textes.aucun, dernier: textes.dernier, pages: textes.pages, sur100: textes.sur100, nd: textes.nd,
+  etats: textes.etats, categories: textes.categories, aucunProbleme: textes.aucunProbleme, toutes: textes.toutes,
+  colPage: textes.colPage, colCategorie: textes.colCategorie, colProbleme: textes.colProbleme, colAction: textes.colAction,
+  demander: textes.demander, demanderAide: textes.demanderAide, site: textes.site, colDate: textes.colDate,
+  tendanceStable: textes.tendance(0), tendanceSuffixe: langue === 'fr' ? ' sur 7 jours' : ' over 7 days',
+  demandeModele: textes.demande('{cat}', '{prob}', '{page}'),
+};
+---
+<section class="sante conteneur" data-sante={JSON.stringify(pourScript)}>
+  <p class="sante__intro">{textes.intro}</p>
+  <p class="sante__meta" data-sante-meta aria-live="polite">{textes.chargement}</p>
+
+  <h2>{textes.scores}</h2>
+  <ul class="sante__tuiles" data-sante-tuiles></ul>
+
+  <h2 id="sante-corriger">{textes.aCorriger}</h2>
+  <p class="sante__filtre">
+    <label for="sante-categorie">{textes.filtre}</label>
+    <select id="sante-categorie" data-sante-filtre>
+      <option value="">{textes.toutes}</option>
+      {Object.entries(textes.categories).map(([k, v]) => <option value={k}>{v}</option>)}
+    </select>
+  </p>
+  <div data-sante-erreurs></div>
+
+  <details class="sante__details">
+    <summary><h2>{textes.recommandations} <span data-sante-nb-reco></span></h2></summary>
+    <div data-sante-recos></div>
+  </details>
+
+  <details class="sante__details">
+    <summary><h2>{textes.historique}</h2></summary>
+    <div data-sante-historique></div>
+  </details>
+
+  <h2>{textes.commentLire}</h2>
+  <dl class="sante__explications">
+    {textes.explications.map(([titre, texte]) => <div><dt>{titre}</dt><dd>{texte}</dd></div>)}
+  </dl>
+  <p>{textes.seuils}</p>
+
+  <h2>{textes.limites}</h2>
+  <ul>{textes.listeLimites.map((l) => <li>{l}</li>)}</ul>
+</section>
+
+<script>
+  import '../scripts/sante.ts';
+</script>
+
+<style is:global>
+  .sante { padding-bottom: var(--esp-12); }
+  .sante__intro { font-size: var(--poc-text-body-lg-font-size); max-width: 48rem; }
+  .sante__meta { color: var(--poc-color-text-secondary); }
+  .sante__tuiles { list-style: none; padding: 0; margin: 0 0 var(--esp-8); display: grid; gap: var(--esp-4); grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+  .sante__tuile { border: var(--poc-border-width-012, 1px) solid var(--couleur-bordure); border-top: 4px solid var(--couleur-etat); padding: var(--esp-4); background: var(--couleur-fond); }
+  .sante__tuile h3 { font-size: var(--poc-text-heading-sm-font-size); margin: 0 0 var(--esp-2); }
+  .sante__score { font-size: 2.5rem; font-weight: 700; line-height: 1; margin: 0; }
+  .sante__score small { font-size: var(--taille-s); font-weight: 400; color: var(--poc-color-text-secondary); }
+  .sante__etat { color: var(--couleur-etat); font-weight: 700; margin: var(--esp-2) 0 0; }
+  .sante__tendance { color: var(--poc-color-text-secondary); font-size: var(--taille-xs); margin: var(--esp-1, 0.25rem) 0 0; }
+  .sante__tuile svg { display: block; width: 100%; height: 32px; margin-top: var(--esp-2); }
+  .sante__tuile--bon { --couleur-etat: var(--couleur-etat-bon); }
+  .sante__tuile--surveiller { --couleur-etat: var(--couleur-etat-surveiller); }
+  .sante__tuile--corriger { --couleur-etat: var(--couleur-etat-corriger); }
+  .sante__tuile--nd { --couleur-etat: var(--couleur-bordure); }
+  .sante__filtre { display: flex; gap: var(--esp-2); align-items: center; }
+  .sante__tableau { width: 100%; border-collapse: collapse; font-size: var(--taille-s); }
+  .sante__tableau th, .sante__tableau td { text-align: left; vertical-align: top; padding: var(--esp-2); border-bottom: 1px solid var(--couleur-bordure); }
+  .sante__tableau .bouton { white-space: nowrap; padding: var(--esp-1, 0.25rem) var(--esp-3); font-size: var(--taille-xs); }
+  .sante__defile { overflow-x: auto; }
+  .sante__details { margin-block: var(--esp-6); }
+  .sante__details summary { cursor: pointer; }
+  .sante__details summary h2 { display: inline; }
+  .sante__explications div { margin-bottom: var(--esp-3); }
+  .sante__explications dt { font-weight: 700; }
+  .sante__explications dd { margin: 0; }
+</style>

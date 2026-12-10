@@ -32,3 +32,4 @@ remplace et on met le statut de l'ancien à « Remplacé par NNNN ».
 | [0024](0024-prise-de-rendez-vous.md) | Prise de rendez-vous avec un directeur de comptes (HubSpot Meetings) | Accepté |
 | [0025](0025-gabarit-page-produit.md) | Gabarit « page produit » (pages de financement) | Accepté |
 | [0026](0026-parcours-lecture-ressources.md) | Parcours de lecture des ressources (étapes A, B, C) | Accepté |
+| [0027](0027-seo-geo-sante-du-site.md) | SEO, GEO et tableau de bord « Santé du site » | Accepté |

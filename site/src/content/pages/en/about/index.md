@@ -1,6 +1,7 @@
 ---
 titre: About
 description: BDC supports businesses with loans, consulting services and capital for growth and transition projects.
+enBref: "BDC is the bank for Canadian entrepreneurs. For more than 80 years, it has supported business owners in every industry and at every stage of growth with financing, advisory services and venture capital."
 langue: en
 cleTraduction: a-propos
 chemin: about

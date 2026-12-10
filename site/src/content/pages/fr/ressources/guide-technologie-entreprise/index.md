@@ -1,5 +1,6 @@
 ---
 titre: "Guide pour mettre la technologie au service de votre entreprise"
+titreSeo: "Mettre la technologie au service de votre entreprise"
 description: "Un guide gratuit pour choisir vos priorités technologiques, réussir vos projets et protéger vos données."
 langue: fr
 cleTraduction: ressource-guide-technologie

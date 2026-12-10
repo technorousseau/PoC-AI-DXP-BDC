@@ -1,6 +1,7 @@
 ---
 titre: "What the proposed BDC-EDC merger means for you"
 description: "Budget 2026 announces the intention to bring BDC and EDC together. Nothing changes today for BDC clients: here is what you need to know."
+enBref: "Budget 2026 announces the intention to bring BDC and EDC together, but the merger has not happened. Your loans, payments, contacts and information do not change, and you have nothing to do."
 langue: en
 cleTraduction: fusion-bdc-edc
 chemin: announcements/bdc-edc-merger

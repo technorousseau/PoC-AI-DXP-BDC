@@ -12,6 +12,8 @@ export const ui = {
     menu: 'Menu',
     filAriane: "Fil d'Ariane",
     accueil: 'Accueil',
+    pageMiseAJour: 'Page mise à jour le',
+    enBref: 'En bref',
     pied: {
       apprendre: 'En apprendre plus',
       joindre: 'Nous joindre',
@@ -20,6 +22,7 @@ export const ui = {
       temoins: 'Paramètres des témoins',
       propulse: 'Site géré par Ti-Joe Connaissant, propulsé par Claude',
       espace: 'Espace Ti-Joe',
+      sante: 'Santé du site',
     },
     infolettre: { courriel: 'Adresse courriel', bouton: "S'inscrire" },
     infolettreMerci: 'Merci! Votre inscription est enregistrée.',
@@ -108,6 +111,8 @@ export const ui = {
     menu: 'Menu',
     filAriane: 'Breadcrumb',
     accueil: 'Home',
+    pageMiseAJour: 'Page updated',
+    enBref: 'In brief',
     pied: {
       apprendre: 'Learn more',
       joindre: 'Contact us',
@@ -116,6 +121,7 @@ export const ui = {
       temoins: 'Cookie settings',
       propulse: 'Site managed by Ti-Joe Connaissant, powered by Claude',
       espace: 'Ti-Joe space',
+      sante: 'Site health',
     },
     infolettre: { courriel: 'Email address', bouton: 'Subscribe' },
     infolettreMerci: 'Thank you! Your subscription has been recorded.',

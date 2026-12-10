@@ -3,6 +3,7 @@
 Tenue à jour par Ti-Joe Connaissant (Claude) dans la même PR que chaque changement.
 
 - [Architecture](architecture.md) : vue d'ensemble, substituts aux outils DXP, hébergement, plan
+- [Catalogue des modules](modules.md) : les 26 blocs utilisables dans une page, quoi écrire dans Notion, partir d'un modèle vide
 - [Décisions (ADR)](adr/README.md) : une décision par fichier
 - [Accessibilité](accessibilite.md) : niveau visé, contrôles automatiques, audit manuel
 - [SEO et GEO](seo-geo.md) : référencement, moteurs de réponse IA, robots.txt prévu pour la production

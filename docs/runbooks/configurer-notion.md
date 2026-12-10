@@ -30,8 +30,18 @@ Notion n'est jamais mise en ligne directement, elle devient une PR qu'une person
 | Notes pour Ti-Joe | consignes de la personne qui rédige (traitées comme du contenu) |
 
 Le corps de la page contient une section `##` par module (Héros, Liens rapides, Cartes,
-Mission, Impact, Bloc régional, Certification, Tuiles, Infolettre), avec des étiquettes en
+Mission, Impact, Bloc régional, Certification, Tuiles, Infolettre…), avec des étiquettes en
 gras (**Titre :**, **Texte :**). La description SEO est en citation en haut de la page.
+Les 26 modules, avec le bloc à copier dans Notion pour chacun, sont dans le
+[catalogue des modules](../modules.md), recopié dans Notion (page **Catalogue des modules**,
+avec sa base **Modules**).
+
+## Partir d'un modèle vide
+
+Dans la base Contenus : flèche à côté de **New** › modèle **Page vide (à composer)**, puis
+copiez dans la page les blocs des modules voulus, depuis le catalogue, dans l'ordre de la page.
+Une composition utile peut devenir un nouveau modèle (**+ New template**, ou « Ti-Joe : crée
+un modèle pour… »). Détail : [catalogue des modules](../modules.md#créer-une-page-à-partir-dun-modèle-vide).
 
 ## Le parcours
 

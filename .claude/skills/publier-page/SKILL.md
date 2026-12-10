@@ -34,7 +34,10 @@ description: Créer ou mettre à jour une page du site en français et en anglai
    `site/src/content/pages/fr/financement/pret-petite-entreprise.md`. Chemins
    `financement/<cle>` (FR) et `financing/<key>` (EN). Les conditions du produit (montants,
    délais, critères) viennent d'une source officielle (`sourceOriginale`), jamais devinées.
-   N'utilise que les modules définis dans `site/src/content.config.ts`.
+   N'utilise que les modules définis dans `site/src/content.config.ts`; le bloc Notion de
+   chaque module (sections `##` et étiquettes) est décrit dans `docs/modules.md`. Si tu crées
+   un module, ajoute sa fiche à `docs/modules.md` (le test `catalogue-modules` l'exige) et
+   signale dans la PR qu'il faut ajouter sa fiche dans la base Notion « Modules ».
    Les images viennent uniquement de la Médiathèque, par identifiant (héros, cartes,
    module `image`) : voir la compétence `gerer-images`. Un champ « Image » Notion vide = pas d'image.
    Dans Notion, une image est souvent une mention d'une ligne de la base « Médiathèque » (ou

@@ -9,6 +9,8 @@ statut: publie
 ressource:
   type: article
   sujet: finances
+  sousSujet: tresorerie
+  etape: a
   resume: "A profitable business can still run out of cash. 6 practices to track your cash flow and avoid surprises."
   miseAJour: 2026-12-03
   inspiration: https://www.bdc.ca/en/articles-tools/money-finance/manage-finances

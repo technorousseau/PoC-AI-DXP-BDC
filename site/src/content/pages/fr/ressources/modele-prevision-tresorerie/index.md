@@ -9,6 +9,8 @@ statut: publie
 ressource:
   type: modele
   sujet: finances
+  sousSujet: tresorerie
+  etape: b
   resume: "Projetez vos entrées et vos sorties d’argent semaine par semaine et repérez à l’avance les périodes serrées."
   miseAJour: 2026-12-03
   fichier:

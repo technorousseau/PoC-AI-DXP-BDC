@@ -1,0 +1,113 @@
+{
+  "$commentaire": "Solutions de financement et services-conseils proposées dans les ressources (zone « Découvrez nos solutions » et boîte de droite des articles « Décision », ADR 0026). « sujets » : sujets de ressources où la solution est proposée par défaut. Adresses vérifiées sur bdc.ca le 10 décembre 2026, ou page du PoC.",
+  "solutions": [
+    {
+      "id": "pret-petite-entreprise",
+      "categorie": "financement",
+      "fr": {
+        "libelle": "Prêt aux petites entreprises",
+        "url": "/fr/financement/pret-petite-entreprise/"
+      },
+      "en": {
+        "libelle": "Small business loan",
+        "url": "/en/financing/small-business-loan/"
+      },
+      "sujets": [
+        "demarrer",
+        "finances",
+        "marketing",
+        "operations",
+        "technologie",
+        "strategie"
+      ]
+    },
+    {
+      "id": "pret-achat-entreprise",
+      "categorie": "financement",
+      "fr": {
+        "libelle": "Prêt pour acheter ou transférer une entreprise",
+        "url": "https://www.bdc.ca/fr/financement/pret-achat-transfert-entreprise"
+      },
+      "en": {
+        "libelle": "Business purchase or transfer loan",
+        "url": "https://www.bdc.ca/en/financing/buy-transfer-a-business-loan"
+      },
+      "sujets": [
+        "demarrer",
+        "releve"
+      ]
+    },
+    {
+      "id": "pret-fonds-roulement",
+      "categorie": "financement",
+      "fr": {
+        "libelle": "Prêt de fonds de roulement",
+        "url": "https://www.bdc.ca/fr/financement/pret-fonds-roulement"
+      },
+      "en": {
+        "libelle": "Working capital loan",
+        "url": "https://www.bdc.ca/en/financing/working-capital-loan"
+      },
+      "sujets": [
+        "finances",
+        "employes",
+        "operations",
+        "marketing"
+      ]
+    },
+    {
+      "id": "conseils-transfert",
+      "categorie": "conseil",
+      "fr": {
+        "libelle": "Conseils pour acheter ou vendre une entreprise",
+        "url": "https://www.bdc.ca/fr/transfert-entreprise"
+      },
+      "en": {
+        "libelle": "Advice to buy or sell a business",
+        "url": "https://www.bdc.ca/en/business-transfer/buying-business"
+      },
+      "sujets": [
+        "demarrer",
+        "releve"
+      ]
+    },
+    {
+      "id": "conseils-technologie",
+      "categorie": "conseil",
+      "fr": {
+        "libelle": "Services-conseils en technologie",
+        "url": "https://www.bdc.ca/fr/consultation"
+      },
+      "en": {
+        "libelle": "Technology consulting",
+        "url": "https://www.bdc.ca/en/consulting/technology"
+      },
+      "sujets": [
+        "technologie",
+        "operations"
+      ]
+    },
+    {
+      "id": "conseils-strategie",
+      "categorie": "conseil",
+      "fr": {
+        "libelle": "Services-conseils en stratégie",
+        "url": "https://www.bdc.ca/fr/consultation"
+      },
+      "en": {
+        "libelle": "Strategy consulting",
+        "url": "https://www.bdc.ca/en/consulting"
+      },
+      "sujets": [
+        "strategie",
+        "marketing",
+        "employes",
+        "competences",
+        "durabilite",
+        "demarrer",
+        "finances",
+        "releve"
+      ]
+    }
+  ]
+}

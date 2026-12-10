@@ -9,6 +9,8 @@ statut: publie
 ressource:
   type: webinaire
   sujet: marketing
+  sousSujet: ventes
+  etape: b
   resume: "An on-demand webinar: practical ideas to keep selling while protecting your cash."
   miseAJour: 2026-11-18
   inspiration: https://www.bdc.ca/en/articles-tools/entrepreneur-toolkit/webinars

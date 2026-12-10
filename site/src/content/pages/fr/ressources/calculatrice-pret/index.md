@@ -9,6 +9,8 @@ statut: publie
 ressource:
   type: outil
   sujet: finances
+  sousSujet: obtenir-financement
+  etape: b
   resume: "Estimez en quelques secondes le versement mensuel et les intérêts totaux d’un prêt selon le montant, le taux et la durée."
   miseAJour: 2026-12-08
   inspiration: https://www.bdc.ca/en/articles-tools/entrepreneur-toolkit/financial-tools

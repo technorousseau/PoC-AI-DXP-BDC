@@ -8,10 +8,16 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import classement from './data/ressources.json';
+import catalogueSolutions from './data/solutions.json';
 
 /** Sujets et types de ressources (src/data/ressources.json, ADR 0023). */
 const idsSujets = classement.sujets.map((s) => s.id) as [string, ...string[]];
 const idsTypes = classement.types.map((t) => t.id) as [string, ...string[]];
+/** Sous-sujets (hubs), étapes du parcours et solutions proposées (ADR 0026). */
+const idsSousSujets = classement.sousSujets.map((s) => s.id) as [string, ...string[]];
+const idsEtapes = classement.etapes.map((e) => e.id) as [string, ...string[]];
+const idsSolutions = catalogueSolutions.solutions.map((s) => s.id) as [string, ...string[]];
+const cle = z.string().regex(/^[a-z0-9-]{3,80}$/);
 
 const lien = z.object({ libelle: z.string(), url: z.string() });
 
@@ -222,6 +228,24 @@ const pages = defineCollection({
         fichier: z.object({ url: z.string().regex(/^\/fichiers\/ressources\/[a-z0-9-]+\.pdf$/), pages: z.number().int().min(1) }).optional(),
         /** Page de bdc.ca qui a inspiré la ressource (réécrite, jamais copiée). Non affichée. */
         inspiration: z.url().optional(),
+        /**
+         * Parcours de lecture (ADR 0026) : sous-sujet (hub, 2e niveau sous le sujet) et étape
+         * du lecteur : « a » découverte, « b » considération, « c » décision. L'étape choisit le
+         * gabarit (A et B : boîte de droite d'articles + 3 boîtes en bas; C : solutions seulement).
+         */
+        sousSujet: z.enum(idsSousSujets),
+        etape: z.enum(idsEtapes),
+        /** Exception à la règle de la boîte de droite : étapes proposées à la place de la règle (ex. un B qui propose des A). */
+        etapesSuggerees: z.array(z.enum(idsEtapes)).min(1).optional(),
+        /** Zone 2, « Explorer davantage » : articles d'autres sujets (cleTraduction), sans règle d'étape. */
+        transversaux: z.array(cle).max(3).optional(),
+        /** Zone 3, boîte à outils : outils et modèles pertinents (cleTraduction). */
+        outils: z.array(cle).max(3).optional(),
+        /** Zone 4 (et boîte de droite des articles C) : solutions de financement et services-conseils (src/data/solutions.json). */
+        solutions: z.array(z.enum(idsSolutions)).min(1).max(4).optional(),
+      })
+      .refine((r) => classement.sousSujets.find((x) => x.id === r.sousSujet)?.sujet === r.sujet, {
+        message: 'Le sous-sujet doit appartenir au sujet de la ressource (src/data/ressources.json).',
       })
       .optional(),
     /**

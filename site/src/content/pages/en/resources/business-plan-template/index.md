@@ -9,6 +9,9 @@ statut: publie
 ressource:
   type: modele
   sujet: demarrer
+  sousSujet: demarrer-entreprise
+  etape: b
+  etapesSuggerees: [a, b]
   resume: "A free PDF template with the 7 essential sections of a business plan and questions to guide you."
   miseAJour: 2026-11-28
   fichier:

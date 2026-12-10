@@ -9,6 +9,8 @@ statut: publie
 ressource:
   type: article
   sujet: marketing
+  sousSujet: plan-marketing
+  etape: a
   resume: "Clients cibles, message, canaux et budget : bâtissez un plan marketing simple, avec des résultats que vous pouvez mesurer."
   miseAJour: 2026-11-26
   inspiration: https://www.bdc.ca/en/articles-tools/entrepreneur-toolkit/templates-business-guides/sales-and-marketing-toolkit

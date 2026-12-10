@@ -9,6 +9,8 @@ statut: publie
 ressource:
   type: modele
   sujet: finances
+  sousSujet: tresorerie
+  etape: b
   resume: "Project your cash in and out week by week and spot tight periods ahead of time."
   miseAJour: 2026-12-03
   fichier:

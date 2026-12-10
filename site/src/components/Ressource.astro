@@ -1,30 +1,42 @@
 ---
 /**
- * Gabarit d'une ressource (ADR 0023) : en-tête (sujet, type, temps de lecture, date),
- * modules de la page, puis ressources connexes choisies automatiquement.
+ * Gabarit d'une ressource (ADR 0023) : en-tête (sujet, type, temps de lecture, date) et modules.
+ * Parcours de lecture (ADR 0026), selon l'étape de la ressource :
+ *  - A (découverte) et B (considération) : boîte de droite d'articles du même sous-sujet
+ *    (A → A ou B, B → B ou C, non lus si le visiteur l'accepte) et 3 boîtes en bas de page :
+ *    articles d'autres sujets, outils pertinents, solutions de financement et services-conseils;
+ *  - C (décision) : la boîte de droite ne propose que des solutions; aucune boîte en bas.
  */
 import Modules from './Modules.astro';
 import Media from './Media.astro';
 import CarteRessource from './CarteRessource.astro';
 import { t } from '../i18n/ui';
-import { accueilRessources, connexes, dateLongue, format, libelleSujet, libelleType, type Ressource } from '../lib/ressources';
+import { accueilRessources, candidatsBoiteDroite, dateLongue, format, libelleSousSujet, libelleSujet, libelleType, outilsPertinents, solutionsPour, transversales, urlDe, type Ressource } from '../lib/ressources';
 interface Props { page: Ressource }
 const { page } = Astro.props;
 const d = page.data;
 const f = d.ressource;
 const langue = d.langue;
 const ui = t(langue).ressources;
-const liees = await connexes(page);
+const p = t(langue).ressources.parcours;
+const decision = f.etape === 'c';
+const candidats = decision ? [] : await candidatsBoiteDroite(page);
+const VISIBLES = 3;
+const solutions = solutionsPour(page, decision ? 4 : 3);
+const zone2 = decision ? [] : await transversales(page, candidats.slice(0, VISIBLES));
+const zone3 = decision ? [] : await outilsPertinents(page);
+const groupes = (['financement', 'conseil'] as const).map((c) => ({ c, liste: solutions.filter((s) => s.categorie === c) })).filter((g) => g.liste.length);
+const boite = decision ? solutions.length > 0 : candidats.length > 0;
 const urlSujet = `${accueilRessources[langue]}?sujet=${f.sujet}`;
 const formulaire = d.modules.find((m) => m.type === 'formulaire');
 ---
-<article data-ressource={d.cleTraduction} data-type-ressource={f.type} data-sujet={f.sujet}>
+<article data-ressource={d.cleTraduction} data-type-ressource={f.type} data-sujet={f.sujet} data-sous-sujet={f.sousSujet} data-etape={f.etape}>
   <meta data-pagefind-filter="sujet[content]" content={libelleSujet(f.sujet, langue)} />
   <meta data-pagefind-filter="type[content]" content={libelleType(f.type, langue)} />
   <header class:list={['entete-ressource', { 'entete-ressource--image': f.image }]}>
     <div class="conteneur entete-ressource__grille">
       <div>
-        <p class="entete-ressource__surtitre"><span class="pastille">{libelleType(f.type, langue)}</span> <a href={urlSujet}>{libelleSujet(f.sujet, langue)}</a></p>
+        <p class="entete-ressource__surtitre"><span class="pastille">{libelleType(f.type, langue)}</span> <a href={urlSujet}>{libelleSujet(f.sujet, langue)}</a> <span aria-hidden="true">›</span> <span>{libelleSousSujet(f.sousSujet, langue)}</span></p>
         <h1>{d.titre}</h1>
         <p class="entete-ressource__resume">{f.resume}</p>
         <p class="entete-ressource__meta">
@@ -38,13 +50,66 @@ const formulaire = d.modules.find((m) => m.type === 'formulaire');
       {f.image && <Media id={f.image} langue={langue} ratio="4/3" sizes="(min-width: 64rem) 40vw, 100vw" prioritaire class="entete-ressource__image" />}
     </div>
   </header>
-  <Modules page={page} />
-  {liees.length > 0 && (
-    <section class="section section--alt" aria-labelledby="connexes-titre">
+  <div class:list={['ressource__corps', { 'ressource__corps--boite': boite }]}>
+    <div class="ressource__texte"><Modules page={page} /></div>
+    {boite && (
+      <aside class="boite-droite" aria-labelledby="boite-droite-titre" data-boite-droite={decision ? 'solutions' : 'articles'}>
+        {decision ? (
+          <>
+            <h2 id="boite-droite-titre">{p.solutions}</h2>
+            {groupes.map((g) => (
+              <>
+                <p class="boite-droite__groupe">{p[g.c]}</p>
+                <ul>{g.liste.map((s) => <li><a href={s[langue].url} data-solution={s.id}>{s[langue].libelle}</a></li>)}</ul>
+              </>
+            ))}
+          </>
+        ) : (
+          <>
+            <h2 id="boite-droite-titre">{p.boiteDroite}</h2>
+            <ul>
+              {candidats.map((r, i) => (
+                <li data-cle={r.data.cleTraduction} data-etape={r.data.ressource.etape} hidden={i >= VISIBLES}>
+                  <span class="boite-droite__type">{libelleType(r.data.ressource.type, langue)}</span>
+                  <a href={urlDe(r)}>{r.data.titre}</a>
+                </li>
+              ))}
+            </ul>
+            <p data-boite-vide hidden>{p.boiteVide} <a href={urlSujet}>{p.tousSousSujet} : {libelleSujet(f.sujet, langue)}</a></p>
+          </>
+        )}
+      </aside>
+    )}
+  </div>
+  {zone2.length > 0 && (
+    <section class="section section--alt" aria-labelledby="zone-explorer">
       <div class="conteneur">
-        <h2 id="connexes-titre">{ui.connexes}</h2>
-        <ul class="connexes">{liees.map((r) => <CarteRessource r={r} langue={langue} />)}</ul>
+        <h2 id="zone-explorer">{p.explorer}</h2>
+        <ul class="connexes">{zone2.map((r) => <CarteRessource r={r} langue={langue} />)}</ul>
         <p class="connexes__plus"><a href={urlSujet}>{ui.plusSujet} : {libelleSujet(f.sujet, langue)}</a></p>
+      </div>
+    </section>
+  )}
+  {zone3.length > 0 && (
+    <section class="section" aria-labelledby="zone-outils">
+      <div class="conteneur">
+        <h2 id="zone-outils">{p.outils}</h2>
+        <ul class="connexes">{zone3.map((r) => <CarteRessource r={r} langue={langue} />)}</ul>
+      </div>
+    </section>
+  )}
+  {!decision && groupes.length > 0 && (
+    <section class="section section--alt" aria-labelledby="zone-solutions">
+      <div class="conteneur">
+        <h2 id="zone-solutions">{p.solutions}</h2>
+        <div class="solutions">
+          {groupes.map((g) => (
+            <div class="solutions__groupe">
+              <h3>{p[g.c]}</h3>
+              <ul>{g.liste.map((s) => <li><a href={s[langue].url} data-solution={s.id}>{s[langue].libelle}</a></li>)}</ul>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   )}
@@ -61,4 +126,24 @@ const formulaire = d.modules.find((m) => m.type === 'formulaire');
   @media (min-width: 64rem) { .entete-ressource--image .entete-ressource__grille { grid-template-columns: 3fr 2fr; } }
   .connexes { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--esp-6); grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
   .connexes__plus { margin-top: var(--esp-6); }
+  .ressource__corps { max-width: var(--largeur-max); margin-inline: auto; }
+  @media (min-width: 64rem) {
+    .ressource__corps--boite { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: var(--esp-8); align-items: start; padding-inline: var(--esp-4); }
+    .ressource__corps--boite .boite-droite { position: sticky; top: var(--esp-6); margin-top: var(--esp-12); }
+  }
+  .boite-droite { margin: var(--esp-8) var(--esp-4); padding: var(--esp-6); background: var(--poc-color-bg-surface-tertiary); border-top: 4px solid var(--poc-color-bg-fill-brand); border-radius: var(--poc-border-radius-card); }
+  .boite-droite h2 { font-size: var(--taille-m); margin-bottom: var(--esp-4); }
+  .boite-droite ul { list-style: none; padding: 0; margin: 0 0 var(--esp-4); }
+  .boite-droite li { padding: var(--esp-3) 0; border-bottom: 1px solid var(--couleur-bordure); }
+  .boite-droite li:last-child { border-bottom: 0; }
+  .boite-droite li[hidden] { display: none; }
+  .boite-droite__type { display: block; font-size: var(--taille-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--couleur-texte-doux); }
+  .boite-droite__groupe { font-weight: 700; margin: 0 0 var(--esp-2); }
+  .boite-droite p:last-child { margin-bottom: 0; font-size: var(--poc-text-body-sm-font-size); }
+  .solutions { display: grid; gap: var(--esp-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+  .solutions__groupe { background: var(--couleur-fond); border: 1px solid var(--couleur-bordure); border-radius: var(--poc-border-radius-card); padding: var(--esp-6); }
+  .solutions__groupe h3 { font-size: var(--taille-m); }
+  .solutions__groupe ul { list-style: none; padding: 0; margin: 0; }
+  .solutions__groupe li { padding: var(--esp-2) 0; }
+  .solutions__groupe a::before, .boite-droite [data-solution]::before { content: '→ '; }
 </style>

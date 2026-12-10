@@ -9,6 +9,8 @@ statut: publie
 ressource:
   type: article
   sujet: strategie
+  sousSujet: planifier-croissance
+  etape: b
   resume: "Fixer un cap clair, choisir quelques priorités et suivre vos progrès : les bases d’un plan stratégique utile pour une PME."
   miseAJour: 2026-12-01
   inspiration: https://www.bdc.ca/en/articles-tools/business-strategy-planning/define-strategy/strategic-planning-demystified

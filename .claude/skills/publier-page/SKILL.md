@@ -20,7 +20,8 @@ description: Créer ou mettre à jour une page du site en français et en anglai
    et un `chemin` par langue (FR : `a-propos/…`, EN : `about/…`).
 3. **Choisir le gabarit et les modules.** `accueil-section` pour une page d'accueil de
    section (modules), `article` pour du texte long (module `contenu` + corps Markdown),
-   `ressource` pour la section Ressources (champ `ressource` : type, sujet, résumé, date;
+   `ressource` pour la section Ressources (champ `ressource` : type, sujet, sous-sujet, étape
+   `a`/`b`/`c` obligatoires, résumé, date; transversaux, outils, solutions facultatifs;
    voir `docs/runbooks/ressources.md`). Une ressource inspirée de bdc.ca est réécrite, jamais copiée.
    `produit` pour une page de financement ou de service (modèle Notion « Nouvelle page de
    financement », ADR 0025) : elle commence par un `heros` avec `bouton` (et `mention`

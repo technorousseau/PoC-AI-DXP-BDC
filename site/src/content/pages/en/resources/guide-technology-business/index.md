@@ -9,6 +9,8 @@ statut: publie
 ressource:
   type: guide
   sujet: technologie
+  sousSujet: transformation-numerique
+  etape: b
   resume: "A free guide to choose your technology priorities, roll out successfully and protect your data."
   miseAJour: 2026-11-30
   fichier:

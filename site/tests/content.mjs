@@ -79,14 +79,15 @@ for (const f of (await readdir('src/data/experiences').catch(() => [])).filter((
   }
 }
 
-// Menu du haut (ADR 0022) : chaque lien interne mène à une page qui existe.
+// Menu du haut (ADR 0022 et 0028) : chaque lien interne mène à une page qui existe
+// (un filtre ?sujet= ou ?type= est permis : on vérifie la page sans le filtre).
 const menu = JSON.parse(await readFile('src/data/menu.json', 'utf8'));
 for (const l of ['fr', 'en']) {
-  for (const e of menu[l]) {
-    for (const x of e.sousMenu ?? [e]) {
-      if (x.url.startsWith('/') && !(await access(join('dist', x.url, 'index.html')).then(() => true, () => false))) {
-        erreurs.push(`menu ${l} : « ${x.libelle} » pointe vers ${x.url}, page introuvable`);
-      }
+  const liens = [...menu[l].haut, ...menu[l].principal.flatMap((e) => (e.colonnes ? e.colonnes.flatMap((c) => c.liens) : [e]))];
+  for (const x of liens) {
+    const chemin = x.url.split(/[?#]/)[0];
+    if (x.url.startsWith('/') && !(await access(join('dist', chemin, 'index.html')).then(() => true, () => false))) {
+      erreurs.push(`menu ${l} : « ${x.libelle} » pointe vers ${x.url}, page introuvable`);
     }
   }
 }

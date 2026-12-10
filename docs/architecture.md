@@ -101,7 +101,7 @@ Portée (section 3 du cahier) : la section « À propos » en français et en an
 
 | Module | Composant | État |
 |---|---|---|
-| En-tête : logo, bascule FR/EN, recherche | `EnTete.astro` | fait |
+| En-tête sur 2 lignes comme bdc.ca : ligne du haut (liens utiles, langue), logo, menu principal, Rechercher, Espace client | `EnTete.astro` | fait ([ADR 0028](adr/0028-menu-sur-2-lignes.md)) |
 | Fil d'Ariane | `FilAriane.astro` | fait |
 | Bannière héros | `modules/Heros.astro` | fait |
 | Liens « En apprendre plus » | `modules/LiensRapides.astro` | fait |
@@ -118,7 +118,7 @@ Portée (section 3 du cahier) : la section « À propos » en français et en an
 | Bloc régional (centre, BCM, téléphone) | `modules/Regional.astro` | fait |
 | Bandeau d'alerte (annonce importante, en haut de page) | `modules/Alerte.astro` | fait |
 | Bandeau de consentement | `scripts/consentement.ts` | fait |
-| Menu du haut avec sous-menus déroulants (clavier, souris, mobile) | `EnTete.astro` + `data/menu.json` | fait ([ADR 0022](adr/0022-menu-et-sous-menus.md)) |
+| Menu principal à méga-menus en colonnes (clavier, souris, panneau « Menu » sur mobile) | `EnTete.astro` + `data/menu.json` | fait ([ADR 0022](adr/0022-menu-et-sous-menus.md), [ADR 0028](adr/0028-menu-sur-2-lignes.md)) |
 | Sélecteur de centre | `modules/Regional.astro` (version nationale) | fait |
 
 Le site réplique la marque et le contenu de BDC : il est donc **privé** (mot de passe

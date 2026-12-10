@@ -1,6 +1,7 @@
 # 0022. Menu du haut et sous-menus
 
-- Statut : Accepté
+- Statut : Remplacé en partie par l'[ADR 0028](0028-menu-sur-2-lignes.md) (menu sur 2 lignes
+  avec méga-menus, 2026-12-10). La gestion dans Notion et la validation au build restent.
 - Date : 2026-12-03
 - Décideur : Martin (« go » pour ajouter des pages au menu et générer des sous-menus)
 

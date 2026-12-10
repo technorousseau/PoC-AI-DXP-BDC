@@ -35,7 +35,8 @@ Le gabarit choisit la mise en page générale; les modules remplissent la page.
 | `ressource` | article, guide, modèle, outil, webinaire de la section Ressources | Texte libre; classement, boîte de droite et suggestions ajoutés automatiquement; modèle « Nouvelle ressource » |
 
 Ajoutés automatiquement, sans module : fil d'Ariane, « En bref » (sous le héros, si la page
-en a un), date de mise à jour, menu, pied de page, assistant « Une question? », témoins.
+en a un), date de mise à jour, menu du haut sur 2 lignes (ligne du haut + menu principal à
+méga-menus, [ADR 0028](adr/0028-menu-sur-2-lignes.md)), pied de page, assistant « Une question? », témoins.
 
 ## Liste des modules
 

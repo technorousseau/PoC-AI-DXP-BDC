@@ -35,6 +35,26 @@ for (const chemin of pages) {
   }
   await contexte.close();
 }
+// En-tête sur 2 lignes (ADR 0028) : audit aussi avec chaque méga-menu ouvert, sur grand écran
+// et dans le panneau « Menu » des petits écrans.
+for (const [chemin, largeur] of [['/fr/a-propos/', 1440], ['/en/about/', 1440], ['/fr/a-propos/', 390]]) {
+  const contexte = await navigateur.newContext({ viewport: { width: largeur, height: 900 } });
+  const page = await contexte.newPage();
+  await page.route(/googletagmanager\.com|formbricks\.com/, (r) => r.abort());
+  await page.goto(serveur.url + chemin);
+  await page.evaluate(() => document.querySelector('#cc-main')?.remove());
+  if (largeur < 1024) await page.click('.entete__burger');
+  const n = await page.locator('.entete__ouvrir').count();
+  for (let i = 0; i < n; i++) {
+    await page.locator('.entete__ouvrir').nth(i).click();
+    const r = await new AxeBuilder({ page }).include('.entete').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+    for (const v of r.violations.filter((v) => ['serious', 'critical'].includes(v.impact ?? ''))) {
+      total++;
+      console.error(`✗ ${chemin} (${largeur} px, méga-menu ${i + 1} ouvert) : [${v.impact}] ${v.id} — ${v.help} ${v.nodes.map((x) => x.target.join(' ')).join(', ')}`);
+    }
+  }
+  await contexte.close();
+}
 await navigateur.close();
 serveur.fermer();
 if (total) process.exit(1);

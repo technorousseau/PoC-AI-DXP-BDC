@@ -135,27 +135,38 @@ site.
 
 La base **Menu du site** (sous la page de rédaction, source de données
 `collection://42c6bc73-041a-8198-a7ea-000bda5d8efe`) contient le menu du haut, une ligne par
-lien ([ADR 0022](../adr/0022-menu-et-sous-menus.md)) :
+lien. Le menu est sur 2 lignes, comme bdc.ca ([ADR 0028](../adr/0028-menu-sur-2-lignes.md)) :
+la **ligne du haut** (petits liens à droite : Industries, À propos, Carrières, Nous joindre) et
+le **menu principal** (Financement, Consultation, Solutions, Ressources), dont chaque entrée
+ouvre un méga-menu en colonnes.
 
 | Propriété | Rôle |
 |---|---|
 | Libellé FR / Libellé EN | texte du lien dans chaque langue |
-| Lien FR / Lien EN | `/fr/…/` et `/en/…/` pour une page du site, ou `https://…`; vide pour une entrée qui ouvre un sous-menu |
-| Sous-menu de | libellé FR de l'entrée parente; vide = premier niveau |
-| Ordre | position (10, 20, 30…) au premier niveau ou dans le sous-menu |
+| Lien FR / Lien EN | `/fr/…/` et `/en/…/` pour une page du site, ou `https://…`; vide pour une entrée du menu principal qui ouvre un méga-menu |
+| Zone | **Menu principal** (par défaut) ou **Ligne du haut** (6 liens au plus, sans méga-menu) |
+| Sous-menu de | libellé FR de l'entrée du menu principal qui contient ce lien; vide = entrée elle-même |
+| Colonne FR / Colonne EN | titre de la colonne du méga-menu (ex. « Prêts commerciaux » / « Business loans »); les deux ou aucun |
+| Ordre | position (10, 20, 30…) dans sa zone, ou dans le méga-menu : les colonnes suivent l'ordre de leur premier lien |
 | Statut | Brouillon (pas encore au menu) › Approuvé › Publié; Retiré = enlevé du menu |
 
+Limites : 6 entrées au menu principal, 4 colonnes par méga-menu, 12 liens par colonne.
+
 Pour modifier le menu :
-1. Ajoutez, modifiez ou passez à **Retiré** les lignes voulues (un sous-menu compte de 2 à
-   8 liens; un seul niveau).
+1. Ajoutez, modifiez ou passez à **Retiré** les lignes voulues. Exemple : pour ajouter une
+   campagne, créez une ligne « Sous-menu de » = Solutions, Colonne FR = Campagnes régionales,
+   Colonne EN = Regional campaigns.
 2. Passez les lignes modifiées à **Approuvé**.
 3. À la vérification horaire (jours ouvrables, 8 h à 18 h), Ti-Joe régénère le menu FR et EN
    et ouvre une PR avec un aperçu. Une erreur (parent introuvable, lien dans la mauvaise
-   langue, libellé manquant) devient un commentaire Notion et la ligne repasse à Brouillon.
+   langue, libellé ou titre de colonne manquant, trop de colonnes) devient un commentaire
+   Notion et la ligne repasse à Brouillon.
 4. À la fusion, les lignes passent à **Publié**.
 
 Le menu entier est reconstruit à partir des lignes **Approuvé** et **Publié** : une ligne
-en Brouillon n'apparaît pas encore, une ligne Retiré disparaît.
+en Brouillon n'apparaît pas encore, une ligne Retiré disparaît. Le fichier
+`site/tests/donnees/menu-notion.json` est une copie des lignes de la base : un test vérifie
+qu'elles redonnent exactement le menu du site (mettez-le à jour en même temps que `menu.json`).
 
 ## Recopie automatique des pages publiées hors Notion
 

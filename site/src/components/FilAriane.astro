@@ -3,13 +3,14 @@ import { t, type Langue } from '../i18n/ui';
 interface Props { langue: Langue; fil: { libelle: string; url: string }[]; titre: string }
 const { langue, fil, titre } = Astro.props;
 ---
-<nav class="fil conteneur" aria-label={t(langue).filAriane}>
-  <ol>
+<nav class="fil" aria-label={t(langue).filAriane}>
+  <ol class="conteneur">
     {fil.map((l) => <li><a href={l.url}>{l.libelle}</a></li>)}
     <li aria-current="page">{titre}</li>
   </ol>
 </nav>
 <style>
-  .fil ol { list-style: none; display: flex; flex-wrap: wrap; gap: var(--esp-2); padding: var(--esp-3) 0; margin: 0; font-size: var(--taille-xs); color: var(--couleur-texte-doux); }
+  .fil { background: var(--poc-color-bg-subtle); }
+  .fil ol { list-style: none; display: flex; flex-wrap: wrap; gap: var(--esp-2); padding-block: var(--esp-4); margin-block: 0; margin-inline: auto; font-size: var(--taille-xs); color: var(--couleur-texte-doux); }
   .fil li + li::before { content: '›'; margin-right: var(--esp-2); }
 </style>

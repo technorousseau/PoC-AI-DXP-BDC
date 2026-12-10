@@ -37,6 +37,8 @@ Les outils automatiques détectent environ le tiers des problèmes d'accessibili
 conformité WCAG 2.1 AA ne peut être **déclarée** qu'après un audit manuel :
 
 - navigation complète au clavier (ordre, focus visible, pas de piège, menu, bandeau, formulaires);
+  le test axe audite aussi chaque méga-menu du menu principal ouvert, sur grand écran et dans le
+  panneau « Menu » des petits écrans ([ADR 0028](adr/0028-menu-sur-2-lignes.md));
 - lecteurs d'écran : NVDA + Firefox (Windows) et VoiceOver + Safari (macOS, iOS);
 - zoom à 200 % et affichage à 320 px de large sans perte de contenu (1.4.4, 1.4.10);
 - contrastes sur les images et les dégradés, qu'axe marque « à vérifier »;

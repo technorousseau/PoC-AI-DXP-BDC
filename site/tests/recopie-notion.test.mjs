@@ -132,3 +132,10 @@ test('page produit (ADR 0025) : la page exemple devient des blocs Notion lisible
   for (const attendu of ['Jusqu’à 100 000 $', 'Êtes-vous admissible', 'Témoignage (fictif)', 'Quel montant puis-je emprunter?', '1-877-232-2269', 'Vérifier mon admissibilité']) assert.ok(texte.includes(attendu), attendu);
   for (const m of p.modules) if (m.type !== 'contenu' && m.type !== 'calculatrice-pret' && m.type !== 'formulaire') assert.ok(blocsModule(m).length > 0, m.type);
 });
+
+test('ressource (ADR 0026) : sous-sujet et étape du parcours recopiés dans Notion', () => {
+  const p = lireEnTete(readFileSync(new URL('../src/content/pages/fr/ressources/aligner-cultures-acquisition/index.md', import.meta.url), 'utf8'));
+  const props = proprietes(p, 'https://github.com/x/pull/1', 'n');
+  assert.equal(props['Sous-sujet'].select.name, 'Acheter une entreprise');
+  assert.equal(props['Étape du parcours'].select.name, 'C Décision');
+});

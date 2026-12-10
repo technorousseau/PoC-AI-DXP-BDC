@@ -9,6 +9,8 @@ statut: publie
 ressource:
   type: article
   sujet: demarrer
+  sousSujet: demarrer-entreprise
+  etape: a
   resume: "From idea to first customer: a 7-step roadmap to start on a solid footing."
   miseAJour: 2026-11-20
   inspiration: https://www.bdc.ca/en/articles-tools/start-buy-business/start-business

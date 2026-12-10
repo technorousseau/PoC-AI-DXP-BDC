@@ -24,8 +24,12 @@ if (d.region !== 'national' && !centre) throw new Error(`Centre inconnu « ${d.r
 // Test A/B : cette URL sert la variante A (la fonction CloudFront envoie la B sous /ab/).
 const exp = await experienceDe(page);
 // Ressource sans fil d'Ariane déclaré : Ressources › titre.
+// Ressource : étape du parcours et catégories dans le code source et le dataLayer (ADR 0026).
+const donnees = estRessource(page)
+  ? { type_contenu: d.ressource!.type, etape_parcours: d.ressource!.etape, categorie_niveau_1: d.ressource!.sujet, categorie_niveau_2: d.ressource!.sousSujet }
+  : undefined;
 const fil = estRessource(page) && d.fil.length === 0 ? [{ libelle: t(d.langue).ressources.accueil, url: accueilRessources[d.langue] }] : d.fil;
 ---
-<Base titre={d.titre} description={d.description} langue={d.langue} urlAutreLangue={urlAutre} fil={fil} canonique={d.sourceOriginale} experience={exp?.actif ? { cle: exp.cle, variante: 'a' } : undefined}>
+<Base titre={d.titre} description={d.description} langue={d.langue} urlAutreLangue={urlAutre} fil={fil} canonique={d.sourceOriginale} experience={exp?.actif ? { cle: exp.cle, variante: 'a' } : undefined} donnees={donnees}>
   {estRessource(page) ? <Ressource page={page} /> : <Modules page={page} centre={centre} />}
 </Base>

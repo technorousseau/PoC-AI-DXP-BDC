@@ -9,6 +9,8 @@ statut: publie
 ressource:
   type: guide
   sujet: strategie
+  sousSujet: planifier-croissance
+  etape: b
   resume: "Un guide gratuit en 3 volets pour préparer votre croissance : des finances solides, des priorités claires et une équipe mobilisée."
   miseAJour: 2026-12-05
   image: bureau-conseil

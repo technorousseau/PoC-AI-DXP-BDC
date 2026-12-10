@@ -9,6 +9,8 @@ statut: publie
 ressource:
   type: guide
   sujet: strategie
+  sousSujet: planifier-croissance
+  etape: b
   resume: "A free 3-part guide to prepare your growth: solid finances, clear priorities and an engaged team."
   miseAJour: 2026-12-05
   image: bureau-conseil

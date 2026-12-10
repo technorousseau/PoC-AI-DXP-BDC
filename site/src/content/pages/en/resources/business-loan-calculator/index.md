@@ -9,6 +9,8 @@ statut: publie
 ressource:
   type: outil
   sujet: finances
+  sousSujet: obtenir-financement
+  etape: b
   resume: "Estimate in seconds the monthly payment and total interest of a loan based on amount, rate and term."
   miseAJour: 2026-12-08
   inspiration: https://www.bdc.ca/en/articles-tools/entrepreneur-toolkit/financial-tools

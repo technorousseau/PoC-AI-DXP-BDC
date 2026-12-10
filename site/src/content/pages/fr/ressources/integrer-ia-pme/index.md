@@ -9,6 +9,9 @@ statut: publie
 ressource:
   type: article
   sujet: technologie
+  sousSujet: transformation-numerique
+  etape: a
+  transversaux: [ressource-plan-marketing]
   resume: "Par où commencer avec l’IA? 5 étapes pour choisir un premier projet utile, encadrer les risques et mesurer les gains."
   miseAJour: 2026-12-06
   inspiration: https://www.bdc.ca/en/articles-tools/technology

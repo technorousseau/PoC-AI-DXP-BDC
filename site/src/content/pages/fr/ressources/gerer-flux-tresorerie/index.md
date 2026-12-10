@@ -9,6 +9,8 @@ statut: publie
 ressource:
   type: article
   sujet: finances
+  sousSujet: tresorerie
+  etape: a
   resume: "Une entreprise rentable peut manquer de liquidités. 6 pratiques pour suivre votre trésorerie et éviter les surprises."
   miseAJour: 2026-12-03
   inspiration: https://www.bdc.ca/en/articles-tools/money-finance/manage-finances

@@ -9,6 +9,8 @@ statut: publie
 ressource:
   type: article
   sujet: employes
+  sousSujet: recruter-garder
+  etape: a
   resume: "Un bon accueil aide une nouvelle personne à devenir efficace plus vite et à rester. Une liste pour les 90 premiers jours."
   miseAJour: 2026-11-22
   inspiration: https://www.bdc.ca/en/articles-tools/employees

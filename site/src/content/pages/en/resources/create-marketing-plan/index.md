@@ -9,6 +9,8 @@ statut: publie
 ressource:
   type: article
   sujet: marketing
+  sousSujet: plan-marketing
+  etape: a
   resume: "Target customers, message, channels and budget: build a simple marketing plan with results you can measure."
   miseAJour: 2026-11-26
   inspiration: https://www.bdc.ca/en/articles-tools/entrepreneur-toolkit/templates-business-guides/sales-and-marketing-toolkit

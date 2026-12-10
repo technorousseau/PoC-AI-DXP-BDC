@@ -9,6 +9,9 @@ statut: publie
 ressource:
   type: article
   sujet: technologie
+  sousSujet: transformation-numerique
+  etape: a
+  transversaux: [ressource-plan-marketing]
   resume: "Where to start with AI? 5 steps to choose a useful first project, manage the risks and measure the gains."
   miseAJour: 2026-12-06
   inspiration: https://www.bdc.ca/en/articles-tools/technology

@@ -22,6 +22,8 @@ Notion n'est jamais mise en ligne directement, elle devient une PR qu'une person
 | Clé de traduction | `cleTraduction` (identique en FR et en EN) |
 | Chemin | `chemin` |
 | Gabarit | `gabarit` |
+| Sous-sujet (ressources) | `ressource.sousSujet` (hub, p. ex. « Acheter une entreprise ») |
+| Étape du parcours (ressources) : A Découverte, B Considération, C Décision | `ressource.etape` (ADR 0026) |
 | Centre : National ou un centre pilote | variante régionale (compétence `adapter-region`) |
 | Publier le / Expire le | `publication` / `expiration` |
 | Lien de la PR | rempli par Ti-Joe à l'ouverture de la PR |

@@ -9,6 +9,8 @@ statut: publie
 ressource:
   type: article
   sujet: strategie
+  sousSujet: planifier-croissance
+  etape: a
   resume: "Strengths, weaknesses, opportunities and threats: a 5-step method to see clearly before you choose your priorities."
   miseAJour: 2026-11-24
   inspiration: https://www.bdc.ca/en/articles-tools/business-strategy-planning/define-strategy/swot-analysis-easy-tool-strategic-planning

@@ -9,6 +9,8 @@ statut: publie
 ressource:
   type: webinaire
   sujet: marketing
+  sousSujet: ventes
+  etape: b
   resume: "Un webinaire sur demande : des idées concrètes pour continuer à vendre tout en protégeant vos liquidités."
   miseAJour: 2026-11-18
   inspiration: https://www.bdc.ca/en/articles-tools/entrepreneur-toolkit/webinars

@@ -82,6 +82,9 @@ export function proprietes(p, prUrl, note) {
   if (p.ressource) {
     props['Type de ressource'] = { select: { name: libelleClassement('types', p.ressource.type) } };
     props.Sujet = { select: { name: libelleClassement('sujets', p.ressource.sujet) } };
+    // Parcours de lecture (ADR 0026) : sous-sujet (hub) et étape « A Découverte », « B Considération », « C Décision ».
+    if (p.ressource.sousSujet) props['Sous-sujet'] = { select: { name: libelleClassement('sousSujets', p.ressource.sousSujet) } };
+    if (p.ressource.etape) props['Étape du parcours'] = { select: { name: `${p.ressource.etape.toUpperCase()} ${libelleClassement('etapes', p.ressource.etape)}` } };
   }
   if (p.publication) props['Publier le'] = { date: { start: jour(p.publication) } };
   if (p.expiration) props['Expire le'] = { date: { start: jour(p.expiration) } };

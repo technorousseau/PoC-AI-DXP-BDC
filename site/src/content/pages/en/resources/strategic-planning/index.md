@@ -9,6 +9,8 @@ statut: publie
 ressource:
   type: article
   sujet: strategie
+  sousSujet: planifier-croissance
+  etape: b
   resume: "Set a clear direction, pick a few priorities and track your progress: the basics of a useful strategic plan for a small business."
   miseAJour: 2026-12-01
   inspiration: https://www.bdc.ca/en/articles-tools/business-strategy-planning/define-strategy/strategic-planning-demystified

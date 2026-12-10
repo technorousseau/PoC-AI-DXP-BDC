@@ -9,6 +9,8 @@ statut: publie
 ressource:
   type: article
   sujet: strategie
+  sousSujet: planifier-croissance
+  etape: a
   resume: "Forces, faiblesses, possibilités et menaces : une méthode en 5 étapes pour voir clair avant de choisir vos priorités."
   miseAJour: 2026-11-24
   inspiration: https://www.bdc.ca/en/articles-tools/business-strategy-planning/define-strategy/swot-analysis-easy-tool-strategic-planning

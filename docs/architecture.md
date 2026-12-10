@@ -133,6 +133,7 @@ avec la police du système.
 | CMS et génération (Optimizely CMS) | Astro + Markdown dans GitHub | [0001](adr/0001-site-statique-astro.md) |
 | Wiki de rédaction | Notion (pages « Approuvé » → PR; pages publiées ailleurs recopiées dans Notion à la fusion) | [0003](adr/0003-wiki-notion.md), [0021](adr/0021-recopie-notion.md) |
 | Personnalisation (Salesforce, Optimizely) | CloudFront Functions + KeyValueStore | [0014](adr/0014-personnalisation-cdn.md) |
+| Parcours de lecture des ressources (Evergage) | Règles au build + historique local après consentement Intérêts | [0026](adr/0026-parcours-lecture-ressources.md) |
 | Tests A/B (Optimizely Web) | GrowthBook (gratuit) + affectation au CDN | [0004](adr/0004-tests-ab-growthbook.md) |
 | Gestion des balises (Tealium) | Google Tag Manager + GA4 | [0006](adr/0006-mesure-ga4-gtm-clarity.md) |
 | Consentement (Loi 25) | CookieConsent v3 + Consent Mode v2 | [0005](adr/0005-consentement-cookieconsent.md) |

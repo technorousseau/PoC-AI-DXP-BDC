@@ -9,6 +9,8 @@ statut: publie
 ressource:
   type: guide
   sujet: technologie
+  sousSujet: transformation-numerique
+  etape: b
   resume: "Un guide gratuit pour choisir vos priorités technologiques, réussir la mise en place et protéger vos données."
   miseAJour: 2026-11-30
   fichier:

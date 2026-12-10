@@ -9,6 +9,9 @@ statut: publie
 ressource:
   type: modele
   sujet: demarrer
+  sousSujet: demarrer-entreprise
+  etape: b
+  etapesSuggerees: [a, b]
   resume: "Un modèle gratuit en PDF avec les 7 sections essentielles d’un plan d’affaires et des questions pour vous guider."
   miseAJour: 2026-11-28
   fichier:

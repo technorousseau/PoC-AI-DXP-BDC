@@ -20,8 +20,13 @@ interface Props {
   indexer?: boolean;
   /** Test A/B en cours sur cette page et variante affichée (ADR 0004). */
   experience?: { cle: string; variante: 'a' | 'b' };
+  /**
+   * Données de la page pour l'analytique (ADR 0026) : balises <meta> lisibles dans le code
+   * source et poussées dans le dataLayer avant GTM (ex. etape_parcours, categorie_niveau_1).
+   */
+  donnees?: Record<string, string>;
 }
-const { titre, description, langue, urlAutreLangue, fil = [], canonique, indexer = true, experience } = Astro.props;
+const { titre, description, langue, urlAutreLangue, fil = [], canonique, indexer = true, experience, donnees } = Astro.props;
 const autre = langue === 'fr' ? 'en' : 'fr';
 ---
 <!doctype html>
@@ -29,6 +34,8 @@ const autre = langue === 'fr' ? 'en' : 'fr';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {donnees && Object.entries(donnees).map(([nom, valeur]) => <meta name={nom} content={valeur} />)}
+    {donnees && <script is:inline define:vars={{ donnees }}>window.dataLayer = window.dataLayer || []; window.dataLayer.push(donnees);</script>}
     <Gtm position="head" />
     <title>{`${titre} | BDC (prototype)`}</title>
     <meta name="description" content={description} />

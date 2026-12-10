@@ -9,6 +9,8 @@ statut: publie
 ressource:
   type: article
   sujet: demarrer
+  sousSujet: demarrer-entreprise
+  etape: a
   resume: "De l’idée au premier client : une feuille de route en 7 étapes pour démarrer sur de bonnes bases."
   miseAJour: 2026-11-20
   inspiration: https://www.bdc.ca/en/articles-tools/start-buy-business/start-business

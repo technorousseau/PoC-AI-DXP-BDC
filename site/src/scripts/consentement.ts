@@ -9,7 +9,7 @@ import { activerSondages } from './sondages';
 import { consentementMesure } from './mesure';
 
 declare global {
-  interface Window { gtag: (...args: unknown[]) => void }
+  interface Window { gtag: (...args: unknown[]) => void; __interets?: boolean }
 }
 
 function majConsentement() {
@@ -27,9 +27,13 @@ function majConsentement() {
   consentementMesure(analytique);
   if (analytique) activerSondages(langue);
   if (!interets) {
-    // Retire le témoin d'intérêts si le consentement est retiré.
+    // Retire le témoin d'intérêts et l'historique de lecture si le consentement est retiré.
     document.cookie = 'bdc_interets=; Max-Age=0; Path=/; Secure; SameSite=Lax';
+    try { localStorage.removeItem('bdc_lus'); } catch { /* stockage indisponible */ }
   }
+  // Parcours de lecture des ressources (ADR 0026) : la boîte de droite écoute ce choix.
+  window.__interets = interets;
+  window.dispatchEvent(new CustomEvent('bdc:consentement', { detail: { interets } }));
 }
 
 const langue = document.documentElement.lang.startsWith('en') ? 'en' : 'fr';
@@ -69,7 +73,7 @@ CookieConsent.run({
           sections: [
             { title: 'Témoins nécessaires', description: 'Indispensables au fonctionnement du site (langue, centre choisi, version d’une page en test A/B, vos choix de consentement).', linkedCategory: 'necessaire' },
             { title: 'Mesure d’audience', description: 'Google Analytics 4, Microsoft Clarity et de courts sondages Formbricks, pour comprendre comment le site est utilisé et l’améliorer.', linkedCategory: 'analytique' },
-            { title: 'Intérêts', description: 'Retient les sujets que vous consultez pour vous proposer du contenu pertinent (témoin bdc_interets).', linkedCategory: 'interets' },
+            { title: 'Intérêts', description: 'Retient les sujets et les ressources que vous consultez, sur votre appareil seulement, pour vous proposer du contenu pertinent et des articles que vous n’avez pas encore lus (témoin bdc_interets, historique bdc_lus).', linkedCategory: 'interets' },
           ],
         },
       },
@@ -91,7 +95,7 @@ CookieConsent.run({
           sections: [
             { title: 'Necessary cookies', description: 'Required for the site to work (language, chosen centre, version of a page in an A/B test, your consent choices).', linkedCategory: 'necessaire' },
             { title: 'Audience measurement', description: 'Google Analytics 4, Microsoft Clarity and short Formbricks surveys, to understand how the site is used and improve it.', linkedCategory: 'analytique' },
-            { title: 'Interests', description: 'Remembers the topics you view to suggest relevant content (bdc_interets cookie).', linkedCategory: 'interets' },
+            { title: 'Interests', description: 'Remembers the topics and resources you view, on your device only, to suggest relevant content and articles you have not read yet (bdc_interets cookie, bdc_lus history).', linkedCategory: 'interets' },
           ],
         },
       },

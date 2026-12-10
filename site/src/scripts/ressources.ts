@@ -11,7 +11,46 @@ import { mesurer } from './mesure';
 import { declencherSondage } from './sondages';
 
 const fiche = document.querySelector<HTMLElement>('[data-ressource]');
-const contexte = fiche ? { ressource: fiche.dataset.ressource, type_ressource: fiche.dataset.typeRessource, sujet: fiche.dataset.sujet } : {};
+const contexte = fiche ? { ressource: fiche.dataset.ressource, type_ressource: fiche.dataset.typeRessource, sujet: fiche.dataset.sujet, sous_sujet: fiche.dataset.sousSujet, etape_parcours: fiche.dataset.etape } : {};
+
+/*
+ * Parcours de lecture (ADR 0026). Avec le consentement « Intérêts », le navigateur retient
+ * les ressources lues (localStorage bdc_lus, jamais envoyé) et la boîte de droite n'affiche
+ * que des articles non lus. Sans consentement, elle montre les 3 premiers candidats.
+ */
+const LUS = 'bdc_lus';
+const VISIBLES = 3;
+function lus(): string[] {
+  try { return JSON.parse(localStorage.getItem(LUS) ?? '[]'); } catch { return []; }
+}
+function appliquerParcours() {
+  const boite = document.querySelector<HTMLElement>('[data-boite-droite="articles"]');
+  const accepte = window.__interets === true;
+  if (fiche && accepte) {
+    const liste = [fiche.dataset.ressource!, ...lus().filter((c) => c !== fiche.dataset.ressource)].slice(0, 200);
+    try { localStorage.setItem(LUS, JSON.stringify(liste)); } catch { /* stockage indisponible */ }
+  }
+  if (!boite) return;
+  const deja = new Set(accepte ? lus() : []);
+  let n = 0;
+  for (const li of boite.querySelectorAll<HTMLElement>('li[data-cle]')) {
+    li.hidden = deja.has(li.dataset.cle!) || n >= VISIBLES;
+    if (!li.hidden) n++;
+  }
+  boite.querySelector<HTMLElement>('[data-boite-vide]')!.hidden = n > 0;
+}
+if (fiche && !fiche.dataset.parcoursPret) {
+  fiche.dataset.parcoursPret = '1';
+  appliquerParcours();
+  window.addEventListener('bdc:consentement', appliquerParcours);
+  // Clics dans la boîte de droite et les zones du bas (GA4, après consentement de mesure).
+  fiche.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('[data-boite-droite] a, [aria-labelledby^="zone-"] a');
+    if (!a) return;
+    const zone = a.closest('[data-boite-droite]') ? 'boite_droite' : a.closest('[aria-labelledby]')!.getAttribute('aria-labelledby')!.replace('zone-', '');
+    mesurer({ event: 'ressource_parcours_clic', ...contexte, zone, cible: a.pathname || a.href, etape_cible: a.closest<HTMLElement>('li[data-etape]')?.dataset.etape ?? (a.dataset.solution ? 'solution' : undefined) });
+  });
+}
 
 // Lecture : la fin du texte de la ressource devient visible.
 const fin = document.querySelector('[data-fin-ressource]');

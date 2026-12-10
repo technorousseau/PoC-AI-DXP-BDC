@@ -9,6 +9,8 @@ statut: publie
 ressource:
   type: article
   sujet: employes
+  sousSujet: recruter-garder
+  etape: a
   resume: "Good onboarding helps new hires become productive faster and stay. A checklist for the first 90 days."
   miseAJour: 2026-11-22
   inspiration: https://www.bdc.ca/en/articles-tools/employees

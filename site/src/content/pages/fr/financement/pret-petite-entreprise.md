@@ -1,6 +1,7 @@
 ---
 titre: "Prêt aux petites entreprises"
 description: "Obtenez jusqu’à 350 000 $ pour vos activités ou un nouveau projet. Une demande en ligne et des versements adaptés."
+enBref: "Le Prêt aux petites entreprises de BDC offre jusqu’à 350 000 $ pour financer vos opérations courantes ou un nouveau projet. Vous choisissez entre une approbation plus rapide et une formule plus souple, et la demande se fait en ligne."
 langue: fr
 cleTraduction: pret-petite-entreprise
 chemin: financement/pret-petite-entreprise

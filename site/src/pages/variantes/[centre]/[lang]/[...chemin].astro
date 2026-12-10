@@ -27,6 +27,6 @@ const { page, centre, urlAutre } = Astro.props;
 const d = page.data;
 const exp = await experienceDe(page);
 ---
-<Base titre={d.titre} description={d.description} langue={d.langue} urlAutreLangue={urlAutre} fil={d.fil} canonique={d.sourceOriginale} indexer={false} experience={exp?.actif ? { cle: exp.cle, variante: 'a' } : undefined}>
+<Base titre={d.titre} titreSeo={d.titreSeo} description={d.description} langue={d.langue} urlAutreLangue={urlAutre} fil={d.fil} canonique={`/${d.langue}/${d.chemin}/`} indexer={false} experience={exp?.actif ? { cle: exp.cle, variante: 'a' } : undefined}>
   <Modules page={page} centre={centre} />
 </Base>

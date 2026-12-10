@@ -1,6 +1,7 @@
 ---
 titre: "Small business loan"
 description: "Get up to $350,000 for day-to-day operations or a new project. Two options to choose from, an online application and payments that fit your cash flow."
+enBref: "BDC’s Small business loan provides up to $350,000 to fund day-to-day operations or a new project. You choose between faster approval and a more flexible option, and you apply online."
 langue: en
 cleTraduction: pret-petite-entreprise
 chemin: financing/small-business-loan

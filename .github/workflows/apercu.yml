@@ -36,6 +36,8 @@ jobs:
         run: aws s3 rm "s3://${{ vars.APERCU_BUCKET }}/${PR}/" --recursive --only-show-errors
       - uses: actions/checkout@v4
         if: github.event.action != 'closed'
+        with:
+          fetch-depth: 0   # date de mise à jour de chaque page (ADR 0027)
       - uses: actions/setup-node@v4
         if: github.event.action != 'closed'
         with:

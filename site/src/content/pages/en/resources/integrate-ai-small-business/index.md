@@ -1,5 +1,6 @@
 ---
 titre: "Bring artificial intelligence into your small business in 5 steps"
+titreSeo: "Bring AI into your small business in 5 steps"
 description: "Where to start with AI? 5 steps to choose a useful first project, manage the risks and measure the gains."
 langue: en
 cleTraduction: ressource-ia-pme

@@ -8,6 +8,8 @@ import { experienceDe } from '../../lib/experiences';
 import Ressource from '../../components/Ressource.astro';
 import { accueilRessources, estRessource } from '../../lib/ressources';
 import { t } from '../../i18n/ui';
+import { dateLongue } from '../../lib/ressources';
+import { dateMiseAJour, donneesStructurees, imagePartage } from '../../lib/seo';
 
 export async function getStaticPaths() {
   const pages = await pagesVisibles();
@@ -29,7 +31,18 @@ const donnees = estRessource(page)
   ? { type_contenu: d.ressource!.type, etape_parcours: d.ressource!.etape, categorie_niveau_1: d.ressource!.sujet, categorie_niveau_2: d.ressource!.sousSujet }
   : undefined;
 const fil = estRessource(page) && d.fil.length === 0 ? [{ libelle: t(d.langue).ressources.accueil, url: accueilRessources[d.langue] }] : d.fil;
+// SEO et GEO (ADR 0027) : image de partage, date de mise à jour visible et données structurées.
+const image = await imagePartage(page);
+const miseAJour = dateMiseAJour(page);
+const jsonLd = JSON.stringify(donneesStructurees(page, fil, centre)).replace(/</g, '\\u003c');
 ---
-<Base titre={d.titre} description={d.description} langue={d.langue} urlAutreLangue={urlAutre} fil={fil} canonique={d.sourceOriginale} experience={exp?.actif ? { cle: exp.cle, variante: 'a' } : undefined} donnees={donnees}>
+<Base titre={d.titre} titreSeo={d.titreSeo} description={d.description} langue={d.langue} urlAutreLangue={urlAutre} fil={fil} image={image} typeOg={d.gabarit === 'ressource' || d.gabarit === 'article' ? 'article' : 'website'} experience={exp?.actif ? { cle: exp.cle, variante: 'a' } : undefined} donnees={donnees}>
+  <script slot="tete" type="application/ld+json" set:html={jsonLd} />
   {estRessource(page) ? <Ressource page={page} /> : <Modules page={page} centre={centre} />}
+  {!estRessource(page) && miseAJour && (
+    <p class="conteneur mise-a-jour">{t(d.langue).pageMiseAJour} <time datetime={miseAJour.toISOString().slice(0, 10)}>{dateLongue(miseAJour, d.langue)}</time></p>
+  )}
 </Base>
+<style>
+  .mise-a-jour { margin-top: var(--esp-12); font-size: var(--taille-xs); color: var(--poc-color-text-secondary); }
+</style>

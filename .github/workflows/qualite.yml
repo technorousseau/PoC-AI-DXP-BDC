@@ -23,6 +23,8 @@ jobs:
         working-directory: site
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # date de mise à jour de chaque page (ADR 0027)
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -33,7 +35,7 @@ jobs:
         run: npx astro check
       - name: Build (Astro + index de recherche Pagefind)
         run: npm run build
-      - name: Contrôles de contenu (langues officielles, noindex, GTM, consentement)
+      - name: Contrôles de contenu (langues officielles, noindex, GTM, consentement, SEO et GEO)
         run: npm run test:content
       - name: Accessibilité WCAG 2.1 AA (axe-core)
         run: |

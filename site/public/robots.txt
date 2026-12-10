@@ -1,3 +1,6 @@
-# Prototype interne : aucune indexation.
+# Prototype interne : aucune indexation (le site est aussi protégé par mot de passe et en noindex).
+# Version prévue pour la production : docs/seo-geo.md (robots IA autorisés pour la recherche).
 User-agent: *
 Disallow: /
+
+Sitemap: https://www.pocbdc.info/sitemap.xml

@@ -62,6 +62,11 @@ description: Créer ou mettre à jour une page du site en français et en anglai
    Applique les [normes de contenu](../../../docs/normes-contenu.md) : titres en minuscules
    sauf le premier mot (même en anglais) et sans deux-points, nombres en chiffres, montants
    « 100 000,99 $ » / « $100,000.99 », pas d'italique, `alt` sur les images.
+   **SEO et GEO** ([docs/seo-geo.md](../../../docs/seo-geo.md)) : description de 70 à 160
+   caractères; si « titre | BDC » dépasse 60 caractères, ajoute `titreSeo` (54 au plus);
+   ajoute un `enBref` (1 ou 2 phrases, 40 à 320 caractères) qui répond seul à la question
+   de la page, sans chiffre qui ne figure pas déjà, sourcé, dans la page. Une FAQ va dans un
+   module `faq` (données structurées FAQPage), pas dans le texte libre.
    **Menu** : si la demande le dit (« ajoute-la au menu », « sous Campagnes »), modifie
    `site/src/data/menu.json` en FR **et** en EN, à la même position : une entrée a soit
    `url`, soit `sousMenu` (2 à 8 liens). Le build refuse un menu FR et EN de structures

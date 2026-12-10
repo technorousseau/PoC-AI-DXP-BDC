@@ -1,0 +1,67 @@
+# Santé du site (ADR 0027) : scan de tout le site en ligne (accessibilité, SEO, GEO, performance,
+# liens), chaque nuit et après chaque mise en ligne. Le rapport est publié dans
+# s3://<site>/sante/donnees/ et affiché sur /fr/sante-du-site/ et /en/site-health/.
+# Voir docs/runbooks/sante-du-site.md
+name: Santé du site
+
+on:
+  schedule:
+    - cron: '0 7 * * *'   # 2 h à Toronto (3 h l'été)
+  workflow_run:
+    workflows: [Déploiement]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write   # OIDC vers AWS (même rôle que le déploiement)
+
+concurrency:
+  group: sante-du-site
+  cancel-in-progress: true
+
+jobs:
+  scanner:
+    if: vars.AWS_ROLE_ARN != '' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ca-central-1
+      - name: Historique des scans précédents
+        run: aws s3 cp "s3://${{ vars.SITE_BUCKET }}/sante/donnees/historique.json" historique.json --only-show-errors || echo '[]' > historique.json
+      - name: Scanner le site en ligne
+        env:
+          SANTE_URL: https://www.pocbdc.info
+          SANTE_IDENTIFIANTS: ${{ secrets.SITE_IDENTIFIANTS }}
+          HISTORIQUE: historique.json
+          SORTIE: sante-sortie
+        run: npm run sante
+      - name: Publier le rapport (sans cache)
+        run: |
+          aws s3 cp sante-sortie/ "s3://${{ vars.SITE_BUCKET }}/sante/donnees/" --recursive \
+            --content-type "application/json; charset=utf-8" --cache-control "no-cache" --only-show-errors
+          aws cloudfront create-invalidation --distribution-id "${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}" --paths "/sante/donnees/*"
+      - name: Résumé
+        run: |
+          node -e "const r=require('./sante-sortie/rapport.json');const s=r.scores;
+            console.log('### Santé du site\n\n| Accessibilité | SEO | GEO | Performance | Liens |\n|---|---|---|---|---|\n| '+[s.accessibilite,s.seo,s.geo,s.performance,s.liens].map(v=>v??'n/d').join(' | ')+' |\n\n'+r.problemes.filter(p=>p.niveau==='erreur').length+' problème(s) à corriger, '+r.problemes.filter(p=>p.niveau==='avertissement').length+' recommandation(s). Détail : https://www.pocbdc.info/fr/sante-du-site/')" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sante-du-site
+          path: site/sante-sortie
+          retention-days: 30

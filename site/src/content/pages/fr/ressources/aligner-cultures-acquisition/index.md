@@ -1,5 +1,6 @@
 ---
 titre: "Aligner les cultures d’entreprise lors d’une acquisition"
+titreSeo: "Aligner les cultures lors d’une acquisition"
 description: "Comprendre la culture de l’entreprise achetée et réunir les équipes : les étapes pour réussir l’intégration humaine."
 langue: fr
 cleTraduction: ressource-aligner-cultures

@@ -132,11 +132,15 @@ export function blocsModule(m) {
   switch (m.type) {
     case 'heros':
       return [
+        ...(m.surtitre ? [para(seg('Surtitre : ', { gras: true }), seg(m.surtitre))] : []),
         bloc('heading_1', [seg(m.titre)]),
         para(seg(m.accroche, { gras: true })),
         ...(m.intro ? [para(seg(m.intro))] : []),
+        ...(m.infos?.length ? [para(seg('Infos : ', { gras: true }), seg(m.infos.map((i) => i.texte).join(' · ')))] : []),
+        ...(m.crochet ? [para(seg('Crochet : ', { gras: true }), seg(m.crochet))] : []),
         ...(m.bouton ? [para(seg('Bouton : ', { gras: true }), seg(m.bouton.libelle))] : []),
-        ...(m.mention ? [para(seg(m.mention))] : []),
+        ...(m.boutonSecondaire ? [para(seg('Second bouton : ', { gras: true }), seg(m.boutonSecondaire.libelle))] : []),
+        ...(m.mention ? [para(seg('Mention : ', { gras: true }), seg(m.mention, { url: m.mentionLien }))] : []),
         ...(m.image ? [para(seg('Image : '), seg(m.image)), ...apercu(m.image)] : []),
       ];
     case 'liens-rapides':

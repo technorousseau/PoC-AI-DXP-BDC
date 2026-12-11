@@ -12,11 +12,12 @@ statut: publie
 sourceOriginale: https://www.bdc.ca/fr/financement/pret-petites-entreprises
 modules:
   - type: heros
+    surtitre: "Financement"
     titre: "Prêt aux petites entreprises"
     accroche: "Jusqu’à 350 000 $ pour faire avancer votre entreprise"
     intro: "Financez vos opérations courantes ou lancez un nouveau projet, avec des versements pensés pour garder vos liquidités.¹"
     bouton: { libelle: "Vérifier mon admissibilité", url: "#formulaire-pret-petite-entreprise" }
-    mention: "Quelques questions seulement. Aucune vérification de crédit à cette étape."
+    crochet: "Aucune vérification de crédit à cette étape"
   - type: options
     titre: "Plus rapide ou plus souple, à vous de choisir"
     texte: "Choisissez la formule qui correspond au montant dont vous avez besoin."

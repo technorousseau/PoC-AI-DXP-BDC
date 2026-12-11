@@ -1,29 +1,84 @@
 ---
+/**
+ * Héros (ADR 0030) : bannière du haut de page, une seule par page, selon l'anatomie LEAF de BDC.
+ * Surtitre, titre (H1), texte, crochet OU infos brèves, bouton (+ second bouton), mention, image.
+ * Ordre du code : le H1 vient avant le surtitre (lecteurs d'écran); l'ordre visuel est rétabli
+ * en CSS (order). Sur petit écran, texte centré et image dessous; dès 48rem, image à droite.
+ */
 import Media from '../Media.astro';
+import Icone from '../Icone.astro';
 import type { Langue } from '../../i18n/ui';
-interface Props { titre: string; accroche: string; intro?: string; image?: string; bouton?: { libelle: string; url: string }; mention?: string; langue: Langue }
-const { titre, accroche, intro, image, bouton, mention, langue } = Astro.props;
+type Info = { icone: 'document' | 'temps' | 'telechargement' | 'info'; texte: string };
+interface Props {
+  titre: string; accroche: string; intro?: string; image?: string; surtitre?: string;
+  bouton?: { libelle: string; url: string }; boutonSecondaire?: { libelle: string; url: string };
+  crochet?: string; infos?: Info[]; mention?: string; mentionLien?: string; langue: Langue;
+}
+const { titre, accroche, intro, image, surtitre, bouton, boutonSecondaire, crochet, infos, mention, mentionLien, langue } = Astro.props;
+const iconeInfo = { document: 'file', temps: 'clock', telechargement: 'download', info: 'info' } as const;
 ---
 <section class:list={['heros', { 'heros--image': image }]}>
   <div class="conteneur heros__grille">
-    <div>
+    <div class="heros__texte">
       <h1>{titre}</h1>
+      {surtitre && <p class="heros__surtitre">{surtitre}</p>}
+      {infos?.length ? (
+        <ul class="heros__infos" role="list">
+          {infos.map((i) => (
+            <li>
+              <Icone nom={iconeInfo[i.icone]} taille={16}>
+                <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+              </Icone>
+              <span>{i.texte}</span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
       <p class="heros__accroche">{accroche}</p>
       {intro && <p class="heros__intro">{intro}</p>}
-      {bouton && <p class="heros__action"><a class="bouton" href={bouton.url} data-appel-action={bouton.url}>{bouton.libelle}</a></p>}
-      {mention && <p class="heros__mention">{mention}</p>}
+      {crochet && (
+        <p class="heros__crochet">
+          <Icone nom="check-circle-filled" taille={20}>
+            <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor" /><path d="m6 10.2 2.6 2.6L14.2 7" fill="none" stroke="#fff" stroke-width="2" /></svg>
+          </Icone>
+          <span>{crochet}</span>
+        </p>
+      )}
+      {bouton && (
+        <p class="heros__action">
+          <a class="bouton" href={bouton.url} data-appel-action={bouton.url}>{bouton.libelle}</a>
+          {boutonSecondaire && <a class="bouton bouton--outline" href={boutonSecondaire.url} data-appel-action={boutonSecondaire.url}>{boutonSecondaire.libelle}</a>}
+        </p>
+      )}
+      {mention && <p class="heros__mention">{mentionLien ? <a href={mentionLien}>{mention}</a> : mention}</p>}
     </div>
-    {image && <Media id={image} langue={langue} ratio="4/3" sizes="(min-width: 64rem) 40vw, 100vw" prioritaire class="heros__image" />}
+    {image && <Media id={image} langue={langue} ratio="4/3" sizes="(min-width: 48rem) 45vw, 100vw" prioritaire class="heros__image" />}
   </div>
 </section>
 <style>
-  .heros { background: var(--poc-color-bg-surface-tertiary); color: var(--poc-color-text); padding-block: var(--esp-16); }
-  .heros h1 { color: var(--poc-color-text); font-size: var(--poc-text-heading-2xl-font-size); font-weight: var(--poc-text-heading-2xl-font-weight); margin-bottom: var(--esp-2); }
-  .heros__accroche { font-size: var(--poc-text-heading-md-font-size); font-weight: var(--poc-text-heading-md-font-weight); }
-  .heros__intro { font-size: var(--poc-text-body-lg-font-size); max-width: 48rem; }
-  .heros__action { margin-top: var(--esp-6); }
-  .heros__mention { font-size: var(--poc-text-body-sm-font-size); color: var(--poc-color-text-secondary); }
-  .heros--image { padding-block: var(--esp-12); }
-  .heros--image .heros__grille { display: grid; gap: var(--esp-8); align-items: center; }
-  @media (min-width: 64rem) { .heros--image .heros__grille { grid-template-columns: 3fr 2fr; } }
+  .heros { background: var(--poc-color-bg-surface-tertiary); color: var(--poc-color-text); padding-block: var(--esp-12); }
+  .heros__grille { display: grid; gap: var(--esp-8); align-items: center; }
+  /* Ordre visuel LEAF : surtitre, titre, infos, texte, crochet, bouton, mention. */
+  .heros__texte { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .heros__surtitre { order: -2; margin: 0 0 var(--esp-2); text-transform: uppercase; letter-spacing: 0.06em; font-size: var(--poc-text-body-sm-font-size); font-weight: var(--poc-font-weight-500); color: var(--poc-color-text-secondary); }
+  .heros h1 { order: -1; color: var(--poc-color-text); font-size: var(--poc-text-heading-2xl-font-size); font-weight: var(--poc-text-heading-2xl-font-weight); margin: 0 0 var(--esp-4); max-width: 22ch; }
+  .heros__infos { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--esp-2) var(--esp-4); list-style: none; padding: 0; margin: 0 0 var(--esp-4); font-size: var(--poc-text-body-sm-font-size); font-weight: var(--poc-font-weight-500); }
+  .heros__infos li { display: inline-flex; align-items: center; gap: var(--esp-1); }
+  .heros__accroche { font-size: var(--poc-text-body-lg-font-size); margin: 0 0 var(--esp-2); max-width: 40rem; }
+  .heros__intro { color: var(--poc-color-text-secondary); margin: 0; max-width: 40rem; }
+  .heros__crochet { display: inline-flex; align-items: center; gap: var(--esp-2); margin: var(--esp-4) 0 0; font-size: var(--poc-text-body-sm-font-size); font-weight: var(--poc-font-weight-500); text-align: start; }
+  .heros__crochet :global(svg) { flex: none; color: var(--poc-color-text); }
+  .heros__action { display: flex; flex-direction: column; gap: var(--esp-2); width: 100%; margin: var(--esp-6) 0 0; }
+  .heros__action .bouton { justify-content: center; text-align: center; width: 100%; }
+  .heros__mention { margin: var(--esp-2) 0 0; font-size: var(--poc-text-body-sm-font-size); color: var(--poc-color-text-secondary); }
+  .heros__mention a { color: inherit; }
+  .heros :global(.heros__image) { width: 100%; border-radius: var(--esp-4); overflow: hidden; }
+  @media (min-width: 48rem) {
+    .heros__texte { align-items: flex-start; text-align: start; }
+    .heros__infos { justify-content: flex-start; }
+    .heros__action { flex-direction: row; flex-wrap: wrap; width: auto; }
+    .heros__action .bouton { width: auto; }
+    .heros--image .heros__grille { grid-template-columns: 1fr 1fr; gap: var(--esp-12); }
+  }
+  @media (min-width: 75rem) { .heros--image .heros__grille { grid-template-columns: 5fr 4fr; } }
 </style>

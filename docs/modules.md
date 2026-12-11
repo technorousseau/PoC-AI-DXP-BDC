@@ -69,21 +69,28 @@ Lien : [Ce que ça change pour vous](/fr/annonces/fusion-bdc-edc/)
 
 ### Héros (`heros`)
 
-Le grand titre de la page (H1), une accroche, une intro et, au besoin, une image et un bouton.
-**Quand :** en tête de presque toutes les pages; obligatoire avec bouton dans le gabarit
+La bannière du haut de la page, selon l'anatomie LEAF de BDC (ADR 0030) : surtitre, grand
+titre (H1), texte, crochet ou infos brèves, bouton, mention et image.
+**Quand :** une seule fois par page, tout en haut; obligatoire avec bouton dans le gabarit
 `produit`. Un « En bref » (1 ou 2 phrases qui répondent seules à la question de la page,
 40 à 320 caractères) s'affiche dessous : écrivez-le dans la citation du haut de la page.
 **Exemple :** Prêt aux petites entreprises.
 
 ```txt
 ## Héros
-Titre : Prêt aux petites entreprises
+Surtitre : (facultatif) Financement (32 caractères au plus, affiché en majuscules)
+Titre : Prêt aux petites entreprises (32 caractères recommandés, 40 au plus)
 Accroche : Jusqu'à 350 000 $ pour faire avancer votre entreprise
-Intro : (facultatif) 1 ou 2 phrases
-Image : (facultatif) @bureau-conseil
-Bouton : (facultatif) Vérifier mon admissibilité (mène au formulaire de la page, sauf autre lien)
-Mention sous le bouton : (facultatif) Aucune vérification de crédit à cette étape.
+Intro : (facultatif) 1 ou 2 phrases (accroche + intro : 120 caractères recommandés)
+Crochet : (facultatif) Aucune vérification de crédit à cette étape (45 caractères au plus)
+Infos : (facultatif, ressources, 3 au plus, pas avec un crochet) Guide · PDF 1,3 Mo
+Image : (facultatif) @bureau-conseil (à droite sur grand écran, dessous sur mobile)
+Bouton : (facultatif) Vérifier mon admissibilité (dit ce qui va se passer, 20 caractères recommandés)
+Second bouton : (facultatif, à contour) En savoir plus
+Mention : (facultatif) Date limite ou conditions, 65 caractères recommandés; peut être un lien
 ```
+
+Évitez un bouton qui mène plus bas dans la même page (une ancre) : BDC le déconseille.
 
 ## Navigation
 

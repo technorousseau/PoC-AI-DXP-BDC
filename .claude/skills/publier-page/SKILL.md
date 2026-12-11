@@ -70,14 +70,17 @@ description: Créer ou mettre à jour une page du site en français et en anglai
    ajoute un `enBref` (1 ou 2 phrases, 40 à 320 caractères) qui répond seul à la question
    de la page, sans chiffre qui ne figure pas déjà, sourcé, dans la page. Une FAQ va dans un
    module `faq` (données structurées FAQPage), pas dans le texte libre.
-   **Menu** : si la demande le dit (« ajoute-la au menu », « sous Campagnes »), modifie
-   `site/src/data/menu.json` en FR **et** en EN, à la même position : une entrée a soit
-   `url`, soit `sousMenu` (2 à 8 liens). Le build refuse un menu FR et EN de structures
-   différentes, et le contrôle de contenu refuse un lien interne vers une page absente.
-   Ne retire ni ne renomme une entrée existante sans que la demande le dise. Le menu est
-   aussi géré dans la base Notion « Menu du site » : signale dans la PR qu'il faut y
-   reporter le changement (ou fais-le avec le connecteur Notion, ligne au statut Publié
-   après la fusion).
+   **Menu** : si la demande le dit (« ajoute-la au menu », « dans Campagnes régionales »),
+   modifie `site/src/data/menu.json` en FR **et** en EN, à la même position. Le menu est sur
+   2 lignes (ADR 0028) : `haut` (petits liens simples) et `principal` (entrées qui sont un
+   lien simple ou un méga-menu de 1 à 4 `colonnes`, chacune avec `titre` facultatif et 1 à 12
+   `liens`). Une campagne va dans Solutions › Campagnes régionales. Le build refuse un menu FR
+   et EN de structures différentes, et le contrôle de contenu refuse un lien interne vers une
+   page absente. Ajoute la même ligne dans `site/tests/donnees/menu-notion.json` (copie des
+   lignes Notion : un test exige qu'elle redonne `menu.json`). Ne retire ni ne renomme une
+   entrée existante sans que la demande le dise. Le menu est aussi géré dans la base Notion
+   « Menu du site » : signale dans la PR qu'il faut y reporter le changement (ou fais-le
+   avec le connecteur Notion, ligne au statut Publié après la fusion).
 5. **Vérifier.** `cd site && npx astro check && npm run build && npm run test:content`.
 6. **Ouvrir la PR** sur une branche `ti-joe/<cle>-<date>` avec : résumé, liens d'aperçu
    FR/EN, points à faire valider (traduction, chiffres), et « Compétence : publier-page ».

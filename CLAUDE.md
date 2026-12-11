@@ -34,7 +34,7 @@ tu réponds en anglais si on t'écrit en anglais.
 |---|---|
 | Pages (Markdown + modules en en-tête) | `site/src/content/pages/{fr,en}/…` |
 | Schéma du contenu (validé au build) | `site/src/content.config.ts` |
-| Menu du haut (et sous-menus), FR et EN | `site/src/data/menu.json` (généré depuis la base Notion « Menu du site ») |
+| Menu du haut sur 2 lignes (ligne du haut + méga-menus), FR et EN | `site/src/data/menu.json` (généré depuis la base Notion « Menu du site », ADR 0028) |
 | Centres d'affaires | `site/src/data/centres/*.json` |
 | Ressources (gabarit `ressource`) et leur classement | `site/src/content/pages/{fr/ressources,en/resources}/…`, `site/src/data/ressources.json` |
 | Modules visuels | `site/src/components/modules/`, catalogue pour les rédacteurs : `docs/modules.md` (à tenir à jour avec chaque module; recopié dans Notion) |

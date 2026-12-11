@@ -41,16 +41,20 @@ bloque toute publication. Remettre `true` (ou supprimer) pour reprendre.
 Annulez la PR fautive (« Revert » dans GitHub) et fusionnez l'annulation : le site
 précédent est republié. Les versions S3 sont aussi conservées 30 jours.
 
-## Ajouter une page au menu ou créer un sous-menu
+## Ajouter une page au menu
 
-Le menu du haut se gère dans la base Notion **Menu du site** ([mode d'emploi](configurer-notion.md#gérer-le-menu-du-site),
-[ADR 0022](../adr/0022-menu-et-sous-menus.md)). On peut aussi le demander à Ti-Joe, dans
-l'Espace Ti-Joe ou dans « Notes pour Ti-Joe » d'une page Notion :
+Le menu du haut est sur 2 lignes, comme bdc.ca : une petite ligne du haut (Industries, À
+propos, Carrières, Nous joindre) et le menu principal (Financement, Consultation, Solutions,
+Ressources), dont chaque entrée ouvre un méga-menu en colonnes
+([ADR 0028](../adr/0028-menu-sur-2-lignes.md)). Il se gère dans la base Notion **Menu du site**
+([mode d'emploi](configurer-notion.md#gérer-le-menu-du-site)). On peut aussi le demander à
+Ti-Joe, dans l'Espace Ti-Joe ou dans « Notes pour Ti-Joe » d'une page Notion :
 
-- « Ajoute la page À propos de la fusion au menu, après À propos. »
-- « Crée un sous-menu Annonces avec la page de la fusion et celle des campagnes. »
-- « Ajoute la campagne de Mississauga au sous-menu Campagnes. »
+- « Ajoute la campagne de Mississauga dans Solutions, colonne Campagnes régionales. »
+- « Mets la page de la fusion dans À la une de Financement. »
+- « Ajoute une colonne Événements au méga-menu Ressources avec la page du webinaire. »
 
-Ti-Joe modifie le menu en français et en anglais et ouvre une PR avec un aperçu. Un
-sous-menu contient de 2 à 8 liens; un seul niveau de sous-menu.
+Ti-Joe modifie le menu en français et en anglais (et la copie des lignes Notion) et ouvre une
+PR avec un aperçu. Limites : 6 entrées au menu principal, 4 colonnes par méga-menu, 12 liens
+par colonne, 6 liens dans la ligne du haut.
 

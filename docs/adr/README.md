@@ -27,9 +27,10 @@ remplace et on met le statut de l'ancien à « Remplacé par NNNN ».
 | [0019](0019-assistant-du-site.md) | Assistant du site (chatbot) propulsé par Claude | Accepté |
 | [0020](0020-mediatheque.md) | Médiathèque du site : DAM léger avec point focal | Accepté |
 | [0021](0021-recopie-notion.md) | Recopie automatique dans Notion des pages publiées hors Notion | Accepté |
-| [0022](0022-menu-et-sous-menus.md) | Menu du haut et sous-menus | Accepté |
+| [0022](0022-menu-et-sous-menus.md) | Menu du haut et sous-menus | Remplacé en partie par 0028 |
 | [0023](0023-section-ressources.md) | Section Ressources (articles, guides, modèles, outils, webinaires) | Accepté |
 | [0024](0024-prise-de-rendez-vous.md) | Prise de rendez-vous avec un directeur de comptes (HubSpot Meetings) | Accepté |
 | [0025](0025-gabarit-page-produit.md) | Gabarit « page produit » (pages de financement) | Accepté |
 | [0026](0026-parcours-lecture-ressources.md) | Parcours de lecture des ressources (étapes A, B, C) | Accepté |
 | [0027](0027-seo-geo-sante-du-site.md) | SEO, GEO et tableau de bord « Santé du site » | Accepté |
+| [0028](0028-menu-sur-2-lignes.md) | Menu du haut sur 2 lignes, avec méga-menus, comme bdc.ca | Accepté |

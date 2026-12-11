@@ -1,123 +1,591 @@
 {
-  "$commentaire": "Menu du haut du site (ADR 0022). Même structure en FR et en EN : mêmes entrées, dans le même ordre, mêmes sous-menus. Une entrée a soit « url », soit « sousMenu » (2 à 8 liens). Adresses internes : /fr/…/ ou /en/…/, la page doit exister. Géré dans Notion (base « Menu du site ») : ce fichier est régénéré par Ti-Joe à chaque menu approuvé.",
-  "fr": [
-    {
-      "libelle": "Financement",
-      "sousMenu": [
-        {
-          "libelle": "Prêt aux petites entreprises",
-          "url": "/fr/financement/pret-petite-entreprise/"
-        },
-        {
-          "libelle": "Tout le financement",
-          "url": "https://www.bdc.ca/fr/financement"
-        }
-      ]
-    },
-    {
-      "libelle": "Consultation",
-      "url": "https://www.bdc.ca/fr/consultation"
-    },
-    {
-      "libelle": "Industries",
-      "url": "https://www.bdc.ca/fr/industries"
-    },
-    {
-      "libelle": "Ressources",
-      "url": "/fr/ressources/"
-    },
-    {
-      "libelle": "Campagnes",
-      "sousMenu": [
-        {
-          "libelle": "Sciences de la vie à Burnaby",
-          "url": "/fr/campagnes/burnaby-sciences-vie/"
-        },
-        {
-          "libelle": "Transition vers l’électrique à Vaughan",
-          "url": "/fr/campagnes/vaughan-transition-electrique/"
-        },
-        {
-          "libelle": "Aluminium dans la région de Québec",
-          "url": "/fr/campagnes/quebec-fabricants-aluminium/"
-        }
-      ]
-    },
-    {
-      "libelle": "À propos",
-      "url": "/fr/a-propos/"
-    },
-    {
-      "libelle": "Fusion BDC-EDC",
-      "url": "/fr/annonces/fusion-bdc-edc/"
-    },
-    {
-      "libelle": "Carrières",
-      "url": "https://www.bdc.ca/fr/carrieres"
-    },
-    {
-      "libelle": "Nous joindre",
-      "url": "https://www.bdc.ca/fr/nous-joindre"
-    }
-  ],
-  "en": [
-    {
-      "libelle": "Financing",
-      "sousMenu": [
-        {
-          "libelle": "Small business loan",
-          "url": "/en/financing/small-business-loan/"
-        },
-        {
-          "libelle": "All financing",
-          "url": "https://www.bdc.ca/en/financing"
-        }
-      ]
-    },
-    {
-      "libelle": "Consulting",
-      "url": "https://www.bdc.ca/en/consulting"
-    },
-    {
-      "libelle": "Industries",
-      "url": "https://www.bdc.ca/en/industries"
-    },
-    {
-      "libelle": "Resources",
-      "url": "/en/resources/"
-    },
-    {
-      "libelle": "Campaigns",
-      "sousMenu": [
-        {
-          "libelle": "Life sciences in Burnaby",
-          "url": "/en/campaigns/burnaby-life-sciences/"
-        },
-        {
-          "libelle": "Electric transition in Vaughan",
-          "url": "/en/campaigns/vaughan-electric-transition/"
-        },
-        {
-          "libelle": "Aluminum in the Québec City region",
-          "url": "/en/campaigns/quebec-aluminum-manufacturers/"
-        }
-      ]
-    },
-    {
-      "libelle": "About",
-      "url": "/en/about/"
-    },
-    {
-      "libelle": "BDC-EDC merger",
-      "url": "/en/announcements/bdc-edc-merger/"
-    },
-    {
-      "libelle": "Careers",
-      "url": "https://www.bdc.ca/en/careers"
-    },
-    {
-      "libelle": "Contact us",
-      "url": "https://www.bdc.ca/en/contact-us"
-    }
-  ]
+  "$commentaire": "Menu du haut du site, sur 2 lignes comme bdc.ca (ADR 0022 et 0028). « haut » : petits liens de la ligne du haut. « principal » : entrées du menu principal; une entrée a soit « url », soit « colonnes » (méga-menu : 1 à 4 colonnes, chacune avec un « titre » facultatif et 1 à 12 « liens »). Même structure en FR et en EN. Adresses internes : /fr/…/ ou /en/…/ (filtre ?sujet= ou ?type= permis), la page doit exister. Géré dans Notion (base « Menu du site ») : ce fichier est régénéré par Ti-Joe à chaque menu approuvé.",
+  "fr": {
+    "haut": [
+      {
+        "libelle": "Industries",
+        "url": "https://www.bdc.ca/fr/industries"
+      },
+      {
+        "libelle": "À propos",
+        "url": "/fr/a-propos/"
+      },
+      {
+        "libelle": "Carrières",
+        "url": "https://www.bdc.ca/fr/carrieres"
+      },
+      {
+        "libelle": "Nous joindre",
+        "url": "https://www.bdc.ca/fr/nous-joindre"
+      }
+    ],
+    "principal": [
+      {
+        "libelle": "Financement",
+        "colonnes": [
+          {
+            "titre": "Prêts commerciaux",
+            "liens": [
+              {
+                "libelle": "Prêt aux petites entreprises",
+                "url": "/fr/financement/pret-petite-entreprise/"
+              },
+              {
+                "libelle": "Prêt de fonds de roulement",
+                "url": "https://www.bdc.ca/fr/financement/pret-fonds-roulement"
+              },
+              {
+                "libelle": "Prêt pour équipement",
+                "url": "https://www.bdc.ca/fr/financement/pret-equipement"
+              },
+              {
+                "libelle": "Prêt pour immobilier commercial",
+                "url": "https://www.bdc.ca/fr/financement/pret-terrains-batiments-commerciaux"
+              },
+              {
+                "libelle": "Prêt pour l’achat d’une entreprise",
+                "url": "https://www.bdc.ca/fr/financement/pret-achat-transfert-entreprise"
+              },
+              {
+                "libelle": "Découvrez nos prêts commerciaux",
+                "url": "https://www.bdc.ca/fr/financement"
+              }
+            ]
+          },
+          {
+            "titre": "Investissement",
+            "liens": [
+              {
+                "libelle": "Capital de risque",
+                "url": "https://www.bdc.ca/fr/bdc-capital/capital-risque"
+              },
+              {
+                "libelle": "Capital de croissance et transfert d’entreprise",
+                "url": "https://www.bdc.ca/fr/bdc-capital/capital-croissance-transfert-entreprise"
+              },
+              {
+                "libelle": "En savoir plus sur l’investissement",
+                "url": "https://www.bdc.ca/fr/bdc-capital"
+              }
+            ]
+          },
+          {
+            "titre": "À la une",
+            "liens": [
+              {
+                "libelle": "Prêts et conseils pour acheter ou vendre une entreprise",
+                "url": "https://www.bdc.ca/fr/transfert-entreprise"
+              },
+              {
+                "libelle": "Partenaires de financement",
+                "url": "https://www.bdc.ca/fr/financement/partenaires"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "libelle": "Consultation",
+        "colonnes": [
+          {
+            "titre": "Services de consultation",
+            "liens": [
+              {
+                "libelle": "Stratégie",
+                "url": "https://www.bdc.ca/fr/consultation/strategie-affaires"
+              },
+              {
+                "libelle": "Finance",
+                "url": "https://www.bdc.ca/fr/consultation/gestion-financiere"
+              },
+              {
+                "libelle": "Développement durable",
+                "url": "https://www.bdc.ca/fr/consultation/developpement-durable"
+              },
+              {
+                "libelle": "Leadership et talent",
+                "url": "https://www.bdc.ca/fr/consultation/leadership-gestion"
+              },
+              {
+                "libelle": "Croissance, marketing et ventes",
+                "url": "https://www.bdc.ca/fr/consultation/ventes-marketing"
+              },
+              {
+                "libelle": "Expansion internationale",
+                "url": "https://www.bdc.ca/fr/consultation/expansion-internationale"
+              },
+              {
+                "libelle": "Opérations",
+                "url": "https://www.bdc.ca/fr/consultation/efficacite-operationnelle"
+              },
+              {
+                "libelle": "Découvrez nos services de consultation",
+                "url": "https://www.bdc.ca/fr/consultation"
+              }
+            ]
+          },
+          {
+            "titre": "Accompagnement personnalisé",
+            "liens": [
+              {
+                "libelle": "Résilience commerciale",
+                "url": "https://www.bdc.ca/fr/consultation/resilience-commerciale"
+              },
+              {
+                "libelle": "Programme direction croissance",
+                "url": "https://www.bdc.ca/fr/consultation/programme-direction-croissance"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "libelle": "Solutions",
+        "colonnes": [
+          {
+            "titre": "Soutien spécialisé",
+            "liens": [
+              {
+                "libelle": "Programme Pivoter pour se propulser",
+                "url": "https://www.bdc.ca/fr/financement/pret-pivoter-propulser"
+              },
+              {
+                "libelle": "Soutien aux industries de l’acier et de l’aluminium",
+                "url": "https://www.bdc.ca/fr/solutions/programme-soutien-acier-aluminium"
+              },
+              {
+                "libelle": "Découvrez nos solutions",
+                "url": "https://www.bdc.ca/fr/solutions"
+              }
+            ]
+          },
+          {
+            "titre": "Campagnes régionales",
+            "liens": [
+              {
+                "libelle": "Sciences de la vie à Burnaby",
+                "url": "/fr/campagnes/burnaby-sciences-vie/"
+              },
+              {
+                "libelle": "Transition vers l’électrique à Vaughan",
+                "url": "/fr/campagnes/vaughan-transition-electrique/"
+              },
+              {
+                "libelle": "Aluminium dans la région de Québec",
+                "url": "/fr/campagnes/quebec-fabricants-aluminium/"
+              }
+            ]
+          },
+          {
+            "titre": "Opportunités stratégiques",
+            "liens": [
+              {
+                "libelle": "Transfert d’entreprise",
+                "url": "https://www.bdc.ca/fr/transfert-entreprise"
+              },
+              {
+                "libelle": "Défense",
+                "url": "https://www.bdc.ca/fr/solutions/defense"
+              }
+            ]
+          },
+          {
+            "titre": "À la une",
+            "liens": [
+              {
+                "libelle": "Fusion BDC-EDC",
+                "url": "/fr/annonces/fusion-bdc-edc/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "libelle": "Ressources",
+        "colonnes": [
+          {
+            "titre": "Défis",
+            "liens": [
+              {
+                "libelle": "Démarrer ou acheter une entreprise",
+                "url": "/fr/ressources/?sujet=demarrer"
+              },
+              {
+                "libelle": "Stratégie et planification",
+                "url": "/fr/ressources/?sujet=strategie"
+              },
+              {
+                "libelle": "Argent et finances",
+                "url": "/fr/ressources/?sujet=finances"
+              },
+              {
+                "libelle": "Marketing, ventes et exportation",
+                "url": "/fr/ressources/?sujet=marketing"
+              },
+              {
+                "libelle": "Employés",
+                "url": "/fr/ressources/?sujet=employes"
+              },
+              {
+                "libelle": "Opérations",
+                "url": "/fr/ressources/?sujet=operations"
+              },
+              {
+                "libelle": "Technologie",
+                "url": "/fr/ressources/?sujet=technologie"
+              },
+              {
+                "libelle": "Relève et vente d’entreprise",
+                "url": "/fr/ressources/?sujet=releve"
+              },
+              {
+                "libelle": "Compétences entrepreneuriales",
+                "url": "/fr/ressources/?sujet=competences"
+              },
+              {
+                "libelle": "Durabilité",
+                "url": "/fr/ressources/?sujet=durabilite"
+              },
+              {
+                "libelle": "Voir toutes les ressources",
+                "url": "/fr/ressources/"
+              }
+            ]
+          },
+          {
+            "titre": "Boîte à outils",
+            "liens": [
+              {
+                "libelle": "Guides",
+                "url": "/fr/ressources/?type=guide"
+              },
+              {
+                "libelle": "Modèles à télécharger",
+                "url": "/fr/ressources/?type=modele"
+              },
+              {
+                "libelle": "Outils financiers",
+                "url": "/fr/ressources/?type=outil"
+              },
+              {
+                "libelle": "Webinaires",
+                "url": "/fr/ressources/?type=webinaire"
+              }
+            ]
+          },
+          {
+            "titre": "À la une",
+            "liens": [
+              {
+                "libelle": "Modèle de plan d’affaires",
+                "url": "/fr/ressources/modele-plan-affaires/"
+              },
+              {
+                "libelle": "Calculatrice de prêt",
+                "url": "/fr/ressources/calculatrice-pret/"
+              },
+              {
+                "libelle": "Acheter ou démarrer une entreprise",
+                "url": "/fr/ressources/acheter-ou-demarrer-entreprise/"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "en": {
+    "haut": [
+      {
+        "libelle": "Industries",
+        "url": "https://www.bdc.ca/en/industries"
+      },
+      {
+        "libelle": "About",
+        "url": "/en/about/"
+      },
+      {
+        "libelle": "Careers",
+        "url": "https://www.bdc.ca/en/careers"
+      },
+      {
+        "libelle": "Contact us",
+        "url": "https://www.bdc.ca/en/contact-us"
+      }
+    ],
+    "principal": [
+      {
+        "libelle": "Financing",
+        "colonnes": [
+          {
+            "titre": "Business loans",
+            "liens": [
+              {
+                "libelle": "Small business loan",
+                "url": "/en/financing/small-business-loan/"
+              },
+              {
+                "libelle": "Working capital loan",
+                "url": "https://www.bdc.ca/en/financing/working-capital-loan"
+              },
+              {
+                "libelle": "Equipment loan",
+                "url": "https://www.bdc.ca/en/financing/equipment-loan"
+              },
+              {
+                "libelle": "Commercial real estate loan",
+                "url": "https://www.bdc.ca/en/financing/commercial-real-estate-loan"
+              },
+              {
+                "libelle": "Business purchase or transfer loan",
+                "url": "https://www.bdc.ca/en/financing/buy-transfer-a-business-loan"
+              },
+              {
+                "libelle": "Learn about our business loans",
+                "url": "https://www.bdc.ca/en/financing"
+              }
+            ]
+          },
+          {
+            "titre": "Investments",
+            "liens": [
+              {
+                "libelle": "Venture capital",
+                "url": "https://www.bdc.ca/en/bdc-capital/venture-capital"
+              },
+              {
+                "libelle": "Growth and transition capital",
+                "url": "https://www.bdc.ca/en/bdc-capital/growth-transition-capital"
+              },
+              {
+                "libelle": "Learn more about investments",
+                "url": "https://www.bdc.ca/en/bdc-capital"
+              }
+            ]
+          },
+          {
+            "titre": "Featured",
+            "liens": [
+              {
+                "libelle": "Loans and advice to buy or sell a business",
+                "url": "https://www.bdc.ca/en/business-transfer"
+              },
+              {
+                "libelle": "Financing partners",
+                "url": "https://www.bdc.ca/en/financing/partners"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "libelle": "Consulting",
+        "colonnes": [
+          {
+            "titre": "Consulting services",
+            "liens": [
+              {
+                "libelle": "Strategy",
+                "url": "https://www.bdc.ca/en/consulting/business-strategy"
+              },
+              {
+                "libelle": "Finance",
+                "url": "https://www.bdc.ca/en/consulting/financial-management"
+              },
+              {
+                "libelle": "Sustainability",
+                "url": "https://www.bdc.ca/en/consulting/sustainability"
+              },
+              {
+                "libelle": "Leadership and people",
+                "url": "https://www.bdc.ca/en/consulting/leadership-management"
+              },
+              {
+                "libelle": "Growth, marketing and sales",
+                "url": "https://www.bdc.ca/en/consulting/sales-marketing"
+              },
+              {
+                "libelle": "International expansion",
+                "url": "https://www.bdc.ca/en/consulting/international-expansion"
+              },
+              {
+                "libelle": "Operations",
+                "url": "https://www.bdc.ca/en/consulting/operational-efficiency"
+              },
+              {
+                "libelle": "Learn about our consulting services",
+                "url": "https://www.bdc.ca/en/consulting"
+              }
+            ]
+          },
+          {
+            "titre": "Tailored advice",
+            "liens": [
+              {
+                "libelle": "Trade resilience",
+                "url": "https://www.bdc.ca/en/consulting/trade-resilience"
+              },
+              {
+                "libelle": "Growth Driver Program",
+                "url": "https://www.bdc.ca/en/consulting/growth-driver-program"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "libelle": "Solutions",
+        "colonnes": [
+          {
+            "titre": "Specialized support",
+            "liens": [
+              {
+                "libelle": "Pivot to Grow Program",
+                "url": "https://www.bdc.ca/en/financing/pivot-grow-loan"
+              },
+              {
+                "libelle": "Steel and aluminium industries support",
+                "url": "https://www.bdc.ca/en/solutions/steel-aluminium-support-program"
+              },
+              {
+                "libelle": "Learn about our solutions",
+                "url": "https://www.bdc.ca/en/solutions"
+              }
+            ]
+          },
+          {
+            "titre": "Regional campaigns",
+            "liens": [
+              {
+                "libelle": "Life sciences in Burnaby",
+                "url": "/en/campaigns/burnaby-life-sciences/"
+              },
+              {
+                "libelle": "Electric transition in Vaughan",
+                "url": "/en/campaigns/vaughan-electric-transition/"
+              },
+              {
+                "libelle": "Aluminum in the Québec City region",
+                "url": "/en/campaigns/quebec-aluminum-manufacturers/"
+              }
+            ]
+          },
+          {
+            "titre": "Strategic opportunities",
+            "liens": [
+              {
+                "libelle": "Business transfer",
+                "url": "https://www.bdc.ca/en/business-transfer"
+              },
+              {
+                "libelle": "Defence",
+                "url": "https://www.bdc.ca/en/solutions/defence"
+              }
+            ]
+          },
+          {
+            "titre": "Featured",
+            "liens": [
+              {
+                "libelle": "BDC-EDC merger",
+                "url": "/en/announcements/bdc-edc-merger/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "libelle": "Resources",
+        "colonnes": [
+          {
+            "titre": "Challenges",
+            "liens": [
+              {
+                "libelle": "Start or buy a business",
+                "url": "/en/resources/?sujet=demarrer"
+              },
+              {
+                "libelle": "Business strategy and planning",
+                "url": "/en/resources/?sujet=strategie"
+              },
+              {
+                "libelle": "Money and finance",
+                "url": "/en/resources/?sujet=finances"
+              },
+              {
+                "libelle": "Marketing, sales and export",
+                "url": "/en/resources/?sujet=marketing"
+              },
+              {
+                "libelle": "Employees",
+                "url": "/en/resources/?sujet=employes"
+              },
+              {
+                "libelle": "Operations",
+                "url": "/en/resources/?sujet=operations"
+              },
+              {
+                "libelle": "Technology",
+                "url": "/en/resources/?sujet=technologie"
+              },
+              {
+                "libelle": "Change of ownership",
+                "url": "/en/resources/?sujet=releve"
+              },
+              {
+                "libelle": "Entrepreneurial skills",
+                "url": "/en/resources/?sujet=competences"
+              },
+              {
+                "libelle": "Sustainability",
+                "url": "/en/resources/?sujet=durabilite"
+              },
+              {
+                "libelle": "View all resources",
+                "url": "/en/resources/"
+              }
+            ]
+          },
+          {
+            "titre": "Toolkit",
+            "liens": [
+              {
+                "libelle": "Guides",
+                "url": "/en/resources/?type=guide"
+              },
+              {
+                "libelle": "Templates for download",
+                "url": "/en/resources/?type=modele"
+              },
+              {
+                "libelle": "Financial tools",
+                "url": "/en/resources/?type=outil"
+              },
+              {
+                "libelle": "Webinars",
+                "url": "/en/resources/?type=webinaire"
+              }
+            ]
+          },
+          {
+            "titre": "Featured",
+            "liens": [
+              {
+                "libelle": "Business plan template",
+                "url": "/en/resources/business-plan-template/"
+              },
+              {
+                "libelle": "Business loan calculator",
+                "url": "/en/resources/business-loan-calculator/"
+              },
+              {
+                "libelle": "Buy or start a business",
+                "url": "/en/resources/buy-or-start-a-business/"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

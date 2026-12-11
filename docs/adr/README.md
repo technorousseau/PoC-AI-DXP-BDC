@@ -21,7 +21,7 @@ remplace et on met le statut de l'ancien à « Remplacé par NNNN ».
 | [0013](0013-controle-couts-claude.md) | Contrôle des coûts de Claude | Accepté |
 | [0014](0014-personnalisation-cdn.md) | Personnalisation au CDN | Accepté |
 | [0015](0015-centres-pilotes-geolocalisation-ville.md) | Centres pilotes et géolocalisation par ville | Accepté |
-| [0016](0016-jetons-de-design.md) | Jetons de design du PoC | Accepté |
+| [0016](0016-jetons-de-design.md) | Jetons de design du PoC | Remplacé en partie par 0029 |
 | [0017](0017-normes-contenu.md) | Normes de contenu BDC.ca appliquées au build | Accepté |
 | [0018](0018-niveau-accessibilite.md) | Niveau d'accessibilité visé : WCAG 2.1 AA | Accepté |
 | [0019](0019-assistant-du-site.md) | Assistant du site (chatbot) propulsé par Claude | Accepté |
@@ -33,4 +33,5 @@ remplace et on met le statut de l'ancien à « Remplacé par NNNN ».
 | [0025](0025-gabarit-page-produit.md) | Gabarit « page produit » (pages de financement) | Accepté |
 | [0026](0026-parcours-lecture-ressources.md) | Parcours de lecture des ressources (étapes A, B, C) | Accepté |
 | [0027](0027-seo-geo-sante-du-site.md) | SEO, GEO et tableau de bord « Santé du site » | Accepté |
-| [0028](0028-menu-sur-2-lignes.md) | Menu du haut sur 2 lignes, avec méga-menus, comme bdc.ca | Accepté |
+| [0028](0028-menu-sur-2-lignes.md) | Menu du haut sur 2 lignes, avec méga-menus, comme bdc.ca | Remplacé en partie par 0029 |
+| [0029](0029-kit-leaf.md) | Kit LEAF de BDC dans un dépôt privé : police Circular, logo et icônes | Accepté |

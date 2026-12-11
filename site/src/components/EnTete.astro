@@ -2,13 +2,16 @@
 /**
  * En-tête sur 2 lignes, sur le modèle de bdc.ca (ADR 0022 et 0028) :
  * - ligne du haut, petite et à droite : liens utiles (menu.json « haut ») + langue;
- * - ligne principale : logo, menu principal à méga-menus (menu.json « principal »),
+ * - ligne principale : logo BDC et icônes du kit LEAF (ADR 0029), menu principal à méga-menus (menu.json « principal »),
  *   Rechercher et bouton « Espace client ».
  * Sous 64rem (mobile, tablette, zoom 200 %), tout passe dans un panneau ouvert par le bouton « Menu ».
  * Sans JavaScript, le panneau reste visible (rien n'est caché).
  */
 import { t, type Langue } from '../i18n/ui';
 import { menuDe } from '../lib/menu';
+import Icone from './Icone.astro';
+/** Logo du kit LEAF (copié au build depuis le dépôt privé, ADR 0029); sinon logo texte du PoC. */
+const logo = Object.values(import.meta.glob<string>('../assets/marque/logo-bdc.svg', { query: '?raw', import: 'default', eager: true }))[0];
 interface Props { langue: Langue; urlAutreLangue: string }
 const { langue, urlAutreLangue } = Astro.props;
 const ui = t(langue);
@@ -21,11 +24,13 @@ const estActif = (url: string) => url.startsWith('/') && !url.includes('?') && (
 <header class="entete">
   <div class="conteneur entete__barre">
     <a class="entete__logo" href={langue === 'fr' ? '/fr/a-propos/' : '/en/about/'} aria-label={`${ui.nomSite}, ${ui.accueil}`}>
-      <svg width="72" height="28" viewBox="0 0 72 28" aria-hidden="true"><text x="0" y="23" font-size="26" font-weight="800" fill="currentColor" font-family="system-ui, sans-serif">BDC</text></svg>
+      {logo
+        ? <Fragment set:html={logo.replace('<svg ', '<svg aria-hidden="true" focusable="false" class="entete__logo-svg" ')} />
+        : <svg width="72" height="28" viewBox="0 0 72 28" aria-hidden="true"><text x="0" y="23" font-size="26" font-weight="800" fill="currentColor" font-family="system-ui, sans-serif">BDC</text></svg>}
     </a>
     <button type="button" class="entete__burger" aria-expanded="false" aria-controls="entete-panneau">
-      <svg class="entete__icone-burger" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" fill="none" stroke="currentColor" stroke-width="1.8" /></svg>
-      <svg class="entete__icone-fermer" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" fill="none" stroke="currentColor" stroke-width="1.8" /></svg>
+      <Icone nom="menu" class="entete__icone-burger"><svg class="entete__icone-burger" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" fill="none" stroke="currentColor" stroke-width="1.8" /></svg></Icone>
+      <Icone nom="close" class="entete__icone-fermer"><svg class="entete__icone-fermer" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" fill="none" stroke="currentColor" stroke-width="1.8" /></svg></Icone>
       {ui.menu}
     </button>
     <div class="entete__panneau" id="entete-panneau">
@@ -44,7 +49,7 @@ const estActif = (url: string) => url.startsWith('/') && !url.includes('?') && (
               <li>
                 <button type="button" class:list={['entete__ouvrir', { 'entete__ouvrir--actif': e.colonnes.some((c) => c.liens.some((x) => estActif(x.url))) }]} aria-expanded="false" aria-controls={`mega-menu-${i}`}>
                   {e.libelle}
-                  <svg class="entete__chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+                  <Icone nom="chevron-down" taille={16} class="entete__chevron"><svg class="entete__chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" /></svg></Icone>
                 </button>
                 <div class="entete__mega" id={`mega-menu-${i}`} hidden>
                   <div class="conteneur entete__colonnes" style={`--colonnes: ${e.colonnes.length}`}>
@@ -67,11 +72,11 @@ const estActif = (url: string) => url.startsWith('/') && !url.includes('?') && (
       </nav>
       <div class="entete__actions">
         <a class="entete__recherche" href={langue === 'fr' ? '/fr/recherche/' : '/en/search/'} aria-current={estActif(langue === 'fr' ? '/fr/recherche/' : '/en/search/') ? 'page' : undefined}>
-          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M11.6 11.6L16 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+          <Icone nom="search"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M11.6 11.6L16 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg></Icone>
           {ui.recherche}
         </a>
         <a class="entete__client" href={ui.urlEspaceClient}>
-          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="5.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M2.5 16.5c.6-3.3 3.3-5.3 6.5-5.3s5.9 2 6.5 5.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+          <Icone nom="person"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="5.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M2.5 16.5c.6-3.3 3.3-5.3 6.5-5.3s5.9 2 6.5 5.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg></Icone>
           {ui.espaceClient}
         </a>
       </div>
@@ -133,6 +138,8 @@ const estActif = (url: string) => url.startsWith('/') && !url.includes('?') && (
   .entete a:hover { text-decoration: underline; }
   .entete ul { list-style: none; margin: 0; padding: 0; }
   .entete__logo { display: inline-flex; color: var(--poc-color-text-brand); }
+  .entete__logo :global(.entete__logo-svg) { display: block; width: auto; height: 3.25rem; }
+  @media (width < 64rem) { .entete__logo :global(.entete__logo-svg) { height: 2.25rem; } }
   .entete a.entete__logo { color: var(--poc-color-text-brand); }
   .entete [aria-current='page'],
   .entete__ouvrir--actif { text-decoration: underline; text-decoration-color: var(--poc-color-text-brand); text-decoration-thickness: var(--poc-border-width-025); text-underline-offset: 6px; }
@@ -140,11 +147,11 @@ const estActif = (url: string) => url.startsWith('/') && !url.includes('?') && (
   /* Boutons du menu principal et bouton « Menu » */
   .entete__ouvrir, .entete__burger { display: inline-flex; align-items: center; gap: var(--esp-1); padding: 0; border: 0; background: none; color: var(--poc-color-text); font: inherit; cursor: pointer; }
   .entete__ouvrir:hover { text-decoration: underline; }
-  .entete__ouvrir[aria-expanded='true'] .entete__chevron { transform: rotate(180deg); }
+  .entete__ouvrir[aria-expanded='true'] :global(.entete__chevron) { transform: rotate(180deg); }
   .entete__burger { display: none; gap: var(--esp-2); font-weight: var(--poc-font-weight-450); }
-  .entete__icone-fermer { display: none; }
-  .entete__burger[aria-expanded='true'] .entete__icone-fermer { display: inline; }
-  .entete__burger[aria-expanded='true'] .entete__icone-burger { display: none; }
+  :global(.entete__icone-fermer) { display: none; }
+  .entete__burger[aria-expanded='true'] :global(.entete__icone-fermer) { display: inline; }
+  .entete__burger[aria-expanded='true'] :global(.entete__icone-burger) { display: none; }
 
   /* Ligne du haut */
   .entete__haut ul { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-1) var(--esp-6); font-size: var(--taille-xs); }

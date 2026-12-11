@@ -12,11 +12,12 @@ statut: publie
 sourceOriginale: https://www.bdc.ca/en/financing/small-business-loan
 modules:
   - type: heros
+    surtitre: "Financing"
     titre: "Small business loan"
     accroche: "Up to $350,000 to move your business forward"
     intro: "Fund your day-to-day operations or launch a new project, with payments designed to protect your cash flow.¹"
     bouton: { libelle: "Check my eligibility", url: "#formulaire-pret-petite-entreprise" }
-    mention: "Just a few questions. No credit check at this stage."
+    crochet: "No credit check at this stage"
   - type: options
     titre: "Faster or more flexible, your choice"
     texte: "Choose the option that matches the amount you need."

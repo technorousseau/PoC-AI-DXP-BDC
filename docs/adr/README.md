@@ -35,3 +35,4 @@ remplace et on met le statut de l'ancien à « Remplacé par NNNN ».
 | [0027](0027-seo-geo-sante-du-site.md) | SEO, GEO et tableau de bord « Santé du site » | Accepté |
 | [0028](0028-menu-sur-2-lignes.md) | Menu du haut sur 2 lignes, avec méga-menus, comme bdc.ca | Remplacé en partie par 0029 |
 | [0029](0029-kit-leaf.md) | Kit LEAF de BDC dans un dépôt privé : police Circular, logo et icônes | Accepté |
+| [0030](0030-heros-leaf.md) | Héros selon l'anatomie LEAF de BDC | Accepté |

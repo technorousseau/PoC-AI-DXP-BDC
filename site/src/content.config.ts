@@ -41,9 +41,22 @@ const statistique = z.object({
 const module = z.discriminatedUnion('type', [
   z.object({
     type: z.literal('heros'), titre: z.string(), accroche: z.string(), intro: z.string().optional(), image: z.string().optional(),
+    /** Surtitre en majuscules au-dessus du titre (ex. « Services-conseils »), 32 caractères au plus (ADR 0030). */
+    surtitre: z.string().max(32).optional(),
     /** Bouton principal (ex. « Vérifier mon admissibilité ») et courte mention sous le bouton (gabarit « produit », ADR 0025). */
     bouton: lien.optional(),
+    /** Second bouton, à contour (ex. « En savoir plus »). Seulement avec un bouton principal. */
+    boutonSecondaire: lien.optional(),
+    /** Avantage clé avec un crochet (ex. « Aucune vérification de crédit à cette étape »), 45 caractères au plus. */
+    crochet: z.string().max(45).optional(),
+    /** Infos brèves d'une ressource (ex. « Guide · PDF 1,3 Mo », « 10 questions · 5 minutes »), 3 au plus. */
+    infos: z.array(z.object({
+      icone: z.enum(['document', 'temps', 'telechargement', 'info']).default('info'),
+      texte: z.string().max(40),
+    })).max(3).optional(),
+    /** Mention sous le bouton (date limite, conditions), 65 caractères recommandés; lien facultatif. */
     mention: z.string().optional(),
+    mentionLien: z.string().optional(),
   }),
   z.object({ type: z.literal('liens-rapides'), titre: z.string(), liens: z.array(lien) }),
   z.object({ type: z.literal('cartes'), titre: z.string(), colonnes: z.number().int().min(2).max(4).default(3), cartes: z.array(carte) }),
@@ -264,6 +277,10 @@ const pages = defineCollection({
       .optional(),
   }).refine((p) => (p.gabarit === 'ressource') === Boolean(p.ressource), {
     message: 'Le gabarit « ressource » exige le champ « ressource » (et seulement lui).',
+  }).refine((p) => p.modules.every((m) => m.type !== 'heros' || !(m.crochet && m.infos?.length)), {
+    message: 'Héros : le crochet et les infos ne vont pas ensemble; choisissez l’un ou l’autre (ADR 0030).',
+  }).refine((p) => p.modules.every((m) => m.type !== 'heros' || !m.boutonSecondaire || Boolean(m.bouton)), {
+    message: 'Héros : un bouton secondaire demande un bouton principal (ADR 0030).',
   }).refine((p) => p.gabarit !== 'produit' || (p.modules[0]?.type === 'heros' && 'bouton' in p.modules[0] && Boolean(p.modules[0].bouton)), {
     message: 'Le gabarit « produit » commence par un module « heros » avec un bouton (ex. « Vérifier mon admissibilité »).',
   }),

@@ -216,7 +216,7 @@ export function blocsModule(m) {
     case 'temoignage':
       return [titre2(m.fictif ? 'Témoignage (fictif)' : 'Témoignage'), bloc('quote', [seg(m.citation)]), para(seg(m.nom, { gras: true }), seg(`, ${m.role}`))];
     case 'faq':
-      return [titre2(m.titre), ...m.questions.flatMap((q) => [bloc('heading_3', [seg(q.question)]), para(seg(q.reponse))])];
+      return [titre2(m.titre), ...(m.fermerLesAutres ? [para(seg('Une seule réponse ouverte à la fois : ', { gras: true }), seg('oui'))] : []), ...m.questions.flatMap((q) => [bloc('heading_3', [seg(q.question)]), para(seg(q.reponse))])];
     case 'contact':
       return [
         titre2(m.titre),

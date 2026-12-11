@@ -274,13 +274,16 @@ Titre : Êtes-vous admissible
 
 ### Questions fréquentes (`faq`)
 
-De 1 à 15 questions en accordéon. Les moteurs de recherche et de réponse IA lisent ces
-questions (données structurées) : préférez ce module à une FAQ dans le texte libre.
-**Exemple :** Prêt aux petites entreprises.
+De 2 à 15 questions en accordéon, selon la fiche LEAF de BDC (ADR 0031) : « + » qui devient
+« × », titre de la section à gauche sur grand écran. Les moteurs de recherche et de réponse IA
+lisent ces questions (données structurées) : préférez ce module à une FAQ dans le texte libre.
+**Écrire :** des questions courtes (30 caractères visés), construites de la même façon; des
+réponses en phrases complètes, l'essentiel d'abord. **Exemple :** Prêt aux petites entreprises.
 
 ```txt
 ## Questions fréquentes
 Titre : Questions fréquentes
+Une seule réponse ouverte à la fois : (facultatif) oui
 ### Combien de temps faut-il pour obtenir une réponse?
 Réponse…
 ```

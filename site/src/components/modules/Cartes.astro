@@ -24,10 +24,11 @@ const { titre, colonnes = 3, cartes, variante = 'cartes', langue } = Astro.props
   .grille { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--esp-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
   @media (min-width: 60rem) { .grille.cartes { grid-template-columns: repeat(var(--colonnes), 1fr); } }
   .carte { background: var(--couleur-fond); border: 1px solid var(--couleur-bordure); border-radius: var(--poc-border-radius-card); padding: var(--esp-6); box-shadow: var(--ombre); }
-  .carte h3 { font-size: var(--taille-m); }
+  .carte h3 { font-size: var(--poc-text-heading-sm-font-size); font-weight: var(--poc-font-weight-500); }
   .carte--image { padding-top: 0; overflow: hidden; }
   .carte--image :global(.carte__image) { margin: 0 calc(-1 * var(--esp-6)) var(--esp-4); width: calc(100% + 2 * var(--esp-6)); max-width: none; }
-  .tuiles .carte { border-top: 4px solid var(--couleur-accent); }
+  .tuiles .carte { border-color: var(--couleur-bordure); transition: border-color var(--poc-motion-duration-150) var(--poc-motion-ease-in-out); }
+  .tuiles .carte:hover { border-color: var(--poc-color-text); }
   .tuiles .carte a { text-decoration: none; }
   .tuiles .carte a::after { content: ' →'; }
 </style>

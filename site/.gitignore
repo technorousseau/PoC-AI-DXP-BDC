@@ -4,3 +4,6 @@ dist/
 test-results/
 .lighthouseci/
 sante-sortie/
+public/polices/
+src/assets/marque/
+src/assets/icones/

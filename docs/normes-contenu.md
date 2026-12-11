@@ -4,6 +4,13 @@ Normes de rédaction et d'intégration à respecter sur toutes les pages, en fra
 anglais. Elles reprennent les normes d'intégration de BDC.ca reçues le 3 décembre 2026.
 Ti-Joe les suit (règle 8 de `CLAUDE.md`), et la compétence `verifier-conformite` les vérifie.
 
+Depuis le 11 décembre 2026, le guide de rédaction LEAF de BDC (dépôt privé, usage PoC seulement,
+[ADR 0029](adr/0029-kit-leaf.md)) complète ces normes : ton, mots approuvés par BDC
+(`bdc-word-list.md`), nombres, argent, dates, messages d'erreur, texte alternatif, SEO et GEO.
+Les deux concordent sur les points vérifiés (majuscule au premier mot seulement, pas
+d'italique pour insister, «guillemets» sans espace en français). En cas de conflit, la règle
+la plus précise l'emporte et Ti-Joe le signale dans la PR.
+
 Légende : **auto** = appliqué automatiquement au build (`site/integrations/typographie.mjs`);
 **contrôle** = vérifié par `npm run test:content` (erreur bloquante ou avertissement);
 **rédaction** = à respecter en écrivant.

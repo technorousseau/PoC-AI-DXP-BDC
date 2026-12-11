@@ -12,6 +12,7 @@ Tenue à jour par Ti-Joe Connaissant (Claude) dans la même PR que chaque change
   - [Démarrer en local](runbooks/demarrer-en-local.md)
   - [Publier du contenu](runbooks/publier-du-contenu.md)
   - [Contrôles qualité](runbooks/controles-qualite.md)
+  - [Kit LEAF de BDC (police, logo, icônes, dépôt privé)](runbooks/kit-leaf.md)
   - [Santé du site (tableau de bord)](runbooks/sante-du-site.md)
   - [Déployer l'infrastructure AWS](runbooks/deployer-infrastructure.md)
   - [Configurer Ti-Joe et ses coûts](runbooks/configurer-ti-joe.md)

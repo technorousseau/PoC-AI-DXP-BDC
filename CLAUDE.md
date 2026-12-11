@@ -39,6 +39,7 @@ tu réponds en anglais si on t'écrit en anglais.
 | Ressources (gabarit `ressource`) et leur classement | `site/src/content/pages/{fr/ressources,en/resources}/…`, `site/src/data/ressources.json` |
 | Modules visuels | `site/src/components/modules/`, catalogue pour les rédacteurs : `docs/modules.md` (à tenir à jour avec chaque module; recopié dans Notion) |
 | Jetons de design (couleurs, espacements, tailles) | `site/src/styles/jetons.css` |
+| Kit LEAF de BDC (police, logo, icônes) : dépôt **privé**, jamais copié ici (ADR 0029) | `technorousseau/poc-bdc-leaf-prive`, compétence `leaf-ds`, `docs/runbooks/kit-leaf.md` |
 | Infrastructure AWS | `infra/terraform/` (ne jamais appliquer toi-même) |
 | API de l'Espace Ti-Joe, des formulaires et de l'assistant du site | `infra/lambda/` |
 | Compétences | `.claude/skills/*/SKILL.md` |

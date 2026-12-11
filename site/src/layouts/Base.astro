@@ -6,6 +6,15 @@ import PiedDePage from '../components/PiedDePage.astro';
 import FilAriane from '../components/FilAriane.astro';
 import Assistant from '../components/Assistant.astro';
 import type { Langue } from '../i18n/ui';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+
+/** Police Circular XX du kit LEAF : présente seulement si le build a récupéré le dépôt privé (ADR 0029). */
+const POIDS_CIRCULAR = { regular: 400, book: 450, medium: 500, bold: 700 } as const;
+const policeLeaf = existsSync(join(process.cwd(), 'public', 'polices', 'circularxxweb-regular.woff2'));
+const fontFaces = policeLeaf
+  ? Object.entries(POIDS_CIRCULAR).map(([nom, poids]) => `@font-face{font-family:CircularXX;src:url('/polices/circularxxweb-${nom}.woff2') format('woff2');font-weight:${poids};font-style:normal;font-display:swap}`).join('')
+  : '';
 
 interface Props {
   titre: string;
@@ -72,6 +81,8 @@ const titreComplet = `${titreSeo ?? titre} | BDC`;
     <meta property="og:locale:alternate" content={locale(autre)} />
     <meta name="twitter:card" content="summary_large_image" />
     <slot name="tete" />
+    {policeLeaf && <link rel="preload" href="/polices/circularxxweb-regular.woff2" as="font" type="font/woff2" crossorigin />}
+    {policeLeaf && <style is:inline set:html={fontFaces} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>

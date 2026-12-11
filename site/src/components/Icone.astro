@@ -1,0 +1,17 @@
+---
+/**
+ * Icône du kit LEAF de BDC (ADR 0029), décorative (aria-hidden), couleur du texte.
+ * Les icônes du kit sont copiées au build dans src/assets/icones/ depuis le dépôt privé
+ * (scripts/kit-leaf.mjs). Sans le kit, le contenu fourni entre les balises sert de repli :
+ *   <Icone nom="search"><svg …icône du PoC…</svg></Icone>
+ */
+interface Props { nom: string; taille?: number; class?: string }
+const { nom, taille = 20, class: classe } = Astro.props;
+const icones = import.meta.glob<string>('../assets/icones/*.svg', { query: '?raw', import: 'default', eager: true });
+const brut = icones[`../assets/icones/${nom}.svg`];
+const svg = brut
+  ?.replace(/fill="#18303F"/gi, 'fill="currentColor"')
+  .replace(/width="\d+" height="\d+"/, `width="${taille}" height="${taille}"`)
+  .replace('<svg ', `<svg aria-hidden="true" focusable="false"${classe ? ` class="${classe}"` : ''} `);
+---
+{svg ? <Fragment set:html={svg} /> : <slot />}

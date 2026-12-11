@@ -24,6 +24,8 @@ jobs:
     if: vars.AWS_ROLE_ARN != '' && vars.PUBLICATION_ACTIVE != 'false'
     runs-on: ubuntu-latest
     environment: production
+    env:
+      AVEC_KIT_LEAF: ${{ secrets.LEAF_JETON != '' }}
     defaults:
       run:
         working-directory: site
@@ -31,6 +33,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0   # tout l'historique : date de mise à jour de chaque page (ADR 0027)
+      # Kit LEAF de BDC (police, logo, icônes) : dépôt PRIVÉ, jamais copié dans ce dépôt public
+      # ni dans un artefact (ADR 0029). Sans le secret LEAF_JETON, le site garde son apparence de repli.
+      - uses: actions/checkout@v4
+        if: env.AVEC_KIT_LEAF == 'true'
+        with:
+          repository: technorousseau/poc-bdc-leaf-prive
+          token: ${{ secrets.LEAF_JETON }}
+          path: design-prive
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22

@@ -1,6 +1,6 @@
 # 0016. Jetons de design du PoC
 
-- Statut : Accepté (révisé le 3 décembre 2026)
+- Statut : Remplacé en partie par l'[ADR 0029](0029-kit-leaf.md) le 11 décembre 2026 (police Circular XX et logo du kit LEAF, récupérés au build depuis un dépôt privé; les valeurs `--poc-*` restent ici)
 - Date : 2026-12-03
 - Décideur : Martin
 

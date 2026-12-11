@@ -190,8 +190,13 @@ const module = z.discriminatedUnion('type', [
   z.object({
     type: z.literal('faq'),
     titre: z.string(),
-    questions: z.array(z.object({ question: z.string(), reponse: z.string() })).min(1).max(15),
+    /** Accordéon LEAF (ADR 0031) : 2 lignes au moins; titres courts (30 caractères recommandés). */
+    questions: z.array(z.object({ question: z.string(), reponse: z.string() })).min(2).max(15),
     lien: lien.optional(),
+    /** Niveau des titres des questions : H3 par défaut, H4 si la section est elle-même sous un H3. */
+    niveauTitre: z.union([z.literal(3), z.literal(4)]).default(3),
+    /** Ouvrir une question ferme les autres. Par défaut, chaque question reste ouverte jusqu'à ce qu'on la ferme. */
+    fermerLesAutres: z.boolean().default(false),
   }),
   /** Bandeau « Parlez-nous » : courriel (lien), téléphone et clavardage (ouvre l'assistant du site). */
   z.object({

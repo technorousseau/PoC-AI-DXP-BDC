@@ -36,3 +36,4 @@ remplace et on met le statut de l'ancien à « Remplacé par NNNN ».
 | [0028](0028-menu-sur-2-lignes.md) | Menu du haut sur 2 lignes, avec méga-menus, comme bdc.ca | Remplacé en partie par 0029 |
 | [0029](0029-kit-leaf.md) | Kit LEAF de BDC dans un dépôt privé : police Circular, logo et icônes | Accepté |
 | [0030](0030-heros-leaf.md) | Héros selon l'anatomie LEAF de BDC | Accepté |
+| [0031](0031-accordeon-leaf.md) | Accordéon des questions fréquentes selon la fiche LEAF de BDC | Accepté |

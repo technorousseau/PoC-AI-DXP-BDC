@@ -5,6 +5,7 @@
  * « personnalisation » réécrit /fr/a-propos/ en /variantes/<centre>/fr/a-propos/
  * selon le choix du visiteur, le témoin d'intérêts ou la géolocalisation.
  */
+import Alerte from '../../../../components/modules/Alerte.astro';
 import Base from '../../../../layouts/Base.astro';
 import Modules from '../../../../components/Modules.astro';
 import { getCollection } from 'astro:content';
@@ -28,5 +29,6 @@ const d = page.data;
 const exp = await experienceDe(page);
 ---
 <Base titre={d.titre} titreSeo={d.titreSeo} description={d.description} langue={d.langue} urlAutreLangue={urlAutre} fil={d.fil} canonique={`/${d.langue}/${d.chemin}/`} indexer={false} experience={exp?.actif ? { cle: exp.cle, variante: 'a' } : undefined}>
+  <Fragment slot="alertes">{d.modules.filter((m) => m.type === 'alerte').slice(0, 1).map((m) => <Alerte {...m} langue={d.langue} />)}</Fragment>
   <Modules page={page} centre={centre} />
 </Base>

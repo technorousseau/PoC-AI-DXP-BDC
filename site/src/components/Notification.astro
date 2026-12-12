@@ -1,0 +1,37 @@
+---
+/**
+ * Zone des notifications (« toasts ») du site, selon la fiche LEAF « Notifications » (ADR 0032) :
+ * confirmation brève après une action, une seule à la fois, en bas au centre, annoncée tout de suite
+ * aux lecteurs d'écran (aria-live="assertive"). Le script src/scripts/notification.ts l'alimente.
+ */
+import Icone from './Icone.astro';
+---
+<div class="notification" data-notification aria-live="assertive" aria-atomic="true">
+  <div class="notification__boite" hidden>
+    <span class="notification__icone"><Icone nom="check-circle-filled" taille={20}><span aria-hidden="true">✓</span></Icone></span>
+    <p class="notification__texte" data-notification-texte></p>
+    <a class="notification__action" data-notification-action hidden></a>
+  </div>
+</div>
+<style>
+  .notification { position: fixed; inset-inline: var(--esp-4); bottom: var(--esp-4); z-index: 60; display: flex; justify-content: center; pointer-events: none; }
+  .notification__boite {
+    pointer-events: auto; display: flex; align-items: center; gap: var(--esp-3);
+    width: 100%; padding: var(--esp-3) var(--esp-4); border-radius: var(--esp-2);
+    background: var(--poc-color-bg-surface-inverse); color: var(--poc-color-text-inverse);
+    box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 0.2);
+  }
+  @media (width >= 48rem) { .notification__boite { width: auto; min-width: 20rem; max-width: 33.75rem; } }
+  .notification__boite[hidden] { display: none; }
+  .notification__icone { display: inline-flex; flex: none; }
+  .notification__texte { margin: 0; flex: 1; }
+  .notification__action { color: var(--poc-color-text-inverse); font-weight: var(--poc-font-weight-500); padding: var(--esp-2) var(--esp-3); border-radius: var(--poc-border-radius-button); }
+  .notification__action:focus-visible { outline: 2px solid var(--poc-color-text-inverse); outline-offset: 2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .notification__boite:not([hidden]) { animation: notification-entree 200ms ease-out; }
+    @keyframes notification-entree { from { opacity: 0; transform: translateY(0.5rem); } }
+  }
+</style>
+<script>
+  import '../scripts/notification.ts';
+</script>

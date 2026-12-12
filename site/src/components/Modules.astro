@@ -12,7 +12,6 @@ import Infolettre from './modules/Infolettre.astro';
 import Formulaire from './modules/Formulaire.astro';
 import ModuleImage from './modules/Image.astro';
 import Regional from './modules/Regional.astro';
-import Alerte from './modules/Alerte.astro';
 import AppelAction from './modules/AppelAction.astro';
 import ListeRessources from './modules/ListeRessources.astro';
 import Avis from './modules/Avis.astro';
@@ -52,7 +51,7 @@ const ressource = page.data.gabarit === 'ressource';
     case 'infolettre': return <Infolettre {...m} langue={langue} />;
     case 'formulaire': return <Formulaire {...m} langue={langue} region={page.data.region} />;
     case 'regional': return <Regional {...m} langue={langue} centre={centre} fixe={page.data.region !== 'national'} />;
-    case 'alerte': return <Alerte {...m} langue={langue} />;
+    case 'alerte': return null; // placé au-dessus du menu par la route (emplacement « alertes », ADR 0032)
     case 'image': return <ModuleImage {...m} langue={langue} />;
     case 'appel-action': return <AppelAction {...m} />;
     case 'ressources': return <ListeRessources {...m} langue={langue} />;

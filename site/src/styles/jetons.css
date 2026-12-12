@@ -24,6 +24,11 @@
   --poc-color-bg-fill-brand-hover: #ca0a0c;
   --poc-color-bg-fill-hover: rgba(0, 0, 0, 0);
   --poc-color-bg-fill-info: #3969f8;
+  /* Bandeaux d'alerte sémantiques (ADR 0032) */
+  --poc-color-bg-fill-success: #217728;
+  --poc-color-bg-fill-caution: #e1cf11;
+  --poc-color-bg-fill-critical: #ca0a0c;
+  --poc-color-text-caution-on-bg-fill: #18303f;
   --poc-color-bg-fill-neutral: #344956;
   --poc-color-bg-fill-secondary: rgba(0, 0, 0, 0);
   --poc-color-bg-fill-secondary-hover: #18303f;

@@ -1,36 +1,92 @@
 ---
 /**
- * Bandeau d'alerte : annonce importante (ex. annonce gouvernementale) en haut d'une page.
- * <aside aria-label> plutôt que role="banner", pour ne pas créer un second repère
- * « banner » à côté de l'en-tête (règle axe landmark-no-duplicate-banner).
+ * Bandeau d'alerte selon la fiche LEAF « Alertes » (ADR 0032) : pleine largeur, tout en haut de la
+ * page, au-dessus du menu (les routes le placent dans l'emplacement « alertes » de Base.astro).
+ * Temporaire : le visiteur peut le fermer (bouton × ou Échap), et il reste fermé pendant la visite.
+ * Niveaux : info (bleu), succes, avertissement (jaune), critique (rouge), neutre. Le niveau est aussi
+ * dit en texte (caché visuellement) pour ne pas reposer sur la couleur seule.
+ * <aside aria-label> plutôt que role="banner", pour ne pas créer un second repère « banner ».
  */
+import Icone from '../Icone.astro';
 import type { Langue } from '../../i18n/ui';
-interface Props { texte: string; lien: { libelle: string; url: string }; langue: Langue }
-const { texte, lien, langue } = Astro.props;
+type Niveau = 'info' | 'succes' | 'avertissement' | 'critique' | 'neutre';
+interface Props {
+  texte: string;
+  lien?: { libelle: string; url: string };
+  action?: { libelle: string; url: string };
+  niveau?: Niveau;
+  fermable?: boolean;
+  langue: Langue;
+}
+const { texte, lien, action, niveau = 'info', fermable = true, langue } = Astro.props;
+const fr = langue === 'fr';
+const NIVEAUX: Record<Niveau, { icone: string; fr: string; en: string }> = {
+  info: { icone: 'info', fr: 'Information', en: 'Information' },
+  succes: { icone: 'check-circle-outline', fr: 'Succès', en: 'Success' },
+  avertissement: { icone: 'alert-triangle', fr: 'Avertissement', en: 'Warning' },
+  critique: { icone: 'error-filled', fr: 'Important', en: 'Important' },
+  neutre: { icone: 'bell', fr: 'Annonce', en: 'Notice' },
+};
+const n = NIVEAUX[niveau];
+// Clé stable pour se souvenir de la fermeture pendant la visite (sessionStorage).
+let h = 0;
+for (const c of texte) h = (h * 31 + c.charCodeAt(0)) | 0;
+const cle = `alerte-${(h >>> 0).toString(36)}`;
 ---
-<aside class="alerte alerte--info" aria-label={langue === 'fr' ? 'Annonce importante' : 'Important announcement'} data-pagefind-ignore>
-  <div class="alerte__espace"></div>
+<aside class={`alerte alerte--${niveau}`} aria-label={fr ? 'Annonce importante' : 'Important announcement'} data-alerte={cle} data-pagefind-ignore>
+  <div class="alerte__espace" aria-hidden="true"></div>
   <div class="alerte__contenu">
-    <p>{texte} <a href={lien.url}>{lien.libelle}</a></p>
+    <span class="alerte__icone"><Icone nom={n.icone} taille={20}><span aria-hidden="true">ⓘ</span></Icone></span>
+    <p><span class="visuellement-cache">{fr ? n.fr : n.en}{fr ? ' : ' : ': '}</span>{texte}{lien && <> <a href={lien.url}>{lien.libelle}</a></>}</p>
+    {action && <a class="alerte__action" href={action.url}>{action.libelle}</a>}
   </div>
-  <div class="alerte__espace"></div>
+  {fermable
+    ? <button type="button" class="alerte__fermer" data-alerte-fermer aria-label={fr ? "Fermer l'annonce" : 'Close announcement'}>
+        <Icone nom="close-small" taille={20}><span aria-hidden="true">×</span></Icone>
+      </button>
+    : <div class="alerte__espace" aria-hidden="true"></div>}
 </aside>
+<script is:inline define:vars={{ cle }}>
+  try { if (sessionStorage.getItem(cle)) document.querySelector(`[data-alerte="${cle}"]`)?.setAttribute('hidden', ''); } catch {}
+</script>
 <style>
-  .alerte { display: flex; align-items: center; gap: var(--poc-space-100); padding: var(--poc-space-200) var(--poc-space-100); flex-shrink: 0; }
-  .alerte--info { background: var(--poc-color-bg-fill-info); }
+  .alerte { display: flex; align-items: center; gap: var(--poc-space-100); padding: var(--poc-space-200) var(--poc-space-100); flex-shrink: 0; --alerte-texte: var(--poc-color-text-on-bg-fill); }
+  .alerte[hidden] { display: none; }
+  .alerte--info { background: var(--poc-color-bg-fill-info); --alerte-texte: var(--poc-color-text-info-on-bg-fill); }
+  .alerte--succes { background: var(--poc-color-bg-fill-success); }
+  .alerte--avertissement { background: var(--poc-color-bg-fill-caution); --alerte-texte: var(--poc-color-text-caution-on-bg-fill); }
+  .alerte--critique { background: var(--poc-color-bg-fill-critical); }
+  .alerte--neutre { background: var(--poc-color-bg-fill); }
   .alerte__espace { width: 36px; height: 36px; flex-shrink: 0; }
   .alerte__contenu {
-    display: flex; flex: 1 0 0; justify-content: center; align-items: baseline; gap: var(--poc-space-100);
-    color: var(--poc-color-text-info-on-bg-fill); text-align: center;
+    display: flex; flex: 1 0 0; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: var(--poc-space-100) var(--poc-space-200);
+    color: var(--alerte-texte); text-align: center;
     font-family: var(--poc-text-body-md-font-family); font-size: var(--poc-text-body-md-font-size); font-weight: var(--poc-text-body-md-font-weight);
   }
+  .alerte__icone { display: inline-flex; align-self: center; }
   .alerte__contenu p { margin: 0; max-width: none; }
-  .alerte__contenu a { color: var(--poc-color-text-info-on-bg-fill); text-decoration: underline; }
-  .alerte__contenu a:hover { text-decoration: none; }
-  .alerte__contenu a:focus-visible { outline-color: var(--poc-color-text-info-on-bg-fill); }
+  .alerte a, .alerte__fermer { color: var(--alerte-texte); }
+  .alerte__contenu p a { text-decoration: underline; }
+  .alerte__contenu p a:hover { text-decoration: none; }
+  .alerte__action { font-weight: var(--poc-font-weight-500); border: var(--poc-border-width-012) solid currentColor; border-radius: var(--poc-border-radius-button); padding: var(--poc-space-050) var(--poc-space-200); text-decoration: none; white-space: nowrap; }
+  .alerte__fermer { display: inline-flex; padding: var(--poc-space-075); border: 0; background: transparent; cursor: pointer; min-width: 2.25rem; min-height: 2.25rem; align-items: center; justify-content: center; flex-shrink: 0; }
+  /* Sur fond foncé, l'indicateur de focus est blanc (fiche LEAF). */
+  .alerte :is(a, button):focus-visible { outline: 2px solid var(--alerte-texte); outline-offset: 2px; }
   @media (max-width: 576px) {
-    .alerte { padding: var(--poc-space-200) var(--poc-space-100) var(--poc-space-200) var(--poc-space-200); }
+    .alerte { padding: var(--poc-space-200) var(--poc-space-100) var(--poc-space-200) var(--poc-space-200); align-items: flex-start; }
     .alerte__espace { display: none; }
-    .alerte__contenu { flex-direction: column; align-items: center; gap: var(--poc-space-0); }
+    .alerte__contenu { flex-direction: column; align-items: center; gap: var(--poc-space-100); }
   }
 </style>
+<script>
+  // Fermer : bouton × ou Échap quand le focus est dans le bandeau. Le focus passe au contenu principal.
+  for (const alerte of document.querySelectorAll<HTMLElement>('[data-alerte]')) {
+    const fermer = () => {
+      alerte.hidden = true;
+      try { sessionStorage.setItem(alerte.dataset.alerte!, '1'); } catch { /* navigation privée */ }
+      document.getElementById('contenu')?.focus({ preventScroll: true });
+    };
+    alerte.querySelector('[data-alerte-fermer]')?.addEventListener('click', fermer);
+    alerte.addEventListener('keydown', (e) => { if (e.key === 'Escape' && alerte.querySelector('[data-alerte-fermer]')) fermer(); });
+  }
+</script>

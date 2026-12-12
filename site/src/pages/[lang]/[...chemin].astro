@@ -1,5 +1,6 @@
 ---
 /** Gabarit générique : toutes les pages de contenu FR/EN. */
+import Alerte from '../../components/modules/Alerte.astro';
 import Base from '../../layouts/Base.astro';
 import Modules from '../../components/Modules.astro';
 import { pagesVisibles, urlAutreLangue } from '../../lib/pages';
@@ -37,6 +38,7 @@ const miseAJour = dateMiseAJour(page);
 const jsonLd = JSON.stringify(donneesStructurees(page, fil, centre)).replace(/</g, '\\u003c');
 ---
 <Base titre={d.titre} titreSeo={d.titreSeo} description={d.description} langue={d.langue} urlAutreLangue={urlAutre} fil={fil} image={image} typeOg={d.gabarit === 'ressource' || d.gabarit === 'article' ? 'article' : 'website'} experience={exp?.actif ? { cle: exp.cle, variante: 'a' } : undefined} donnees={donnees}>
+  <Fragment slot="alertes">{d.modules.filter((m) => m.type === 'alerte').slice(0, 1).map((m) => <Alerte {...m} langue={d.langue} />)}</Fragment>
   <script slot="tete" type="application/ld+json" set:html={jsonLd} />
   {estRessource(page) ? <Ressource page={page} /> : <Modules page={page} centre={centre} />}
   {!estRessource(page) && miseAJour && (

@@ -1,27 +1,42 @@
 ---
-/** Témoignage d'un client (ADR 0025). Un exemple de démonstration est affiché comme fictif. */
+/**
+ * Témoignage selon la fiche LEAF « Témoignage » (ADR 0032; module créé à l'ADR 0025) : citation
+ * courte (50 mots au plus) centrée entre guillemets, sur une carte claire, puis le nom, le rôle et
+ * l'entreprise. Jamais de citation inventée : un exemple de démonstration est marqué « fictif ».
+ */
 import Media from '../Media.astro';
 import { t, type Langue } from '../../i18n/ui';
-interface Props { citation: string; nom: string; role: string; image?: string; fictif?: boolean; langue: Langue }
-const { citation, nom, role, image, fictif = false, langue } = Astro.props;
+interface Props { citation: string; nom: string; role: string; entreprise?: string; image?: string; fictif?: boolean; langue: Langue }
+const { citation, nom, role, entreprise, image, fictif = false, langue } = Astro.props;
 ---
-<section class="section section--alt">
-  <div class:list={['conteneur temoignage', { 'temoignage--image': image }]}>
-    {image && <Media id={image} langue={langue} ratio="1/1" sizes="12rem" class="temoignage__image" />}
-    <figure>
-      <blockquote><p>{citation}</p></blockquote>
-      <figcaption><strong>{nom}</strong>, {role}{fictif && <span class="temoignage__fictif">{t(langue).temoignageFictif}</span>}</figcaption>
+<section class="section">
+  <div class="conteneur">
+    <figure class="temoignage">
+      <blockquote class="temoignage__citation"><p>{citation}</p></blockquote>
+      <figcaption class="temoignage__auteur">
+        {image && <Media id={image} langue={langue} ratio="1/1" sizes="4rem" class="temoignage__image" />}
+        <span>
+          <strong class="temoignage__nom">{nom}</strong>
+          <span class="temoignage__role">{role}{entreprise && <>, {entreprise}</>}</span>
+          {fictif && <span class="temoignage__fictif">{t(langue).temoignageFictif}</span>}
+        </span>
+      </figcaption>
     </figure>
   </div>
 </section>
 <style>
-  .temoignage { display: grid; gap: var(--esp-6); align-items: center; }
-  @media (min-width: 48rem) { .temoignage--image { grid-template-columns: 12rem 1fr; } }
-  .temoignage figure { margin: 0; border-left: 6px solid var(--poc-color-bg-fill-brand); padding-left: var(--esp-6); }
-  .temoignage blockquote { margin: 0 0 var(--esp-4); font-size: var(--poc-text-heading-md-font-size); font-weight: var(--poc-text-heading-md-font-weight); }
-  .temoignage blockquote p { margin: 0; }
-  .temoignage blockquote p::before { content: open-quote; }
-  .temoignage blockquote p::after { content: close-quote; }
-  .temoignage__fictif { display: block; margin-top: var(--esp-2); font-size: var(--poc-text-body-sm-font-size); color: var(--poc-color-text-secondary); }
-  .temoignage :global(.temoignage__image) { border-radius: 50%; overflow: hidden; }
+  .temoignage { margin: 0 auto; max-width: 52rem; background: var(--poc-color-bg-subtle); border-radius: var(--poc-border-radius-card); padding: var(--esp-8) var(--esp-6); text-align: center; }
+  @media (min-width: 48rem) { .temoignage { padding: var(--esp-12) var(--esp-16); } }
+  .temoignage__citation { margin: 0 0 var(--esp-6); font-size: var(--poc-text-heading-md-font-size); line-height: 1.35; font-weight: var(--poc-font-weight-400, 400); }
+  .temoignage__citation p { margin: 0 auto; max-width: none; }
+  .temoignage__citation p::before { content: open-quote; }
+  .temoignage__citation p::after { content: close-quote; }
+  :global(html[lang^='fr']) .temoignage__citation { quotes: '«\00a0' '\00a0»'; }
+  :global(html[lang^='en']) .temoignage__citation { quotes: '\201C' '\201D'; }
+  .temoignage__auteur { display: flex; justify-content: center; align-items: center; gap: var(--esp-4); }
+  .temoignage__auteur > span { display: grid; gap: var(--esp-1); }
+  .temoignage__nom { font-weight: var(--poc-font-weight-500); text-decoration: underline; text-underline-offset: 0.2em; }
+  .temoignage__role { color: var(--poc-color-text-secondary); }
+  .temoignage__fictif { font-size: var(--poc-text-body-sm-font-size); color: var(--poc-color-text-secondary); }
+  .temoignage :global(.temoignage__image) { width: 4rem; flex: none; border-radius: 50%; overflow: hidden; }
 </style>

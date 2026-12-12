@@ -36,7 +36,10 @@ Le gabarit choisit la mise en page générale; les modules remplissent la page.
 
 Ajoutés automatiquement, sans module : fil d'Ariane, « En bref » (sous le héros, si la page
 en a un), date de mise à jour, menu du haut sur 2 lignes (ligne du haut + menu principal à
-méga-menus, [ADR 0028](adr/0028-menu-sur-2-lignes.md)), pied de page, assistant « Une question? », témoins.
+méga-menus, [ADR 0028](adr/0028-menu-sur-2-lignes.md)), pied de page calqué sur bdc.ca (ses liens
+se modifient dans `site/src/data/pied.json`, [ADR 0032](adr/0032-pied-de-page-et-fiches-leaf.md)),
+notification brève après l'envoi d'un formulaire (« Inscription enregistrée »), assistant
+« Une question? », témoins.
 
 ## Liste des modules
 
@@ -57,14 +60,23 @@ méga-menus, [ADR 0028](adr/0028-menu-sur-2-lignes.md)), pied de page, assistant
 
 ### Bandeau d'alerte (`alerte`)
 
-Une phrase en bandeau tout en haut de la page, avec un lien vers l'explication détaillée.
-**Quand :** annonce urgente ou temporaire (ex. fusion BDC-EDC). Retirez-le quand l'annonce
-n'est plus d'actualité. **Exemple :** À propos.
+Un bandeau pleine largeur tout en haut de la page, au-dessus du menu, selon la fiche LEAF
+« Alertes » (ADR 0032) : 1 ou 2 lignes, au plus un lien dans le texte, une action facultative
+(un verbe et un nom, 4 mots au plus, sans ponctuation finale) et un bouton × pour le fermer
+(aussi avec Échap). Fermé, il reste fermé pendant la visite.
+**Niveaux :** `info` (bleu, par défaut), `succes` (vert), `avertissement` (jaune),
+`critique` (rouge), `neutre` (foncé).
+**Quand :** annonce urgente ou temporaire (ex. fusion BDC-EDC), jamais permanente. Un seul
+bandeau par page (bloquant). Retirez-le quand l'annonce n'est plus d'actualité.
+**Exemple :** À propos.
 
 ```txt
 ## Bandeau d'alerte
 Texte : Projet de fusion BDC-EDC annoncé dans le budget fédéral 2026 : rien ne change aujourd'hui.
-Lien : [Ce que ça change pour vous](/fr/annonces/fusion-bdc-edc/)
+Lien : [Ce que ça change pour vous](/fr/annonces/fusion-bdc-edc/) (facultatif)
+Action : (facultatif) [Lire la foire aux questions](/fr/annonces/fusion-bdc-edc/)
+Niveau : info / succes / avertissement / critique / neutre (facultatif)
+Fermable : oui / non (facultatif)
 ```
 
 ### Héros (`heros`)
@@ -108,7 +120,8 @@ Titre : En apprendre plus sur nous
 
 ### Tuiles (`tuiles`)
 
-Des tuiles cliquables (titre et flèche, 4 par rangée) vers d'autres pages.
+Des tuiles cliquables (titre et flèche, 4 par rangée) vers d'autres pages. Toute la tuile est
+un lien (fiche LEAF « Cartes », ADR 0032).
 **Quand :** « Découvrez également » en bas de page. **Exemple :** À propos.
 
 ```txt
@@ -134,8 +147,12 @@ Votre texte…
 
 ### Cartes (`cartes`)
 
-De 2 à 4 colonnes de cartes : titre, texte court, lien et image facultatifs.
-**Quand :** présenter des offres, des avantages ou des raisons de choisir BDC. **Exemple :** À propos.
+De 2 à 4 colonnes de cartes : titre, texte court, lien et image facultatifs. Selon la fiche
+LEAF « Cartes » (ADR 0032), une carte traite un seul sujet et mène à une seule action : quand
+elle a un lien, toute la carte est cliquable, le libellé du lien et la flèche s'affichent en
+bas, et le titre (court) sert de nom au lien pour les lecteurs d'écran.
+**Quand :** présenter des offres, des avantages ou des raisons de choisir BDC. Ne mélangez pas
+des cartes avec et sans lien dans un même groupe. **Exemple :** À propos.
 
 ```txt
 ## Cartes
@@ -212,15 +229,19 @@ Titre : Notre impact
 
 ### Témoignage (`temoignage`)
 
-Une citation de client avec son nom, son rôle et une photo facultative (Médiathèque).
-Un vrai témoignage exige l'accord écrit du client; un exemple porte « Fictif : oui » et le site
-affiche « Témoignage fictif ». **Exemple :** Prêt aux petites entreprises.
+Une citation de client centrée sur une carte claire, puis son nom, son rôle, son entreprise et
+une photo facultative (Médiathèque), selon la fiche LEAF « Témoignage » (ADR 0032).
+La citation fait 50 mots au plus (bloquant) et décrit des bénéfices précis. Jamais de citation
+inventée : un vrai témoignage exige l'accord écrit du client; un exemple porte « Fictif : oui »
+et le site affiche « Témoignage fictif ». Un seul témoignage par section.
+**Exemple :** Prêt aux petites entreprises.
 
 ```txt
 ## Témoignage
-Citation : (20 caractères au moins)
+Citation : (20 caractères au moins, 50 mots au plus)
 Nom :
 Rôle : propriétaire d'un atelier d'ébénisterie
+Entreprise : (facultatif)
 Image : (facultatif) @…
 Fictif : oui / non
 ```

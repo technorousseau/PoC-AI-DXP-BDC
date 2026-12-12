@@ -1,0 +1,296 @@
+{
+  "sociaux": [
+    {
+      "nom": "LinkedIn",
+      "icone": "logo-linkedin",
+      "url": "https://www.linkedin.com/company/bdc"
+    },
+    {
+      "nom": "Facebook",
+      "icone": "logo-facebook",
+      "url": "https://www.facebook.com/bdc.ca"
+    },
+    {
+      "nom": "Instagram",
+      "icone": "logo-instagram",
+      "url": "https://www.instagram.com/bdc_ca"
+    },
+    {
+      "nom": "YouTube",
+      "icone": "logo-youtube",
+      "url": "https://www.youtube.com/BDCBanx"
+    }
+  ],
+  "fr": {
+    "colonnes": [
+      {
+        "titre": "Entrepreneur.es et partenaires",
+        "liens": [
+          {
+            "texte": "Noir.es",
+            "url": "https://www.bdc.ca/fr/je-suis/entrepreneur-noir"
+          },
+          {
+            "texte": "Autochtones",
+            "url": "https://www.bdc.ca/fr/je-suis/entrepreneur-autochtone"
+          },
+          {
+            "texte": "Femmes",
+            "url": "https://www.bdc.ca/fr/je-suis/femme-entrepreneure"
+          },
+          {
+            "texte": "Jeunes (18-39)",
+            "url": "https://www.bdc.ca/fr/je-suis/jeune-entrepreneur"
+          },
+          {
+            "texte": "Nouvelles et nouveaux arrivants",
+            "url": "https://www.bdc.ca/fr/je-suis/nouvel-arrivant-entrepreneur"
+          },
+          {
+            "texte": "Technologiques",
+            "url": "https://www.bdc.ca/fr/industries/technologie"
+          },
+          {
+            "texte": "Professionnel.les",
+            "url": "https://www.bdc.ca/fr/je-suis/un-comptable-banquier-agent-immobilier-commercial"
+          },
+          {
+            "texte": "Fournisseurs",
+            "url": "https://www.bdc.ca/fr/je-suis/fournisseur"
+          }
+        ]
+      },
+      {
+        "titre": "Liens rapides",
+        "liens": [
+          {
+            "texte": "Prêt petites entreprises",
+            "url": "/fr/financement/pret-petite-entreprise/"
+          },
+          {
+            "texte": "Gabarit de plan d'affaires",
+            "url": "https://www.bdc.ca/fr/articles-outils/boite-outils-entrepreneur/gabarits-documents-guides-affaires/modele-plan-affaires"
+          },
+          {
+            "texte": "Calculatrice de prêts aux entreprises",
+            "url": "https://www.bdc.ca/fr/articles-outils/boite-outils-entrepreneur/outils-financiers/calculateur-pret-commercial"
+          },
+          {
+            "texte": "Calculateurs de ratios",
+            "url": "https://www.bdc.ca/fr/articles-outils/boite-outils-entrepreneur/outils-financiers"
+          },
+          {
+            "texte": "Glossaire",
+            "url": "https://www.bdc.ca/fr/articles-outils/boite-outils-entrepreneur/gabarits-documents-guides-affaires/glossaire"
+          },
+          {
+            "texte": "Fusion de BDC et d'EDC : ce qu'il faut savoir",
+            "url": "/fr/annonces/fusion-bdc-edc/"
+          },
+          {
+            "texte": "Carrières",
+            "url": "https://www.bdc.ca/fr/carrieres"
+          },
+          {
+            "texte": "Panel Points de vue BDC",
+            "url": "https://www.bdc.ca/fr/points-de-vue"
+          }
+        ]
+      }
+    ],
+    "joindre": {
+      "titre": "Nous joindre",
+      "liens": [
+        {
+          "texte": "Écrivez-nous",
+          "url": "https://www.bdc.ca/fr/nous-joindre/nous-joindre-formulaire"
+        },
+        {
+          "texte": "Centres d'affaires",
+          "url": "https://www.bdc.ca/fr/centres-affaires"
+        }
+      ],
+      "telephone": "1-877-232-2269"
+    },
+    "infolettre": {
+      "titre": "S'inscrire à l'infolettre",
+      "accroche": "Recevez des astuces, des outils et les dernières mises à jour sur nos solutions.",
+      "consentement": "J'accepte de recevoir l'infolettre de BDC par courriel. Je peux me désabonner en tout temps.",
+      "note": "Pour plus de détails, consultez notre politique de confidentialité ou communiquez avec nous.",
+      "urlConfidentialite": "https://www.bdc.ca/fr/confidentialite"
+    },
+    "sociaux": {
+      "titre": "Médias sociaux"
+    },
+    "legal": [
+      {
+        "texte": "À propos",
+        "url": "/fr/a-propos/"
+      },
+      {
+        "texte": "Accessibilité",
+        "url": "https://www.bdc.ca/fr/accessibilite"
+      },
+      {
+        "texte": "Applications soutenues",
+        "url": "https://www.bdc.ca/fr/applications-supportees"
+      },
+      {
+        "texte": "Carte du site",
+        "url": "https://www.bdc.ca/fr/carte-site"
+      },
+      {
+        "texte": "Conditions d'utilisation",
+        "url": "https://www.bdc.ca/fr/avis-legal"
+      },
+      {
+        "texte": "Confidentialité",
+        "url": "https://www.bdc.ca/fr/confidentialite"
+      },
+      {
+        "texte": "Sécurité",
+        "url": "https://www.bdc.ca/fr/securite"
+      },
+      {
+        "texte": "Transparence",
+        "url": "https://www.bdc.ca/fr/transparence"
+      }
+    ]
+  },
+  "en": {
+    "colonnes": [
+      {
+        "titre": "Entrepreneurs and partners",
+        "liens": [
+          {
+            "texte": "Black",
+            "url": "https://www.bdc.ca/en/i-am/black-entrepreneur"
+          },
+          {
+            "texte": "Indigenous",
+            "url": "https://www.bdc.ca/en/i-am/indigenous-entrepreneur"
+          },
+          {
+            "texte": "Women",
+            "url": "https://www.bdc.ca/en/i-am/woman-entrepreneur"
+          },
+          {
+            "texte": "Young (18-39)",
+            "url": "https://www.bdc.ca/en/i-am/young-entrepreneur"
+          },
+          {
+            "texte": "Newcomers",
+            "url": "https://www.bdc.ca/en/i-am/newcomer-entrepreneur"
+          },
+          {
+            "texte": "Technology",
+            "url": "https://www.bdc.ca/en/industries/technology"
+          },
+          {
+            "texte": "Professionals",
+            "url": "https://www.bdc.ca/en/i-am/financial-professional"
+          },
+          {
+            "texte": "Suppliers",
+            "url": "https://www.bdc.ca/en/i-am/supplier"
+          }
+        ]
+      },
+      {
+        "titre": "Quick links",
+        "liens": [
+          {
+            "texte": "Small business loan",
+            "url": "/en/financing/small-business-loan/"
+          },
+          {
+            "texte": "Business plan template",
+            "url": "https://www.bdc.ca/en/articles-tools/entrepreneur-toolkit/templates-business-guides/business-plan-template"
+          },
+          {
+            "texte": "Business loan calculator",
+            "url": "https://www.bdc.ca/en/articles-tools/entrepreneur-toolkit/financial-tools/business-loan-calculator"
+          },
+          {
+            "texte": "Ratio calculators",
+            "url": "https://www.bdc.ca/en/articles-tools/entrepreneur-toolkit/financial-tools"
+          },
+          {
+            "texte": "Glossary",
+            "url": "https://www.bdc.ca/en/articles-tools/entrepreneur-toolkit/templates-business-guides/glossary"
+          },
+          {
+            "texte": "BDC and EDC merger: What you need to know",
+            "url": "/en/announcements/bdc-edc-merger/"
+          },
+          {
+            "texte": "Careers",
+            "url": "https://www.bdc.ca/en/careers"
+          },
+          {
+            "texte": "BDC ViewPoints panel",
+            "url": "https://www.bdc.ca/en/viewpoints"
+          }
+        ]
+      }
+    ],
+    "joindre": {
+      "titre": "Contact us",
+      "liens": [
+        {
+          "texte": "Email us",
+          "url": "https://www.bdc.ca/en/contact-us/contact-us-form"
+        },
+        {
+          "texte": "Business centres",
+          "url": "https://www.bdc.ca/en/business-centres"
+        }
+      ],
+      "telephone": "1-877-232-2269"
+    },
+    "infolettre": {
+      "titre": "Subscribe to our newsletter",
+      "accroche": "Get expert advice, practical tools and perspectives to help your business grow.",
+      "consentement": "I agree to receive the BDC newsletter by email. I can unsubscribe at any time.",
+      "note": "For more details, see our privacy policy or contact us.",
+      "urlConfidentialite": "https://www.bdc.ca/en/confidentiality"
+    },
+    "sociaux": {
+      "titre": "Follow us"
+    },
+    "legal": [
+      {
+        "texte": "About",
+        "url": "/en/about/"
+      },
+      {
+        "texte": "Accessibility",
+        "url": "https://www.bdc.ca/en/accessibility"
+      },
+      {
+        "texte": "Supported applications",
+        "url": "https://www.bdc.ca/en/supported-applications"
+      },
+      {
+        "texte": "Site map",
+        "url": "https://www.bdc.ca/en/site-map"
+      },
+      {
+        "texte": "Terms of use",
+        "url": "https://www.bdc.ca/en/legal-notice"
+      },
+      {
+        "texte": "Confidentiality",
+        "url": "https://www.bdc.ca/en/confidentiality"
+      },
+      {
+        "texte": "Security",
+        "url": "https://www.bdc.ca/en/security"
+      },
+      {
+        "texte": "Transparency",
+        "url": "https://www.bdc.ca/en/transparency"
+      }
+    ]
+  }
+}

@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Gtm from '../components/Gtm.astro';
 import EnTete from '../components/EnTete.astro';
 import PiedDePage from '../components/PiedDePage.astro';
+import Notification from '../components/Notification.astro';
 import FilAriane from '../components/FilAriane.astro';
 import Assistant from '../components/Assistant.astro';
 import type { Langue } from '../i18n/ui';
@@ -88,12 +89,14 @@ const titreComplet = `${titreSeo ?? titre} | BDC`;
   <body>
     <Gtm position="body" />
     <a class="sauter-contenu" href="#contenu">{langue === 'fr' ? 'Passer au contenu principal' : 'Skip to main content'}</a>
+    <slot name="alertes" />
     <EnTete langue={langue} urlAutreLangue={urlAutreLangue} />
     {fil.length > 0 && <FilAriane langue={langue} fil={fil} titre={titre} />}
-    <main id="contenu" data-pagefind-body={indexer ? '' : undefined}>
+    <main id="contenu" tabindex="-1" data-pagefind-body={indexer ? '' : undefined}>
       <slot />
     </main>
     <PiedDePage langue={langue} />
+    <Notification />
     <Assistant langue={langue} />
     <script>
       import '../scripts/consentement.ts';

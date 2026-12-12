@@ -1,5 +1,12 @@
 ---
+/**
+ * Cartes et tuiles selon la fiche LEAF « Cartes » (ADR 0032) : une carte = un seul sujet et une seule
+ * action. Quand la carte a un lien, toute la carte est un lien natif : le nom accessible est le titre
+ * (court), la flèche du bas est décorative, et le focus clavier encadre toute la carte. Tab passe d'une
+ * carte à l'autre. Les variantes ne se mélangent pas dans un même groupe.
+ */
 import Media from '../Media.astro';
+import Icone from '../Icone.astro';
 import type { Langue } from '../../i18n/ui';
 interface Carte { titre: string; texte?: string; lien?: { libelle: string; url: string }; image?: string }
 interface Props { titre: string; colonnes?: number; cartes: Carte[]; variante?: 'cartes' | 'tuiles'; langue: Langue }
@@ -8,13 +15,18 @@ const { titre, colonnes = 3, cartes, variante = 'cartes', langue } = Astro.props
 <section class:list={['section', { 'section--alt': variante === 'cartes' }]}>
   <div class="conteneur">
     <h2>{titre}</h2>
-    <ul class:list={['grille', variante]} style={`--colonnes:${colonnes}`}>
+    <ul class:list={['grille', variante]} style={`--colonnes:${colonnes}`} role="list">
       {cartes.map((c) => (
-        <li class:list={['carte', { 'carte--image': c.image }]}>
+        <li class:list={['carte', { 'carte--image': c.image, 'carte--lien': c.lien }]}>
           {c.image && <Media id={c.image} langue={langue} ratio="16/9" sizes="(min-width: 60rem) 33vw, 100vw" class="carte__image" />}
-          <h3>{c.lien && variante === 'tuiles' ? <a href={c.lien.url}>{c.titre}</a> : c.titre}</h3>
-          {c.texte && <p>{c.texte}</p>}
-          {c.lien && variante === 'cartes' && <a href={c.lien.url}>{c.lien.libelle}<span class="visuellement-cache"> : {c.titre}</span></a>}
+          <h3 class="carte__titre">{c.lien ? <a href={c.lien.url}>{c.titre}</a> : c.titre}</h3>
+          {c.texte && <p class="carte__texte">{c.texte}</p>}
+          {c.lien && (
+            <p class="carte__action" aria-hidden="true">
+              {variante === 'cartes' && <span>{c.lien.libelle}</span>}
+              <Icone nom="arrow-right" taille={20}><span>→</span></Icone>
+            </p>
+          )}
         </li>
       ))}
     </ul>
@@ -23,12 +35,23 @@ const { titre, colonnes = 3, cartes, variante = 'cartes', langue } = Astro.props
 <style>
   .grille { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--esp-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
   @media (min-width: 60rem) { .grille.cartes { grid-template-columns: repeat(var(--colonnes), 1fr); } }
-  .carte { background: var(--couleur-fond); border: 1px solid var(--couleur-bordure); border-radius: var(--poc-border-radius-card); padding: var(--esp-6); box-shadow: var(--ombre); }
-  .carte h3 { font-size: var(--poc-text-heading-sm-font-size); font-weight: var(--poc-font-weight-500); }
-  .carte--image { padding-top: 0; overflow: hidden; }
-  .carte--image :global(.carte__image) { margin: 0 calc(-1 * var(--esp-6)) var(--esp-4); width: calc(100% + 2 * var(--esp-6)); max-width: none; }
-  .tuiles .carte { border-color: var(--couleur-bordure); transition: border-color var(--poc-motion-duration-150) var(--poc-motion-ease-in-out); }
-  .tuiles .carte:hover { border-color: var(--poc-color-text); }
-  .tuiles .carte a { text-decoration: none; }
-  .tuiles .carte a::after { content: ' →'; }
+  .carte { position: relative; display: flex; flex-direction: column; background: var(--couleur-fond); border: 1px solid var(--couleur-bordure); border-radius: var(--poc-border-radius-card); padding: var(--esp-6); box-shadow: var(--ombre); overflow: hidden; }
+  .carte__titre { font-size: var(--poc-text-heading-sm-font-size); font-weight: var(--poc-font-weight-500); }
+  .carte__texte { margin-bottom: var(--esp-4); }
+  .carte--image { padding-top: 0; }
+  .carte--image :global(.carte__image) { order: -1; margin: 0 calc(-1 * var(--esp-6)) var(--esp-4); width: calc(100% + 2 * var(--esp-6)); max-width: none; }
+  /* Carte-lien native : le lien du titre couvre toute la carte. */
+  .carte--lien { transition: border-color var(--poc-motion-duration-150) var(--poc-motion-ease-in-out); }
+  .carte--lien:hover { border-color: var(--poc-color-text); }
+  .carte__titre a { color: inherit; text-decoration: none; }
+  .carte__titre a::after { content: ''; position: absolute; inset: 0; }
+  .carte__titre a:focus { outline: none; }
+  .carte--lien:focus-within { outline: 3px solid var(--poc-color-border-focus); outline-offset: 2px; }
+  .carte--lien:hover .carte__titre a { text-decoration: underline; }
+  .carte__action { display: flex; align-items: center; gap: var(--esp-2); margin: auto 0 0; font-weight: var(--poc-font-weight-500); }
+  .tuiles .carte__action { justify-content: flex-end; }
+  @media (prefers-reduced-motion: no-preference) {
+    .carte__action :global(svg) { transition: transform var(--poc-motion-duration-150) var(--poc-motion-ease-in-out); }
+    .carte--lien:hover .carte__action :global(svg) { transform: translateX(0.25rem); }
+  }
 </style>

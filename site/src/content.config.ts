@@ -93,8 +93,19 @@ const module = z.discriminatedUnion('type', [
     titreNational: z.string().optional(),
     texteNational: z.string().optional(),
   }),
-  /** Bandeau d'alerte (ex. annonce gouvernementale) : une phrase et un lien vers la page détaillée. */
-  z.object({ type: z.literal('alerte'), texte: z.string(), lien: lien }),
+  /**
+   * Bandeau d'alerte LEAF (ADR 0032), affiché tout en haut de la page, au-dessus du menu :
+   * 1 ou 2 lignes, au plus un lien dans le texte, une action facultative (4 mots au plus),
+   * fermable par défaut. Un seul bandeau par page (pas d'empilement).
+   */
+  z.object({
+    type: z.literal('alerte'),
+    texte: z.string().max(200),
+    lien: lien.optional(),
+    action: lien.refine((l) => l.libelle.trim().split(/\s+/).length <= 4 && !/[.!?]$/.test(l.libelle), { message: "Action : 4 mots au plus, sans ponctuation finale (fiche LEAF « Alertes »)" }).optional(),
+    niveau: z.enum(['info', 'succes', 'avertissement', 'critique', 'neutre']).default('info'),
+    fermable: z.boolean().default(true),
+  }),
   /** Image de la Médiathèque avec légende facultative (le texte alternatif vient de sa fiche). */
   z.object({
     type: z.literal('image'),
@@ -180,9 +191,11 @@ const module = z.discriminatedUnion('type', [
    */
   z.object({
     type: z.literal('temoignage'),
-    citation: z.string().min(20),
+    /** 50 mots au plus, des bénéfices précis (fiche LEAF « Témoignage », ADR 0032). */
+    citation: z.string().min(20).refine((c) => c.trim().split(/\s+/).length <= 50, { message: 'Témoignage : 50 mots au plus (fiche LEAF).' }),
     nom: z.string(),
     role: z.string(),
+    entreprise: z.string().optional(),
     image: z.string().optional(),
     fictif: z.boolean().default(false),
   }),
@@ -286,6 +299,8 @@ const pages = defineCollection({
     message: 'Héros : le crochet et les infos ne vont pas ensemble; choisissez l’un ou l’autre (ADR 0030).',
   }).refine((p) => p.modules.every((m) => m.type !== 'heros' || !m.boutonSecondaire || Boolean(m.bouton)), {
     message: 'Héros : un bouton secondaire demande un bouton principal (ADR 0030).',
+  }).refine((p) => p.modules.filter((m) => m.type === 'alerte').length <= 1, {
+    message: 'Un seul bandeau d’alerte par page : la fiche LEAF déconseille de les empiler (ADR 0032).',
   }).refine((p) => p.gabarit !== 'produit' || (p.modules[0]?.type === 'heros' && 'bouton' in p.modules[0] && Boolean(p.modules[0].bouton)), {
     message: 'Le gabarit « produit » commence par un module « heros » avec un bouton (ex. « Vérifier mon admissibilité »).',
   }),

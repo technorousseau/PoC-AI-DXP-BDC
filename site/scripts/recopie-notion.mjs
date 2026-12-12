@@ -178,7 +178,12 @@ export function blocsModule(m) {
         ...(m.texteNational ? [para(seg(m.texteNational))] : []),
       ];
     case 'alerte':
-      return [bloc('callout', [seg(m.texte), seg(' '), lienSeg(m.lien)])];
+      return [
+        bloc('callout', [seg(m.texte), ...(m.lien ? [seg(' '), lienSeg(m.lien)] : [])]),
+        ...(m.niveau && m.niveau !== 'info' ? [para(seg('Niveau : ', { gras: true }), seg(m.niveau))] : []),
+        ...(m.action ? [para(seg('Action : ', { gras: true }), lienSeg(m.action))] : []),
+        ...(m.fermable === false ? [para(seg('Fermable : ', { gras: true }), seg('non'))] : []),
+      ];
     case 'image':
       return [
         titre2('Image avec légende'),
@@ -214,7 +219,7 @@ export function blocsModule(m) {
     case 'admissibilite':
       return [titre2(m.titre), ...(m.texte ? [para(seg(m.texte))] : []), ...m.criteres.map((c) => puce(seg(c.libelle, { gras: true }), seg(` : ${c.exigence}`)))];
     case 'temoignage':
-      return [titre2(m.fictif ? 'Témoignage (fictif)' : 'Témoignage'), bloc('quote', [seg(m.citation)]), para(seg(m.nom, { gras: true }), seg(`, ${m.role}`))];
+      return [titre2(m.fictif ? 'Témoignage (fictif)' : 'Témoignage'), bloc('quote', [seg(m.citation)]), para(seg(m.nom, { gras: true }), seg(`, ${m.role}${m.entreprise ? `, ${m.entreprise}` : ''}`))];
     case 'faq':
       return [titre2(m.titre), ...(m.fermerLesAutres ? [para(seg('Une seule réponse ouverte à la fois : ', { gras: true }), seg('oui'))] : []), ...m.questions.flatMap((q) => [bloc('heading_3', [seg(q.question)]), para(seg(q.reponse))])];
     case 'contact':

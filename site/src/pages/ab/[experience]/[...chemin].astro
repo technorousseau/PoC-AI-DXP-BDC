@@ -5,6 +5,7 @@
  * /ab/<test>/variantes/<centre>/fr/x/ après la personnalisation régionale) pour la part
  * des visiteurs affectée à B. Générée même si le test est inactif (voir lib/experiences.ts).
  */
+import Alerte from '../../../components/modules/Alerte.astro';
 import Base from '../../../layouts/Base.astro';
 import Modules from '../../../components/Modules.astro';
 import { getCollection, getEntry } from 'astro:content';
@@ -35,5 +36,6 @@ const { page, centre, urlAutre, cle, actif } = Astro.props;
 const d = page.data;
 ---
 <Base titre={d.titre} titreSeo={d.titreSeo} description={d.description} langue={d.langue} urlAutreLangue={urlAutre} fil={d.fil} canonique={`/${d.langue}/${d.chemin}/`} indexer={false} experience={actif ? { cle, variante: 'b' } : undefined}>
+  <Fragment slot="alertes">{modulesVarianteB(page).filter((m) => m.type === 'alerte').slice(0, 1).map((m) => <Alerte {...m} langue={d.langue} />)}</Fragment>
   <Modules page={page} centre={centre} modules={modulesVarianteB(page)} />
 </Base>

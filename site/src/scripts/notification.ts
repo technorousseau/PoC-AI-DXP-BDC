@@ -30,11 +30,17 @@ export function afficherNotification(message: string, action?: Action) {
   if (!racine) return;
   const boite = racine.querySelector<HTMLElement>('.notification__boite')!;
   const texte = racine.querySelector<HTMLElement>('[data-notification-texte]')!;
-  const lien = racine.querySelector<HTMLAnchorElement>('[data-notification-action]')!;
   boite.hidden = true; // remplace la précédente : une seule à la fois
   texte.textContent = message;
-  lien.hidden = !action;
-  if (action) { lien.textContent = action.texte; lien.href = action.url; }
+  // Le lien d'action est créé seulement s'il y en a un (pas de lien vide dans la page).
+  boite.querySelector('.notification__action')?.remove();
+  if (action) {
+    const lien = document.createElement('a');
+    lien.className = 'notification__action';
+    lien.textContent = action.texte;
+    lien.href = action.url;
+    boite.append(lien);
+  }
   // Petit délai pour que le changement soit bien annoncé par la région aria-live.
   window.setTimeout(() => { boite.hidden = false; demarrer(duree(message, action)); }, 50);
 }

@@ -10,7 +10,6 @@ import Icone from './Icone.astro';
   <div class="notification__boite" hidden>
     <span class="notification__icone"><Icone nom="check-circle-filled" taille={20}><span aria-hidden="true">✓</span></Icone></span>
     <p class="notification__texte" data-notification-texte></p>
-    <a class="notification__action" data-notification-action hidden></a>
   </div>
 </div>
 <style>
@@ -25,8 +24,8 @@ import Icone from './Icone.astro';
   .notification__boite[hidden] { display: none; }
   .notification__icone { display: inline-flex; flex: none; }
   .notification__texte { margin: 0; flex: 1; }
-  .notification__action { color: var(--poc-color-text-inverse); font-weight: var(--poc-font-weight-500); padding: var(--esp-2) var(--esp-3); border-radius: var(--poc-border-radius-button); }
-  .notification__action:focus-visible { outline: 2px solid var(--poc-color-text-inverse); outline-offset: 2px; }
+  .notification__boite :global(.notification__action) { color: var(--poc-color-text-inverse); font-weight: var(--poc-font-weight-500); padding: var(--esp-2) var(--esp-3); border-radius: var(--poc-border-radius-button); }
+  .notification__boite :global(.notification__action:focus-visible) { outline: 2px solid var(--poc-color-text-inverse); outline-offset: 2px; }
   @media (prefers-reduced-motion: no-preference) {
     .notification__boite:not([hidden]) { animation: notification-entree 200ms ease-out; }
     @keyframes notification-entree { from { opacity: 0; transform: translateY(0.5rem); } }

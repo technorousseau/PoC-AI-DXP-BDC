@@ -1,26 +1,4 @@
 {
-  "sociaux": [
-    {
-      "nom": "LinkedIn",
-      "icone": "logo-linkedin",
-      "url": "https://www.linkedin.com/company/bdc"
-    },
-    {
-      "nom": "Facebook",
-      "icone": "logo-facebook",
-      "url": "https://www.facebook.com/bdc.ca"
-    },
-    {
-      "nom": "Instagram",
-      "icone": "logo-instagram",
-      "url": "https://www.instagram.com/bdc_ca"
-    },
-    {
-      "nom": "YouTube",
-      "icone": "logo-youtube",
-      "url": "https://www.youtube.com/BDCBanx"
-    }
-  ],
   "fr": {
     "colonnes": [
       {
@@ -84,8 +62,12 @@
             "url": "https://www.bdc.ca/fr/articles-outils/boite-outils-entrepreneur/gabarits-documents-guides-affaires/glossaire"
           },
           {
-            "texte": "Fusion de BDC et d'EDC : ce qu'il faut savoir",
+            "texte": "Fusion de BDC et EDC : ce qu'il faut savoir",
             "url": "/fr/annonces/fusion-bdc-edc/"
+          },
+          {
+            "texte": "Gérer mes abonnements",
+            "url": "https://www.bdc.ca/fr/articles-outils/publications/formulaire-abonnement"
           },
           {
             "texte": "Carrières",
@@ -106,21 +88,19 @@
           "url": "https://www.bdc.ca/fr/nous-joindre/nous-joindre-formulaire"
         },
         {
-          "texte": "Centres d'affaires",
+          "texte": "Centre d'affaires",
           "url": "https://www.bdc.ca/fr/centres-affaires"
         }
       ],
       "telephone": "1-877-232-2269"
     },
     "infolettre": {
-      "titre": "S'inscrire à l'infolettre",
+      "titre": "S'inscrire",
       "accroche": "Recevez des astuces, des outils et les dernières mises à jour sur nos solutions.",
       "consentement": "J'accepte de recevoir l'infolettre de BDC par courriel. Je peux me désabonner en tout temps.",
       "note": "Pour plus de détails, consultez notre politique de confidentialité ou communiquez avec nous.",
-      "urlConfidentialite": "https://www.bdc.ca/fr/confidentialite"
-    },
-    "sociaux": {
-      "titre": "Médias sociaux"
+      "urlConfidentialite": "https://www.bdc.ca/fr/confidentialite",
+      "bouton": "M'abonner"
     },
     "legal": [
       {
@@ -224,6 +204,10 @@
             "url": "/en/announcements/bdc-edc-merger/"
           },
           {
+            "texte": "Manage your subscriptions",
+            "url": "https://www.bdc.ca/en/articles-tools/publications/subscription-form"
+          },
+          {
             "texte": "Careers",
             "url": "https://www.bdc.ca/en/careers"
           },
@@ -242,21 +226,19 @@
           "url": "https://www.bdc.ca/en/contact-us/contact-us-form"
         },
         {
-          "texte": "Business centres",
+          "texte": "Business centre",
           "url": "https://www.bdc.ca/en/business-centres"
         }
       ],
       "telephone": "1-877-232-2269"
     },
     "infolettre": {
-      "titre": "Subscribe to our newsletter",
+      "titre": "Subscribe",
       "accroche": "Get expert advice, practical tools and perspectives to help your business grow.",
       "consentement": "I agree to receive the BDC newsletter by email. I can unsubscribe at any time.",
       "note": "For more details, see our privacy policy or contact us.",
-      "urlConfidentialite": "https://www.bdc.ca/en/confidentiality"
-    },
-    "sociaux": {
-      "titre": "Follow us"
+      "urlConfidentialite": "https://www.bdc.ca/en/confidentiality",
+      "bouton": "Subscribe"
     },
     "legal": [
       {

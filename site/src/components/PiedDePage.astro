@@ -1,21 +1,22 @@
 ---
 /**
- * Pied de page calqué sur celui de bdc.ca (ADR 0032) : 4 colonnes (entrepreneur.es et partenaires,
- * liens rapides, nous joindre, infolettre), médias sociaux, puis la barre du bas (logo, slogan,
- * liens légaux). Le contenu vient de src/data/pied.json (FR et EN). Les liens du PoC (Espace Ti-Joe,
- * Santé du site, témoins) restent dans une rangée à part, sous les colonnes.
+ * Pied de page calqué sur celui de bdc.ca (ADR 0032, captures du 12 décembre 2026) : fond bleu nuit,
+ * 4 colonnes (entrepreneur.es et partenaires, liens rapides, nous joindre, s'inscrire), grand slogan
+ * avec le symbole BDC, mot « Canada », liens légaux. Contenu : src/data/pied.json (FR et EN).
+ * « M'abonner » déplie le formulaire d'infolettre (même API que le module infolettre, ADR 0007).
+ * Les liens du PoC (Espace Ti-Joe, Santé du site, témoins) et la mention « prototype » sont en bas.
  */
 import { t, type Langue } from '../i18n/ui';
-import Icone from './Icone.astro';
 import pied from '../data/pied.json';
 import '../styles/champs.css';
 interface Props { langue: Langue }
 const { langue } = Astro.props;
 const ui = t(langue);
 const d = pied[langue];
-const logo = Object.values(import.meta.glob<string>('../assets/marque/logo-bdc.svg', { query: '?raw', import: 'default', eager: true }))[0];
+const symbole = Object.values(import.meta.glob<string>('../assets/marque/symbole-bdc.svg', { query: '?raw', import: 'default', eager: true }))[0];
 const idCourriel = `pied-courriel-${langue}`;
 const idConsent = `pied-consentement-${langue}`;
+const idForm = `pied-infolettre-${langue}`;
 ---
 <footer class="pied">
   <div class="conteneur pied__grille">
@@ -25,31 +26,19 @@ const idConsent = `pied-consentement-${langue}`;
         <ul role="list">{c.liens.map((l) => <li><a href={l.url}>{l.texte}</a></li>)}</ul>
       </nav>
     ))}
-    <div class="pied__colonne">
+    <div class="pied__colonne pied__colonne--large">
       <h2 class="pied__titre">{d.joindre.titre}</h2>
       <ul role="list">
-        {d.joindre.liens.map((l) => <li><a href={l.url}>{l.texte}</a></li>)}
-        <li>
-          <a class="pied__tel" href={`tel:+1${d.joindre.telephone.replaceAll('-', '').slice(1)}`} data-centre="national">
-            <Icone nom="phone" taille={20}><span aria-hidden="true">☎</span></Icone>{d.joindre.telephone}
-          </a>
-        </li>
-      </ul>
-      <h2 class="pied__titre pied__titre--sociaux">{d.sociaux.titre}</h2>
-      <ul role="list" class="pied__sociaux">
-        {pied.sociaux.map((s) => (
-          <li>
-            <a href={s.url} aria-label={s.nom}>
-              <Icone nom={s.icone} taille={24}><span aria-hidden="true">{s.nom.slice(0, 2)}</span></Icone>
-            </a>
-          </li>
-        ))}
+        <li><a href={d.joindre.liens[0].url}>{d.joindre.liens[0].texte}</a></li>
+        <li><a href={`tel:+1${d.joindre.telephone.replaceAll('-', '').slice(1)}`} data-centre="national">{d.joindre.telephone}</a></li>
+        <li><a href={d.joindre.liens[1].url}>{d.joindre.liens[1].texte}</a></li>
       </ul>
     </div>
-    <div class="pied__colonne pied__infolettre">
+    <div class="pied__colonne pied__colonne--large pied__infolettre">
       <h2 class="pied__titre">{d.infolettre.titre}</h2>
-      <p>{d.infolettre.accroche}</p>
-      <form method="post" action="/api/formulaires/infolettre" data-formulaire="infolettre-pied">
+      <p class="pied__accroche">{d.infolettre.accroche}</p>
+      <button type="button" class="pied__abonner" aria-expanded="true" aria-controls={idForm} data-pied-abonner>{d.infolettre.bouton}</button>
+      <form id={idForm} method="post" action="/api/formulaires/infolettre" data-formulaire="infolettre-pied">
         <input type="hidden" name="langue" value={langue} />
         <input type="hidden" name="page" value={Astro.url.pathname} />
         <div class="champ">
@@ -64,69 +53,85 @@ const idConsent = `pied-consentement-${langue}`;
           <input type="checkbox" id={idConsent} name="consentement" value="oui" required />
           <label for={idConsent}>{d.infolettre.consentement}</label>
         </div>
-        <button class="bouton" type="submit">{ui.infolettre.bouton}</button>
+        <button class="pied__abonner" type="submit">{ui.infolettre.bouton}</button>
+        <p class="pied__note"><a href={d.infolettre.urlConfidentialite}>{d.infolettre.note}</a></p>
       </form>
-      <p class="pied__note"><a href={d.infolettre.urlConfidentialite}>{d.infolettre.note}</a></p>
     </div>
   </div>
-  <div class="conteneur pied__poc">
-    <ul role="list" aria-label={ui.pied.prototype}>
+  <div class="conteneur pied__signature">
+    <p class="pied__slogan">{ui.slogan}</p>
+    {symbole && <Fragment set:html={symbole.replace('<svg ', '<svg aria-hidden="true" focusable="false" class="pied__symbole" ')} />}
+  </div>
+  <div class="conteneur pied__bas">
+    <p class="pied__canada" lang="fr">Canada</p>
+    <ul role="list" class="pied__legal" aria-label={ui.pied.legal}>
+      {d.legal.map((l) => <li><a href={l.url}>{l.texte}</a></li>)}
+    </ul>
+    <ul role="list" class="pied__poc" aria-label={ui.pied.prototype}>
       <li><a href={`/${langue}/ti-joe/`}>{ui.pied.espace}</a></li>
       <li><a href={langue === 'fr' ? '/fr/sante-du-site/' : '/en/site-health/'}>{ui.pied.sante}</a></li>
       <li><button type="button" class="pied__lien" data-ouvrir-temoins>{ui.pied.temoins}</button></li>
     </ul>
-  </div>
-  <div class="pied__bas">
-    <div class="conteneur pied__bas-grille">
-      <p class="pied__marque">
-        {logo
-          ? <Fragment set:html={logo.replace('<svg ', `<svg role="img" aria-label="BDC" focusable="false" class="pied__logo" `)} />
-          : <strong class="pied__logo-texte">BDC</strong>}
-        <span>{ui.slogan}</span>
-      </p>
-      <ul role="list" class="pied__legal" aria-label={ui.pied.legal}>
-        {d.legal.map((l) => <li><a href={l.url}>{l.texte}</a></li>)}
-      </ul>
-    </div>
-    <div class="conteneur pied__mentions">
-      <p>{ui.pied.mentions}</p>
-      <p>{ui.pied.propulse}</p>
-    </div>
+    <p class="pied__mentions">{ui.pied.mentions} {ui.pied.propulse}</p>
   </div>
 </footer>
 <script>
   import '../scripts/merci.ts';
+  // « M'abonner » déplie le formulaire; sans JavaScript, il reste visible.
+  for (const bouton of document.querySelectorAll<HTMLButtonElement>('[data-pied-abonner]')) {
+    const form = document.getElementById(bouton.getAttribute('aria-controls')!);
+    if (!form) continue;
+    form.hidden = true;
+    bouton.setAttribute('aria-expanded', 'false');
+    bouton.addEventListener('click', () => {
+      form.hidden = false;
+      bouton.setAttribute('aria-expanded', 'true');
+      bouton.hidden = true; // le bouton d'envoi du formulaire prend le relais
+      form.querySelector<HTMLInputElement>('input[type=email]')?.focus();
+    });
+  }
 </script>
 <style>
-  .pied { background: var(--poc-color-bg-subtle); color: var(--poc-color-text); margin-top: var(--esp-16); font-size: var(--taille-s); }
-  .pied a { color: var(--poc-color-text); text-decoration: none; }
+  .pied { background: var(--poc-color-bg-surface-footer); color: var(--poc-color-text-inverse); margin-top: var(--esp-16); padding-block: var(--esp-12) var(--esp-8); }
+  .pied a, .pied__lien { color: var(--poc-color-text-inverse); text-decoration: none; }
   .pied a:hover { text-decoration: underline; }
-  .pied ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--esp-3); }
-  .pied__titre { font-size: var(--poc-text-heading-sm-font-size); font-weight: var(--poc-font-weight-500); margin: 0 0 var(--esp-4); color: var(--poc-color-text); }
-  .pied__titre--sociaux { margin-top: var(--esp-8); }
-  .pied__grille { display: grid; gap: var(--esp-8); padding-block: var(--esp-12) var(--esp-8); grid-template-columns: 1fr; }
-  @media (width >= 48rem) { .pied__grille { grid-template-columns: repeat(2, 1fr); } }
-  @media (width >= 64rem) { .pied__grille { grid-template-columns: repeat(3, 1fr) 1.4fr; } }
-  .pied__tel { display: inline-flex; align-items: center; gap: var(--esp-2); font-weight: var(--poc-font-weight-500); }
-  .pied__sociaux { display: flex !important; gap: var(--esp-4) !important; }
-  .pied__sociaux a { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; border-radius: 50%; }
-  .pied__infolettre form { display: grid; gap: var(--esp-4); margin-top: var(--esp-4); }
-  .pied__infolettre .bouton { justify-self: start; }
-  .pied__case { display: flex; gap: var(--esp-2); align-items: flex-start; }
-  .pied__case input { width: 1.25rem; height: 1.25rem; margin: 0.125rem 0 0; flex: none; accent-color: var(--poc-color-bg-fill-brand); }
-  .pied__note { margin-top: var(--esp-4); }
+  .pied :is(a, button, input):focus-visible { outline: 2px solid var(--poc-color-text-inverse); outline-offset: 2px; }
+  .pied ul { list-style: none; padding: 0; margin: 0; }
+  .pied__titre { font-size: var(--poc-text-heading-md-font-size); font-weight: var(--poc-font-weight-400); margin: 0 0 var(--esp-6); color: var(--poc-color-text-inverse); }
+  .pied__colonne ul { display: grid; gap: var(--esp-4); }
+  .pied__grille { display: grid; gap: var(--esp-12) var(--esp-6); grid-template-columns: repeat(2, 1fr); }
+  .pied__colonne--large { grid-column: 1 / -1; }
+  @media (width >= 64rem) {
+    .pied__grille { grid-template-columns: repeat(4, 1fr); }
+    .pied__colonne--large { grid-column: auto; }
+  }
+  .pied__accroche { font-size: var(--poc-text-body-lg-font-size); line-height: 1.7; margin: 0 0 var(--esp-6); }
+  .pied__abonner {
+    display: inline-flex; justify-content: center; align-items: center; min-height: 3rem; padding: var(--esp-3) var(--esp-8);
+    border: 0; border-radius: 999px; background: var(--poc-color-bg); color: var(--poc-color-text);
+    font: inherit; font-weight: var(--poc-font-weight-500); cursor: pointer;
+  }
+  .pied__abonner:hover { background: var(--poc-color-bg-subtle); }
+  .pied__abonner[hidden] { display: none; }
+  @media (width < 48rem) { .pied__abonner { width: 100%; } }
+  .pied__infolettre form { display: grid; gap: var(--esp-4); }
+  .pied__infolettre form[hidden] { display: none; }
+  .pied__infolettre .champ__libelle { color: var(--poc-color-text-inverse); }
+  .pied__infolettre form .pied__abonner { justify-self: start; }
+  @media (width < 48rem) { .pied__infolettre form .pied__abonner { justify-self: stretch; } }
+  .pied__case { display: flex; gap: var(--esp-2); align-items: flex-start; font-size: var(--taille-s); }
+  .pied__case input { width: 1.25rem; height: 1.25rem; margin: 0.125rem 0 0; flex: none; }
+  .pied__note { font-size: var(--taille-s); margin: 0; }
   .pied__note a { text-decoration: underline; }
-  .pied__poc { border-top: var(--poc-border-width-012) solid var(--poc-color-border-secondary); padding-block: var(--esp-4); }
-  .pied__poc ul { display: flex; flex-wrap: wrap; gap: var(--esp-6); }
-  .pied__lien { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
-  .pied__bas { background: var(--poc-color-bg); border-top: var(--poc-border-width-012) solid var(--poc-color-border-secondary); padding-block: var(--esp-6); }
-  .pied__bas-grille { display: grid; gap: var(--esp-6); align-items: center; }
-  @media (width >= 64rem) { .pied__bas-grille { grid-template-columns: auto 1fr; } }
-  .pied__marque { display: flex; align-items: center; gap: var(--esp-4); margin: 0; font-weight: var(--poc-font-weight-500); color: var(--poc-color-text-brand); }
-  .pied__marque :global(.pied__logo) { display: block; height: 2.25rem; width: auto; color: var(--poc-color-text-brand); }
-  .pied__logo-texte { font-size: var(--poc-text-heading-md-font-size); }
-  .pied__legal { display: flex !important; flex-wrap: wrap; gap: var(--esp-2) var(--esp-6) !important; }
-  @media (width >= 64rem) { .pied__legal { justify-content: flex-end; } }
-  .pied__mentions { margin-top: var(--esp-4); color: var(--poc-color-text-secondary); }
-  .pied__mentions p { margin: var(--esp-1) 0; }
+  .pied__signature { display: flex; align-items: center; justify-content: space-between; gap: var(--esp-6); margin-block: var(--esp-16) var(--esp-12); }
+  .pied__slogan { margin: 0; flex: 1 1 auto; min-width: 0; max-width: 13.5ch; font-size: clamp(2.25rem, 9vw, 8.5rem); line-height: 1.05; font-weight: var(--poc-font-weight-400); letter-spacing: -0.02em; }
+  .pied__signature :global(.pied__symbole) { flex: none; width: clamp(4rem, 17vw, 12.5rem); height: auto; }
+  @media (width < 48rem) { .pied { overflow-x: clip; } .pied__signature { gap: var(--esp-2); } .pied__signature :global(.pied__symbole) { margin-right: -1.5rem; } }
+  .pied__bas { display: grid; gap: var(--esp-6); }
+  .pied__canada { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 1.75rem; }
+  .pied__legal, .pied__poc { display: flex; flex-wrap: wrap; gap: var(--esp-3) var(--esp-8); }
+  .pied__poc { font-size: var(--taille-s); }
+  .pied__lien { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+  .pied__lien:hover { text-decoration: underline; }
+  .pied__mentions { margin: 0; font-size: var(--taille-s); color: rgb(255 255 255 / 0.75); }
 </style>

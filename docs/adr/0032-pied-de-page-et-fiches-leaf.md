@@ -15,17 +15,20 @@ au PoC sont reformulées, comme pour le héros ([ADR 0030](0030-heros-leaf.md)) 
 ## Décision
 
 ### Pied de page
-- Mêmes sections et mêmes libellés que bdc.ca (copie consultée le 23 septembre 2026, le site
-  n'étant pas joignable depuis l'environnement de Ti-Joe) : « Entrepreneur.es et partenaires »,
-  « Liens rapides », « Nous joindre » (avec le numéro sans frais), « S'inscrire à l'infolettre »,
-  « Médias sociaux », puis la barre du bas (logo, slogan, liens légaux).
+- Calqué sur les captures de bdc.ca fournies par Martin le 12 décembre 2026 : fond bleu nuit,
+  4 colonnes « Entrepreneur.es et partenaires », « Liens rapides », « Nous joindre » (écrire,
+  numéro sans frais, centre d'affaires) et « S'inscrire »; puis le slogan en très grand avec le
+  symbole BDC du kit, le mot « Canada » et les liens légaux. Sur mobile, les 2 premières colonnes
+  restent côte à côte et le bouton « M'abonner » prend toute la largeur.
 - Le contenu vit dans `site/src/data/pied.json` (FR et EN). Les liens vers des pages que le PoC
   possède (prêt aux petites entreprises, fusion BDC-EDC, À propos) restent dans le PoC; les autres
   mènent à bdc.ca.
-- L'inscription du pied de page passe par la même API que le module `infolettre` (ADR 0007), avec
-  une case de consentement obligatoire.
-- Les liens propres au PoC (Espace Ti-Joe, Santé du site, Paramètres des témoins) et la mention
-  « prototype non officiel » restent, dans une rangée à part.
+- « M'abonner » déplie un formulaire d'infolettre (courriel et case de consentement obligatoire)
+  qui passe par la même API que le module `infolettre` (ADR 0007). Sans JavaScript, le formulaire
+  reste visible.
+- Différences voulues : le mot « Canada » est en texte (le PoC n'a pas le mot-symbole officiel),
+  pas de mention reCAPTCHA (le PoC ne l'utilise pas). Les liens propres au PoC (Espace Ti-Joe,
+  Santé du site, Paramètres des témoins) et la mention « prototype non officiel » sont tout en bas.
 
 ### Cartes (`cartes`, `tuiles`)
 - Une carte = un sujet, une action. Quand elle a un lien, toute la carte est un lien natif :

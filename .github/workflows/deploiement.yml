@@ -61,6 +61,8 @@ jobs:
             --exclude "*.html" --exclude "sante/donnees/*" --cache-control "public,max-age=31536000,immutable"
           aws s3 sync dist "s3://${{ vars.SITE_BUCKET }}" --delete \
             --exclude "*" --include "*.html" --cache-control "public,max-age=60,must-revalidate"
+          # Page de connexion (ADR 0033) : servie à l'adresse de la page demandée, jamais mise en cache.
+          aws s3 cp dist/connexion.html "s3://${{ vars.SITE_BUCKET }}/connexion.html" --cache-control "no-store"
       - name: Invalidation CloudFront
         run: aws cloudfront create-invalidation --distribution-id "${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}" --paths "/*"
       - name: Journal de publication

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!--
+  Page de connexion du prototype (ADR 0033). La fonction CloudFront « entrée » la sert à
+  l'adresse demandée quand le visiteur n'a pas le témoin poc_acces. Le formulaire renvoie
+  ?acces=<code> à la même adresse; la fonction pose le témoin (30 jours) et redirige.
+  Aucun fichier du kit LEAF ici : cette page est visible sans mot de passe.
+-->
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Accès au prototype | BDC</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1rem;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; color: #18303f; background: #f5f5f5; }
+    main { width: 100%; max-width: 28rem; background: #fff; border-radius: 1rem; padding: 2rem 1.5rem; box-shadow: 0 0.25rem 1.5rem rgb(0 0 0 / 0.08); }
+    .marque { margin: 0 0 1.5rem; font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; }
+    .marque span { color: #ee0202; }
+    h1 { font-size: 1.5rem; font-weight: 500; margin: 0 0 0.5rem; }
+    p { line-height: 1.5; margin: 0 0 1.25rem; }
+    label { display: block; font-weight: 500; margin-bottom: 0.5rem; }
+    input { width: 100%; font: inherit; padding: 0.75rem 1rem; border: 1px solid #697983; border-radius: 0.5rem; }
+    input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid #5673f1; outline-offset: 2px; }
+    button { margin-top: 1rem; width: 100%; font: inherit; font-weight: 500; color: #fff; background: #ee0202;
+      border: 0; border-radius: 999px; padding: 0.75rem 1.5rem; cursor: pointer; }
+    button:hover { background: #ca0a0c; }
+    .erreur { color: #a80020; font-weight: 500; }
+    .erreur[hidden] { display: none; }
+    .langue { margin: 1.5rem 0 0; font-size: 0.875rem; }
+    .langue a { color: #18303f; }
+    .note { font-size: 0.875rem; color: #5f6f79; margin: 1.5rem 0 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="marque" aria-hidden="true">BDC<span>*</span></p>
+    <h1 data-t="titre">Accès au prototype</h1>
+    <p data-t="intro">Ce site est un prototype interne de bdc.ca. Entrez le code d'accès qu'on vous a remis.</p>
+    <p class="erreur" id="erreur" role="alert" hidden data-t="erreur">Ce code n'est pas valide. Vérifiez-le et réessayez.</p>
+    <form method="get" action="">
+      <label for="acces" data-t="libelle">Code d'accès</label>
+      <input id="acces" name="acces" type="password" autocomplete="current-password" required aria-describedby="erreur" />
+      <button type="submit" data-t="bouton">Accéder au site</button>
+    </form>
+    <p class="note" data-t="note">Vous resterez connecté sur cet appareil pendant 30 jours.</p>
+    <p class="langue" lang="en"><a href="#" id="autre">English</a></p>
+  </main>
+  <script>
+    (function () {
+      var T = {
+        en: {
+          titre: 'Prototype access', intro: 'This site is an internal prototype of bdc.ca. Enter the access code you were given.',
+          erreur: 'This code is not valid. Check it and try again.', libelle: 'Access code', bouton: 'Access the site',
+          note: 'You will stay signed in on this device for 30 days.', page: 'Prototype access | BDC',
+        },
+      };
+      var params = new URLSearchParams(location.search);
+      var langue = params.get('langue') || (location.pathname.indexOf('/en/') === 0 ? 'en' : 'fr');
+      if (langue === 'en') {
+        document.documentElement.lang = 'en-CA';
+        document.title = T.en.page;
+        document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = T.en[el.dataset.t]; });
+      }
+      var autre = document.getElementById('autre');
+      autre.textContent = langue === 'en' ? 'Français' : 'English';
+      autre.lang = langue === 'en' ? 'fr' : 'en';
+      autre.addEventListener('click', function (e) {
+        e.preventDefault();
+        var p = new URLSearchParams(location.search); p.delete('acces'); p.set('langue', langue === 'en' ? 'fr' : 'en');
+        location.search = p.toString();
+      });
+      if (params.has('acces')) document.getElementById('erreur').hidden = false;
+      document.getElementById('acces').focus();
+    })();
+  </script>
+</body>
+</html>

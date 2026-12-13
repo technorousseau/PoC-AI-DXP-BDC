@@ -16,7 +16,7 @@ remplace et on met le statut de l'ancien à « Remplacé par NNNN ».
 | [0008](0008-courriel-ses-sondages-formbricks.md) | Courriel SES, sondages Formbricks | Accepté |
 | [0009](0009-recherche-et-medias.md) | Recherche Pagefind, médiathèque légère dans Git | Accepté |
 | [0010](0010-suivi-appels-ga4.md) | Suivi des appels : clics GA4 | Accepté |
-| [0011](0011-acces-protege.md) | Site protégé par mot de passe au CDN + noindex | Accepté |
+| [0011](0011-acces-protege.md) | Site protégé par mot de passe au CDN + noindex | Remplacé en partie par 0033 |
 | [0012](0012-agent-ti-joe.md) | Agent Ti-Joe Connaissant (Claude) et Espace Ti-Joe | Accepté |
 | [0013](0013-controle-couts-claude.md) | Contrôle des coûts de Claude | Accepté |
 | [0014](0014-personnalisation-cdn.md) | Personnalisation au CDN | Accepté |
@@ -38,3 +38,4 @@ remplace et on met le statut de l'ancien à « Remplacé par NNNN ».
 | [0030](0030-heros-leaf.md) | Héros selon l'anatomie LEAF de BDC | Accepté |
 | [0031](0031-accordeon-leaf.md) | Accordéon des questions fréquentes selon la fiche LEAF de BDC | Accepté |
 | [0032](0032-pied-de-page-et-fiches-leaf.md) | Pied de page de bdc.ca et fiches LEAF des cartes, alertes, notifications et témoignages | Accepté |
+| [0033](0033-page-de-connexion.md) | Page de connexion et lien d'accès au lieu de la fenêtre de mot de passe | Accepté |

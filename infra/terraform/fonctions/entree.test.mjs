@@ -39,10 +39,56 @@ function requete(uri, { cookies = {}, querystring = {}, headers = {} } = {}) {
 
 const handler = await charger(MAGASIN);
 
-test('mot de passe manquant : 401', async () => {
-  const e = requete('/fr/a-propos/');
+function sansMotDePasse(uri, options) {
+  const e = requete(uri, options);
   delete e.request.headers.authorization;
-  assert.equal((await handler(e)).statusCode, 401);
+  return e;
+}
+const JETON = (await import('node:crypto')).createHash('sha256').update('poc-acces:' + AUTH).digest('hex');
+
+test('sans code : la page de connexion est servie à l’adresse demandée (pas de fenêtre Basic)', async () => {
+  const r = await handler(sansMotDePasse('/fr/a-propos/'));
+  assert.equal(r.uri, '/connexion.html');
+  assert.equal(r.headers['www-authenticate'], undefined);
+});
+
+test('lien ?acces=<code> valide : témoin de 30 jours et redirection vers l’adresse propre', async () => {
+  const r = await handler(sansMotDePasse('/fr/financement/pret-petite-entreprise/', { querystring: { acces: 'secret-de-test' } }));
+  assert.equal(r.statusCode, 302);
+  assert.equal(r.headers.location.value, '/fr/financement/pret-petite-entreprise/');
+  assert.equal(r.cookies.poc_acces.value, JETON);
+  assert.match(r.cookies.poc_acces.attributes, /Max-Age=2592000/);
+  assert.match(r.cookies.poc_acces.attributes, /HttpOnly/);
+  assert.ok(!r.cookies.poc_acces.value.includes('secret'), 'le témoin ne contient pas le code');
+});
+
+test('lien à la racine : redirection vers À propos', async () => {
+  const r = await handler(sansMotDePasse('/', { querystring: { acces: 'secret-de-test' } }));
+  assert.equal(r.headers.location.value, '/fr/a-propos/');
+});
+
+test('code invalide : page de connexion (avec message d’erreur côté page)', async () => {
+  const r = await handler(sansMotDePasse('/fr/a-propos/', { querystring: { acces: 'mauvais' } }));
+  assert.equal(r.uri, '/connexion.html');
+});
+
+test('témoin valide : accès au site', async () => {
+  const r = await handler(sansMotDePasse('/fr/annonces/fusion-bdc-edc/', { cookies: { poc_acces: JETON } }));
+  assert.equal(r.uri, '/fr/annonces/fusion-bdc-edc/index.html');
+});
+
+test('témoin falsifié : page de connexion', async () => {
+  assert.equal((await handler(sansMotDePasse('/fr/a-propos/', { cookies: { poc_acces: 'abc' } }))).uri, '/connexion.html');
+});
+
+test('API sans code : 401 sans fenêtre', async () => {
+  const r = await handler(sansMotDePasse('/api/formulaires/infolettre'));
+  assert.equal(r.statusCode, 401);
+  assert.equal(r.headers['www-authenticate'], undefined);
+});
+
+test('en-tête Basic toujours accepté (scan « Santé du site »)', async () => {
+  assert.equal((await handler(requete('/fr/annonces/fusion-bdc-edc/'))).uri, '/fr/annonces/fusion-bdc-edc/index.html');
 });
 
 test('page hors test : inchangée, index.html ajouté', async () => {

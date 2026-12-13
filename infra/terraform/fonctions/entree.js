@@ -1,5 +1,8 @@
 // Fonction CloudFront « entrée » (viewer-request, runtime cloudfront-js-2.0).
-// 1. Protège le site par mot de passe partagé (authentification HTTP Basic).
+// 1. Protège le site par un code d'accès partagé (ADR 0033) : page de connexion du site
+//    (pas de fenêtre du navigateur, bloquée par certains réseaux d'entreprise), lien
+//    ?acces=<code>, témoin poc_acces de 30 jours. L'en-tête HTTP Basic reste accepté
+//    pour les scripts (scan « Santé du site »), mais n'est plus demandé.
 // 2. Redirige la racine et le domaine nu vers https://www.pocbdc.info/fr/a-propos/.
 // 3. Personnalise à la périphérie : choisit la variante régionale d'une page
 //    selon l'ordre de priorité du cahier (section 4.1), sans JavaScript client :
@@ -12,6 +15,7 @@
 // Les données (identifiants, centres, correspondances) vivent dans KeyValueStore,
 // modifiables sans redéployer la fonction.
 import cf from 'cloudfront';
+import crypto from 'crypto';
 
 // L'identifiant du KeyValueStore est injecté par Terraform (templatefile) :
 // cf.kvs() exige l'identifiant du magasin associé.
@@ -30,15 +34,15 @@ function normaliserVille(v) {
   return texte.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 }
 
-function refuser() {
-  return {
-    statusCode: 401,
-    statusDescription: 'Unauthorized',
-    headers: {
-      'www-authenticate': { value: 'Basic realm="Prototype BDC", charset="UTF-8"' },
-      'cache-control': { value: 'no-store' },
-    },
-  };
+// Jeton du témoin : empreinte du mot de passe (le témoin ne contient jamais le code lui-même).
+function jeton(attendu) {
+  return crypto.createHash('sha256').update('poc-acces:' + attendu).digest('hex');
+}
+
+// Code saisi ou reçu dans le lien = mot de passe de SITE_IDENTIFIANTS (« utilisateur:motdepasse »).
+function codeValide(code, attendu) {
+  const id = Buffer.from(attendu, 'base64').toString('utf8');
+  return code.length > 0 && code === id.slice(id.indexOf(':') + 1);
 }
 
 function rediriger(url) {
@@ -53,11 +57,27 @@ async function handler(event) {
   //    fois, sur www (les identifiants Basic sont mémorisés par domaine).
   if (hote && !hote.startsWith('www.')) return rediriger('https://www.' + hote + req.uri);
 
-  // 2. Mot de passe partagé, puis racine
+  // 2. Code d'accès partagé, puis racine
   const attendu = await lire('auth', null);
+  if (!attendu) return { statusCode: 503, statusDescription: 'Service Unavailable' };
+  const cle = jeton(attendu);
+  const aller = req.uri === '/' || req.uri === '' ? '/fr/a-propos/' : req.uri;
+  const code = req.querystring.acces ? req.querystring.acces.value : null;
+  if (code !== null && codeValide(code, attendu)) {
+    // Lien d'accès ou formulaire de connexion : témoin de 30 jours, puis adresse propre.
+    const r = rediriger(aller);
+    r.cookies = { poc_acces: { value: cle, attributes: 'Path=/; Max-Age=2592000; Secure; HttpOnly; SameSite=Lax' } };
+    return r;
+  }
   const recu = req.headers.authorization ? req.headers.authorization.value : '';
-  if (!attendu || recu !== 'Basic ' + attendu) return refuser();
-  if (req.uri === '/' || req.uri === '') return rediriger('/fr/a-propos/');
+  const temoin = req.cookies.poc_acces ? req.cookies.poc_acces.value : '';
+  if (temoin !== cle && recu !== 'Basic ' + attendu) {
+    if (req.uri.startsWith('/api/')) return { statusCode: 401, statusDescription: 'Unauthorized', headers: { 'cache-control': { value: 'no-store' } } };
+    // Page de connexion statique (sans police ni image du kit), servie à l'adresse demandée.
+    req.uri = '/connexion.html';
+    return req;
+  }
+  if (aller !== req.uri) return rediriger(aller);
 
   // L'API des formulaires (/api/…) passe telle quelle : ni variante ni index.html.
   if (req.uri.startsWith('/api/')) {

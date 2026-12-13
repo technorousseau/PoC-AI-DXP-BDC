@@ -1,6 +1,6 @@
 # 0011. Site protégé par mot de passe au CDN + noindex
 
-- Statut : Accepté
+- Statut : Remplacé en partie par [0033](0033-page-de-connexion.md) (page de connexion au lieu de la fenêtre du navigateur)
 - Date : 2026-12-02
 - Décideur : Martin
 

@@ -14,7 +14,7 @@ fenêtre (ou retirent l'en-tête), donc les employés de BDC ne pouvaient pas en
 - Le même filtre CloudFront « entrée » sert une **page de connexion** ordinaire
   (`site/public/connexion.html`) à l'adresse demandée quand le visiteur n'a pas le témoin
   d'accès. Aucune fenêtre du navigateur.
-- Le visiteur saisit le **code d'accès** (le mot de passe de `SITE_IDENTIFIANTS`, inchangé).
+- Le visiteur saisit le **code d'accès** (le mot de passe de `SITE_IDENTIFIANTS`, inchangé; le code complet `utilisateur:motdepasse` marche aussi). Le code est décodé avant la comparaison, car le navigateur encode les caractères spéciaux (« ] » devient `%5D`).
   Le formulaire renvoie `?acces=<code>`; s'il est bon, la fonction pose le témoin
   `poc_acces` (30 jours, `Secure`, `HttpOnly`, `SameSite=Lax`) puis redirige vers l'adresse
   propre, sans le code.

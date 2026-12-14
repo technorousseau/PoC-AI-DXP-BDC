@@ -118,5 +118,6 @@ jobs:
             echo '```'
             terraform output -json variables_github | jq -r 'to_entries[] | "\(.key)=\(.value)"'
             echo '```'
+            echo "**Adresse technique du site (réseaux qui bloquent pocbdc.info) :** $(terraform output -raw adresse_cloudfront)"
           } >> "$GITHUB_STEP_SUMMARY"
 

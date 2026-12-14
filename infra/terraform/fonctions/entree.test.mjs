@@ -62,6 +62,18 @@ test('lien ?acces=<code> valide : témoin de 30 jours et redirection vers l’ad
   assert.ok(!r.cookies.poc_acces.value.includes('secret'), 'le témoin ne contient pas le code');
 });
 
+test('code avec caractères spéciaux encodés par le navigateur (« ] » → %5D, espace → +)', async () => {
+  const special = await charger({ ...MAGASIN, auth: Buffer.from('demo:V]01 x]5').toString('base64') });
+  const e = requete('/fr/a-propos/', { querystring: { acces: 'V%5D01+x%5D5' } });
+  delete e.request.headers.authorization;
+  assert.equal((await special(e)).statusCode, 302);
+});
+
+test('code complet « utilisateur:motdepasse » accepté aussi', async () => {
+  const r = await handler(sansMotDePasse('/fr/a-propos/', { querystring: { acces: 'demo%3Asecret-de-test' } }));
+  assert.equal(r.statusCode, 302);
+});
+
 test('lien à la racine : redirection vers À propos', async () => {
   const r = await handler(sansMotDePasse('/', { querystring: { acces: 'secret-de-test' } }));
   assert.equal(r.headers.location.value, '/fr/a-propos/');

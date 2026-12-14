@@ -40,9 +40,14 @@ function jeton(attendu) {
 }
 
 // Code saisi ou reçu dans le lien = mot de passe de SITE_IDENTIFIANTS (« utilisateur:motdepasse »).
-function codeValide(code, attendu) {
+// CloudFront donne la chaîne de requête telle quelle (encodée) : « ] » arrive en « %5D »,
+// l'espace en « + ». On décode avant de comparer. Le code complet « utilisateur:motdepasse »
+// est aussi accepté.
+function codeValide(brut, attendu) {
+  let code = brut;
+  try { code = decodeURIComponent(brut.replace(/\+/g, ' ')); } catch (e) { code = brut; }
   const id = Buffer.from(attendu, 'base64').toString('utf8');
-  return code.length > 0 && code === id.slice(id.indexOf(':') + 1);
+  return code.length > 0 && (code === id.slice(id.indexOf(':') + 1) || code === id);
 }
 
 function rediriger(url) {

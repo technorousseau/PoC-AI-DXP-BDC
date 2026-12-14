@@ -149,3 +149,14 @@ test('aucun test dans le magasin : rien ne change', async () => {
   const h = await charger({ ...MAGASIN, experiences: undefined });
   assert.equal((await h(requete('/fr/campagnes/vaughan-transition-electrique/'))).uri, '/fr/campagnes/vaughan-transition-electrique/index.html');
 });
+
+test('adresse technique cloudfront.net : pas de redirection vers www', async () => {
+  const e = requete('/fr/a-propos/', { headers: { host: { value: 'd1abc.cloudfront.net' } } });
+  delete e.request.headers.authorization;
+  assert.equal((await handler(e)).uri, '/connexion.html');
+});
+
+test('domaine nu : redirection vers www', async () => {
+  const r = await handler(requete('/fr/a-propos/', { headers: { host: { value: 'pocbdc.info' } } }));
+  assert.equal(r.headers.location.value, 'https://www.pocbdc.info/fr/a-propos/');
+});

@@ -60,7 +60,9 @@ async function handler(event) {
 
   // 1. Domaine canonique d'abord : le navigateur ne demande le mot de passe qu'une
   //    fois, sur www (les identifiants Basic sont mémorisés par domaine).
-  if (hote && !hote.startsWith('www.')) return rediriger('https://www.' + hote + req.uri);
+  //    L'adresse technique d'Amazon (dxxxx.cloudfront.net) reste utilisable telle quelle :
+  //    certains réseaux d'entreprise bloquent pocbdc.info mais laissent passer cloudfront.net.
+  if (hote && !hote.startsWith('www.') && !hote.endsWith('.cloudfront.net')) return rediriger('https://www.' + hote + req.uri);
 
   // 2. Code d'accès partagé, puis racine
   const attendu = await lire('auth', null);

@@ -3,6 +3,11 @@ output "serveurs_de_noms" {
   value       = aws_route53_zone.principale.name_servers
 }
 
+# Adresse technique d'Amazon : même site, pour les réseaux qui bloquent pocbdc.info (ADR 0033).
+output "adresse_cloudfront" {
+  value = "https://${aws_cloudfront_distribution.site.domain_name}/"
+}
+
 output "url_site" {
   value = "https://${local.www}/"
 }

@@ -29,6 +29,12 @@ fenêtre (ou retirent l'en-tête), donc les employés de BDC ne pouvaient pas en
 - Le site reste en `noindex`. Les aperçus des PR (`pr-N.apercu.pocbdc.info`) gardent la fenêtre
   Basic pour l'instant.
 
+- **Adresse technique** : le site répond aussi sur l'adresse CloudFront d'Amazon
+  (`dxxxx.cloudfront.net`, sortie Terraform `adresse_cloudfront`, affichée dans le résumé du
+  workflow « Infrastructure »). Le réseau de la banque coupe la connexion vers pocbdc.info
+  (domaine récent, non classé); cette adresse peut passer en attendant que les TI autorisent
+  le domaine. On s'y connecte avec le même code (le témoin est propre à chaque adresse).
+
 ## Conséquences
 - Mise en service : fusionner la PR, puis lancer le workflow « Infrastructure » (apply), qui
   publie la nouvelle fonction CloudFront. Le déploiement du site publie `connexion.html`.

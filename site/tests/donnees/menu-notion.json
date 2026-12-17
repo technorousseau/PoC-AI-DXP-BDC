@@ -324,6 +324,17 @@
   "statut": "Publié"
  },
  {
+  "libelleFr": "Énergie et décarbonation à Medicine Hat",
+  "libelleEn": "Energy and decarbonization in Medicine Hat",
+  "lienFr": "/fr/campagnes/medicine-hat-energie-decarbonation/",
+  "lienEn": "/en/campaigns/medicine-hat-energy-decarbonization/",
+  "sousMenuDe": "Solutions",
+  "colonneFr": "Campagnes régionales",
+  "colonneEn": "Regional campaigns",
+  "ordre": 33,
+  "statut": "Publié"
+ },
+ {
   "libelleFr": "Transfert d’entreprise",
   "libelleEn": "Business transfer",
   "lienFr": "https://www.bdc.ca/fr/transfert-entreprise",

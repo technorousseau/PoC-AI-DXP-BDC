@@ -1,0 +1,10 @@
+{
+  "nom": { "fr": "Medicine Hat", "en": "Medicine Hat" },
+  "province": "AB",
+  "adresse": {"fr": "556, 4e Rue Sud-Est, bureau 202, Medicine Hat (Alberta)  T1A 0K8", "en": "556 4th Street SE, Suite 202, Medicine Hat, Alberta T1A 0K8"},
+  "telephone": "1-888-463-6232",
+  "bcm": { "nom": "Madison Matchell", "titre": { "fr": "Responsable du centre d'affaires", "en": "Business Centre Manager" }, "avatar": "neutre" },
+  "geo": { "provinces": ["CA-AB"], "villes": ["CA-AB:medicine-hat", "CA-AB:redcliff"] },
+  "source": "https://www.bdc.ca/en/business-centres/alberta/medicine-hat",
+  "dateSource": "2026-12-17"
+}

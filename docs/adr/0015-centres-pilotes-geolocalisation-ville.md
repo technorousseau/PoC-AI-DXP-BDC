@@ -60,3 +60,13 @@ Beauport, L'Ancienne-Lorette, Saint-Augustin-de-Desmaures) : la clé de ville pr
 la province garde Montréal. Le nom et le titre du responsable sont ceux fournis par Martin
 pour l'essai; avatar neutre en attendant son choix. Après la fusion : **Infrastructure** >
 **appliquer**.
+
+## Addenda (2026-12-17) : centre de Medicine Hat
+Martin a demandé un 7e centre, Medicine Hat (556, 4e Rue Sud-Est, bureau 202, adresse
+publique de bdc.ca; numéro sans frais du Centre de solutions aux entreprises, comme pour les
+autres centres). Seul centre pilote de l'Alberta, il est associé à `geo:CA-AB` (comme Burnaby
+pour la Colombie-Britannique) : tout visiteur situé en Alberta voit la variante Medicine Hat.
+Medicine Hat et Redcliff sont aussi déclarées par ville, pour le jour où un autre centre
+albertain s'ajouterait. Le nom de la responsable (« Madison Matchell ») est celui fourni par
+Martin; bdc.ca ne nomme personne sur la page du centre. Avatar neutre en attendant le choix de
+Martin. Après la fusion : **Infrastructure** > **appliquer**.

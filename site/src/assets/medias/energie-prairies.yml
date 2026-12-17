@@ -1,0 +1,10 @@
+fichier: ./energie-prairies.jpg
+titre: Énergie propre dans les Prairies
+alt_fr: Illustration d'un paysage des Prairies avec des éoliennes, des panneaux solaires, une serre et un atelier équipé de panneaux solaires et d'une thermopompe
+alt_en: Illustration of a Prairie landscape with wind turbines, solar panels, a greenhouse and a workshop fitted with solar panels and a heat pump
+region: medicine-hat
+secteur: energie
+mots_cles: [énergie, décarbonation, solaire, éolien, efficacité énergétique, thermopompe, Prairies, Alberta, héros]
+droits: { source: "Illustration originale créée pour le PoC (dessin vectoriel, aucune personne, aucun logo)", licence: "Libre de droits : œuvre originale du PoC, utilisation et modification permises sans frais" }
+expiration: 2027-12-31
+point_focal: { x: 55, y: 55 }

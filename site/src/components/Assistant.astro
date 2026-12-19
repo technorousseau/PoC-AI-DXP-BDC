@@ -4,10 +4,15 @@
  * Réponses de Claude tirées du contenu publié (API /api/assistant, ADR 0019).
  * Accessibilité : bouton avec aria-expanded, panneau non modal (Échap ferme et rend le focus),
  * étiquette visible, historique annoncé aux lecteurs d'écran (role="log").
+ * Conseiller humain (ADR 0034) : pendant les heures d'ouverture de la région du visiteur
+ * (8 h à 16 h, heure locale, selon l'adresse IP, API /api/conseiller), un bouton « Parler à un
+ * conseiller » ouvre le clavardage HubSpot (gratuit) dans le même panneau.
  */
 import type { Langue } from '../i18n/ui';
 interface Props { langue: Langue }
 const { langue } = Astro.props;
+/** Code de suivi HubSpot (compte 343968409, hébergé en na3) : il charge le clavardage. */
+const HUBSPOT_SCRIPT = 'https://js-na3.hs-scripts.com/343968409.js';
 const T = {
   fr: {
     ouvrir: 'Une question?', titre: 'Assistant du site', fermer: 'Fermer l\'assistant',
@@ -16,6 +21,12 @@ const T = {
     avis: 'Réponses générées par IA (Claude), à vérifier. N\'inscrivez aucun renseignement personnel.',
     sources: 'Sources', vous: 'Vous', assistant: 'Assistant', erreur: 'L\'assistant n\'est pas disponible pour le moment. Appelez-nous au 1-888-463-6232.',
     trop_long: 'Votre question est trop longue (600 caractères au maximum).',
+    c_ouvert: 'Des conseillers sont en ligne maintenant. Horaire: {heures}.', c_bouton: 'Parler à un conseiller',
+    c_ferme: 'Clavardage avec un conseiller {heures}. Prochaine ouverture: {prochaine}. D\'ici là, l\'assistant peut vous aider.',
+    c_titre: 'Clavardage avec un conseiller', c_retour: 'Revenir à l\'assistant',
+    c_chargement: 'Connexion avec un conseiller…',
+    c_avis: 'Vous clavardez avec une personne de l\'équipe BDC. N\'inscrivez aucun renseignement sensible (numéro d\'assurance sociale, données bancaires).',
+    c_indisponible: 'Le clavardage avec un conseiller n\'est pas disponible pour le moment. Appelez-nous au 1-888-463-6232.',
   },
   en: {
     ouvrir: 'Have a question?', titre: 'Site assistant', fermer: 'Close the assistant',
@@ -24,10 +35,16 @@ const T = {
     avis: 'AI-generated answers (Claude), please verify. Do not enter any personal information.',
     sources: 'Sources', vous: 'You', assistant: 'Assistant', erreur: 'The assistant is not available right now. Call us at 1-888-463-6232.',
     trop_long: 'Your question is too long (600 characters maximum).',
+    c_ouvert: 'Advisors are online now. Hours: {heures}.', c_bouton: 'Chat with an advisor',
+    c_ferme: 'Chat with an advisor {heures}. Next opening: {prochaine}. In the meantime, the assistant can help.',
+    c_titre: 'Chat with an advisor', c_retour: 'Back to the assistant',
+    c_chargement: 'Connecting you with an advisor…',
+    c_avis: 'You are chatting with a person from the BDC team. Do not enter sensitive information (social insurance number, banking details).',
+    c_indisponible: 'Chat with an advisor is not available right now. Call us at 1-888-463-6232.',
   },
 }[langue];
 ---
-<div class="assistant" data-assistant data-langue={langue} data-textes={JSON.stringify(T)}>
+<div class="assistant" data-assistant data-langue={langue} data-textes={JSON.stringify(T)} data-hubspot={HUBSPOT_SCRIPT}>
   <section class="assistant__panneau" id="assistant-panneau" aria-labelledby="assistant-titre" hidden>
     <header class="assistant__entete">
       <h2 id="assistant-titre" class="assistant__titre">{T.titre}</h2>
@@ -35,6 +52,20 @@ const T = {
         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
       </button>
     </header>
+    <div class="assistant__conseiller" data-conseiller hidden>
+      <p class="assistant__conseiller-etat" data-conseiller-etat></p>
+      <button type="button" class="bouton assistant__conseiller-bouton" data-conseiller-ouvrir hidden>{T.c_bouton}</button>
+    </div>
+    <div class="assistant__humain" data-humain hidden>
+      <button type="button" class="assistant__retour" data-humain-retour>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        {T.c_retour}
+      </button>
+      <h3 class="assistant__humain-titre" tabindex="-1" data-humain-titre>{T.c_titre}</h3>
+      <p class="assistant__avis">{T.c_avis}</p>
+      <p class="assistant__humain-etat" role="status" data-humain-etat>{T.c_chargement}</p>
+      <div id="assistant-conseiller-clavardage" class="assistant__humain-clavardage"></div>
+    </div>
     <div class="assistant__fil" role="log" aria-live="polite" aria-relevant="additions" data-fil>
       <p class="assistant__message assistant__message--assistant">{T.accueil}</p>
     </div>
@@ -55,6 +86,7 @@ const T = {
 
 <script>
   import '../scripts/assistant.ts';
+  import '../scripts/conseiller.ts';
 </script>
 
 <!-- Styles globaux : les messages sont créés par le script (assistant.ts), hors de la portée des styles Astro. Toutes les classes commencent par « assistant ». -->
@@ -89,6 +121,18 @@ const T = {
   .assistant__saisie { display: flex; gap: var(--esp-2); align-items: flex-end; }
   .assistant textarea { flex: 1; min-height: 44px; padding: var(--esp-2); font: inherit; color: inherit; border: 1px solid var(--poc-color-input-border); resize: vertical; }
   .assistant__envoyer { min-height: 44px; }
+  .assistant__conseiller { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-2); padding: var(--esp-2) var(--esp-4); background: var(--poc-color-bg-subtle); border-bottom: 1px solid var(--poc-color-border-secondary); }
+  .assistant__conseiller-etat { margin: 0; flex: 1 1 12rem; line-height: 1.4; }
+  .assistant__conseiller--ouvert .assistant__conseiller-etat::before { content: ''; display: inline-block; width: 0.6em; height: 0.6em; margin-right: var(--esp-1); border-radius: 50%; background: var(--poc-color-bg-fill-success); vertical-align: 0.05em; }
+  .assistant__conseiller-bouton { min-height: 44px; }
+  .assistant__humain { flex: 1; display: flex; flex-direction: column; gap: var(--esp-2); padding: var(--esp-3) var(--esp-4); overflow-y: auto; }
+  .assistant__retour { align-self: flex-start; display: inline-flex; align-items: center; gap: var(--esp-1); min-height: 44px; padding: 0 var(--esp-1); border: 0; background: transparent; color: var(--poc-color-text-link); font: inherit; text-decoration: underline; cursor: pointer; }
+  .assistant__retour:focus-visible, .assistant__humain-titre:focus-visible { outline: 3px solid var(--poc-color-border-focus); outline-offset: 2px; }
+  .assistant__humain-titre { margin: 0; font-size: var(--taille-m); }
+  .assistant__humain-etat { margin: 0; color: var(--poc-color-text-secondary); }
+  .assistant__humain-etat:empty { display: none; }
+  .assistant__humain-clavardage { flex: 1; min-height: 22rem; }
+  #hubspot-conversations-inline-parent, #hubspot-conversations-inline-iframe { width: 100%; height: 100%; min-height: 22rem; border: 0; }
   .assistant__avis { margin: var(--esp-2) 0 0; font-size: var(--taille-xs); color: var(--poc-color-text-secondary); }
   @media print { .assistant { display: none; } }
 </style>

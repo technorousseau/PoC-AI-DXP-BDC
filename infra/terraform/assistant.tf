@@ -37,7 +37,7 @@ data "archive_file" "assistant" {
   type        = "zip"
   source_dir  = "${path.module}/../lambda/assistant"
   output_path = "${path.module}/.build/assistant.zip"
-  excludes    = ["test.mjs", "package-lock.json", ".gitignore"]
+  excludes    = ["test.mjs", "test-conseiller.mjs", "package-lock.json", ".gitignore"]
 }
 
 resource "aws_iam_role" "assistant" {
@@ -113,6 +113,14 @@ resource "aws_apigatewayv2_integration" "assistant" {
 resource "aws_apigatewayv2_route" "assistant" {
   api_id    = aws_apigatewayv2_api.formulaires.id
   route_key = "POST /api/assistant"
+  target    = "integrations/${aws_apigatewayv2_integration.assistant.id}"
+}
+
+# Heures d'ouverture du clavardage avec un conseiller (ADR 0034) : même fonction, lecture seule,
+# sans appel à Claude. La région vient des en-têtes de géolocalisation de CloudFront.
+resource "aws_apigatewayv2_route" "conseiller" {
+  api_id    = aws_apigatewayv2_api.formulaires.id
+  route_key = "GET /api/conseiller"
   target    = "integrations/${aws_apigatewayv2_integration.assistant.id}"
 }
 

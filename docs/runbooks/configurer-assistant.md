@@ -24,6 +24,13 @@ Activé le 3 décembre 2026. Premiers essais : réponse sourcée sur la fusion B
 (4,7 s au démarrage, environ 2 s ensuite), refus d'estimer un taux, réponse en anglais sur le
 centre de Vaughan, refus d'une consigne « ignore tes règles ».
 
+## Conseiller humain
+
+Le panneau de l'assistant affiche aussi « Parler à un conseiller » de 8 h à 16 h, heure de la
+province du visiteur (`GET /api/conseiller`, même fonction Lambda). Activation et réglages :
+[Configurer HubSpot](configurer-hubspot.md#clavardage-avec-un-conseiller),
+[ADR 0034](../adr/0034-conseiller-humain-clavardage.md).
+
 ## Réglages
 | Réglage | Où | Valeur |
 |---|---|---|

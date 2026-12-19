@@ -27,6 +27,9 @@ ou seulement l'inscrire à faire.
   (empreinte salée par jour, effacée après 2 jours), journaux sans texte (jetons seulement).
   GA4 reçoit l'événement `assistant_question` sans texte, si le visiteur a consenti.
 
+- Depuis le 19 décembre 2026, le même panneau offre aussi un conseiller humain pendant les
+  heures d'ouverture de la région du visiteur ([ADR 0034](0034-conseiller-humain-clavardage.md)).
+
 ## Conséquences
 - Coût estimé : environ 1 cent US par question ou moins (Sonnet 5.5 à 2 $/10 $ US par million
   de jetons, corpus d'environ 5 000 jetons lu en cache). Au pire, 400 questions par jour, soit

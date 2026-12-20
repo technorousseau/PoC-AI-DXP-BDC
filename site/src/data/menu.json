@@ -173,6 +173,10 @@
               {
                 "libelle": "Aluminium dans la région de Québec",
                 "url": "/fr/campagnes/quebec-fabricants-aluminium/"
+              },
+              {
+                "libelle": "Énergie et décarbonation à Medicine Hat",
+                "url": "/fr/campagnes/medicine-hat-energie-decarbonation/"
               }
             ]
           },
@@ -467,6 +471,10 @@
               {
                 "libelle": "Aluminum in the Québec City region",
                 "url": "/en/campaigns/quebec-aluminum-manufacturers/"
+              },
+              {
+                "libelle": "Energy and decarbonization in Medicine Hat",
+                "url": "/en/campaigns/medicine-hat-energy-decarbonization/"
               }
             ]
           },

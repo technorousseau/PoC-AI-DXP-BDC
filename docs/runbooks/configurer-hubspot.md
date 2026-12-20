@@ -106,6 +106,45 @@ Le compte gratuit permet **une** page de réservation « One-on-One ».
   charge aucun script ni témoin.
 - Un seul calendrier avec le compte gratuit : plusieurs directeurs de comptes demandent Sales Hub.
 
+## Clavardage avec un conseiller
+
+Le panneau « Une question? » offre « Parler à un conseiller » du lundi au vendredi, de 8 h à
+16 h, à l'heure de la province du visiteur ([ADR 0034](../adr/0034-conseiller-humain-clavardage.md)).
+Le clavardage est celui de HubSpot (gratuit). À faire une seule fois, environ 15 minutes
+(les libellés de HubSpot peuvent varier un peu).
+
+1. **Vérifier le code de suivi** : Paramètres (roue dentée) > **Suivi et analytique** >
+   **Code de suivi**. L'adresse du script doit être `https://js-na3.hs-scripts.com/343968409.js`.
+   Si elle est différente, la donner à Claude (ce n'est pas un secret) : elle est dans
+   `site/src/components/Assistant.astro` (`HUBSPOT_SCRIPT`). Ne pas installer ce code ailleurs :
+   le site le charge seulement au clic sur le bouton.
+2. **Relier le clavardage** : Paramètres > **Boîte de réception** (Inbox) > **Boîtes de
+   réception** > **Connecter un canal** > **Clavardage** (Chat). Choisir l'équipe ou les
+   personnes qui répondent (au début : Martin). Couleur : rouge BDC `#E00000`.
+3. **Créer le flux de clavardage** (chatflow) proposé ensuite, type **Clavardage en direct**
+   (Live chat) :
+   - message d'accueil FR : « Bonjour! Un conseiller de BDC vous répond. Quelle est votre
+     question? » (créer un second flux en anglais si besoin, ciblé sur les pages `/en/`);
+   - **Ciblage** : site `www.pocbdc.info`, toutes les pages;
+   - **Disponibilité** : toujours afficher le clavardage (le site gère déjà les heures par
+     région); si personne n'est disponible, demander le courriel du visiteur;
+   - **Témoins** : laisser la bannière de témoins HubSpot désactivée (le site a la sienne).
+   **Publier** le flux.
+4. **Recevoir les messages** : installer l'application mobile HubSpot (ou garder l'onglet
+   Boîte de réception ouvert) et activer les notifications de nouvelles conversations.
+5. **Tester** : sur `https://www.pocbdc.info/fr/a-propos/?conseiller=ouvert`, ouvrir « Une
+   question? » > **Parler à un conseiller**, écrire un message et répondre depuis HubSpot.
+   `?region=CA-BC` simule un visiteur de la Colombie-Britannique.
+
+### Bon à savoir
+
+- La province du visiteur apparaît dans l'adresse de la page de la conversation
+  (`region_conseiller=CA-AB`) : on peut s'en servir pour confier la conversation au bon centre.
+- Le routage automatique par centre, les files d'attente et les rapports de centre de contacts
+  demandent un forfait payant (Service Hub).
+- Hors des heures d'ouverture, le bouton n'est pas offert; le panneau affiche les heures de la
+  région et la prochaine ouverture.
+
 ## Limites (compte gratuit)
 
 - Données de démonstration seulement (SaaS américain, ADR 0007).

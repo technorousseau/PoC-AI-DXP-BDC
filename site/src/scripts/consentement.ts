@@ -47,7 +47,7 @@ CookieConsent.run({
   },
   categories: {
     necessaire: { enabled: true, readOnly: true },
-    analytique: { autoClear: { cookies: [{ name: /^_ga/ }, { name: /^_clck/ }, { name: /^_clsk/ }] } },
+    analytique: { autoClear: { cookies: [{ name: /^_ga/ }, { name: /^_clck/ }, { name: /^_clsk/ }, { name: /^__hs/ }, { name: 'hubspotutk' }] } },
     interets: {},
   },
   onChange: majConsentement,

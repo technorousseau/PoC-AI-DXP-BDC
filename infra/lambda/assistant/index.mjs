@@ -11,6 +11,7 @@
  */
 import Anthropic from '@anthropic-ai/sdk';
 import { createHash } from 'node:crypto';
+import { horaire } from './conseiller.mjs';
 
 const MODELE = 'claude-sonnet-5-5';
 const QUESTION_MAX = 600;
@@ -180,6 +181,10 @@ const repondre = (statut, corps) => ({
 export async function handler(evenement) {
   const origine = evenement.headers?.origin;
   if (origine && !new RegExp(`^https://([a-z0-9-]+\\.)*${DOMAINE.replace(/\./g, '\\.')}$`).test(origine)) return repondre(403, { erreur: 'origine' });
+  // GET /api/conseiller : heures d'ouverture du clavardage avec un conseiller (ADR 0034).
+  if (evenement.requestContext?.http?.method === 'GET') {
+    return repondre(200, horaire(evenement.headers ?? {}, new Date(), evenement.queryStringParameters ?? {}));
+  }
   const corps = evenement.isBase64Encoded ? Buffer.from(evenement.body ?? '', 'base64').toString('utf8') : evenement.body;
   const entree = normaliser(corps);
   if (entree.erreur) return repondre(400, { erreur: entree.erreur });

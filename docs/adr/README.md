@@ -39,3 +39,4 @@ remplace et on met le statut de l'ancien à « Remplacé par NNNN ».
 | [0031](0031-accordeon-leaf.md) | Accordéon des questions fréquentes selon la fiche LEAF de BDC | Accepté |
 | [0032](0032-pied-de-page-et-fiches-leaf.md) | Pied de page de bdc.ca et fiches LEAF des cartes, alertes, notifications et témoignages | Accepté |
 | [0033](0033-page-de-connexion.md) | Page de connexion et lien d'accès au lieu de la fenêtre de mot de passe | Accepté |
+| [0034](0034-conseiller-humain-clavardage.md) | Conseiller humain dans le clavardage, selon les heures d'ouverture de la région | Accepté |
